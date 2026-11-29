@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota Ratio</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --soft: #4a4740;
+    --paper: #f6f3ec;
+    --line: #c9c3b6;
+    --err: #8a1c1c;
+    --focus: #1f4fd1;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.4 var(--sans); }
+  main { max-width: 920px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 2px; letter-spacing: .01em; }
+  .lede { margin: 0 0 14px; color: var(--soft); }
+  .work { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .work { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  form { display: grid; gap: 10px; min-width: 0; }
+  label { font-weight: 600; font-size: .95rem; }
+  .labelrow { display: flex; gap: 8px; align-items: baseline; }
+  .tag {
+    font: 600 .75rem var(--sans); border: 1px solid var(--ink);
+    padding: 0 6px; border-radius: 3px;
+  }
+  .tag[hidden] { display: none; }
+  textarea, input[type=text] {
+    width: 100%; font: 15px/1.5 var(--mono); color: var(--ink);
+    background: #fffdf8; border: 1px solid var(--ink); border-radius: 4px;
+    padding: 8px 10px;
+  }
+  textarea { min-height: 7.5em; resize: vertical; }
+  input::placeholder { color: #6b665c; }
+  button {
+    font: 600 1rem var(--sans); color: var(--paper); background: var(--ink);
+    border: 1px solid var(--ink); border-radius: 4px; padding: 10px 18px;
+    justify-self: start; cursor: pointer; min-height: 44px;
+  }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .out { min-width: 0; border-top: 2px solid var(--ink); padding-top: 10px; }
+  #solution-result {
+    display: block; font: 600 1.25rem/1.5 var(--mono);
+    font-variant-numeric: tabular-nums; white-space: pre-line;
+    overflow-wrap: anywhere; min-height: 1.5em;
+  }
+  #solution-error {
+    color: var(--err); font-weight: 600; margin: 4px 0 0;
+    overflow-wrap: anywhere; min-height: 0;
+  }
+  #solution-error:empty { display: none; }
+  table {
+    width: 100%; border-collapse: collapse; margin-top: 10px;
+    table-layout: fixed; font: 14px/1.4 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  th { font: 600 .8rem var(--sans); text-align: left; color: var(--soft); }
+  th, td { padding: 4px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+  th:nth-child(1), td:nth-child(1) { width: 38%; }
+  td.num, th.num { text-align: right; }
+  tr.struck td { color: var(--err); }
+  tr.struck s { text-decoration-thickness: 2px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+  details p, details li { font-size: .9rem; color: var(--soft); }
+  details code { font-family: var(--mono); color: var(--ink); }
+  details ul { padding-left: 18px; margin: 6px 0; }
+  a { color: var(--ink); }
+  footer { margin-top: 20px; border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  html.page-hidden * { animation-play-state: paused !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quota Ratio</h1>
+  <p class="lede">Compare quota per token across modes.</p>
+
+  <div class="work">
+    <form id="measure-form" novalidate>
+      <div class="labelrow">
+        <label for="solution-rows">Usage rows</label>
+        <span class="tag" id="demo-tag">Demo</span>
+      </div>
+      <textarea id="solution-rows" spellcheck="false" autocomplete="off" aria-describedby="solution-error"></textarea>
+
+      <label for="solution-base">Baseline</label>
+      <input type="text" id="solution-base" placeholder="first mode" autocomplete="off" spellcheck="false">
+
+      <button type="submit" id="solution-measure">Measure</button>
+
+      <details id="solution-format">
+        <summary>Format</summary>
+        <p>One line each: <code>mode, tokens, quota change</code>. Rows with quota change under 2 are too small for the meter and are refused. Ctrl+Enter measures. Data stays on this page.</p>
+      </details>
+    </form>
+
+    <section class="out" aria-label="Result">
+      <output id="solution-result" for="solution-rows solution-base" aria-live="polite"></output>
+      <p id="solution-error" aria-live="assertive"></p>
+      <table>
+        <thead>
+          <tr><th scope="col">Mode</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Quota</th><th scope="col" class="num">Per 1k</th></tr>
+        </thead>
+        <tbody id="rows-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer>
+    <details id="credits">
+      <summary>Credits</summary>
+      <ul>
+        <li>Watch restorer (lead): the Measure verb and the single result-line format.</li>
+        <li>Furniture designer: Format note remembers open or closed; fixing an error keeps the typed baseline.</li>
+        <li>Ergonomist: refused rows are struck and named in text, never by color alone.</li>
+        <li>Cloud city inspector (invented guest): the meter floor. Rows under 2 are refused before any ratio.</li>
+      </ul>
+      <p>Sample rows are local demo data. No account or service is contacted.</p>
+      <p>Source: <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener noreferrer">Google Antigravity ACP using "custom-agent" consumes 4x quota per token</a></p>
+    </details>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var SAMPLE = "default, 200000, 2\ncustom-agent, 200000, 8";
+  var FLOOR = 2;
+  var KEY = "quota-ratio-format-open";
+
+  var form = document.getElementById("measure-form");
+  var rowsEl = document.getElementById("solution-rows");
+  var baseEl = document.getElementById("solution-base");
+  var resultEl = document.getElementById("solution-result");
+  var errorEl = document.getElementById("solution-error");
+  var bodyEl = document.getElementById("rows-body");
+  var demoTag = document.getElementById("demo-tag");
+  var formatEl = document.getElementById("solution-format");
+
+  function num(s) {
+    var t = String(s).replace(/[\s_]/g, "");
+    if (t === "" || !/^[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?$/i.test(t)) return NaN;
+    return Number(t);
+  }
+
+  function parse(text) {
+    var lines = text.split(/\r?\n/);
+    var rows = [], problems = [];
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (raw === "") continue;
+      var parts = raw.split(/[,\t;]/).map(function (p) { return p.trim(); });
+      if (parts.length < 3) { problems.push("Line " + (i + 1) + ": use mode, tokens, quota."); continue; }
+      var mode = parts[0];
+      var quota = num(parts[parts.length - 1]);
+      var tokens = num(parts.slice(1, parts.length - 1).join(""));
+      if (!mode) { problems.push("Line " + (i + 1) + ": missing mode."); continue; }
+      if (!isFinite(tokens) || tokens <= 0) { problems.push("Line " + (i + 1) + ": tokens must be above 0."); continue; }
+      if (!isFinite(quota) || quota < 0) { problems.push("Line " + (i + 1) + ": quota must be a number."); continue; }
+      rows.push({ line: i + 1, mode: mode, tokens: tokens, quota: quota });
+    }
+    return { rows: rows, problems: problems };
+  }
+
+  function per1k(q, t) { return (q / t) * 1000; }
+  function fmt(n) { return n >= 1000 ? String(Math.round(n)) : n.toPrecision(3); }
+
+  function cell(tr, text, cls, strike) {
+    var td = document.createElement("td");
+    if (cls) td.className = cls;
+    if (strike) { var s = document.createElement("s"); s.textContent = text; td.appendChild(s); }
+    else td.textContent = text;
+    tr.appendChild(td);
+  }
+
+  function renderTable(modes, order, baseName, struck) {
+    while (bodyEl.firstChild) bodyEl.removeChild(bodyEl.firstChild);
+    order.forEach(function (name) {
+      var m = modes[name];
+      var tr = document.createElement("tr");
+      cell(tr, name === baseName ? name + " (base)" : name);
+      cell(tr, String(m.tokens), "num");
+      cell(tr, String(m.quota), "num");
+      cell(tr, fmt(per1k(m.quota, m.tokens)), "num");
+      bodyEl.appendChild(tr);
+    });
+    struck.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.className = "struck";
+      cell(tr, r.mode, "", true);
+      cell(tr, String(r.tokens), "num", true);
+      cell(tr, String(r.quota), "num", true);
+      cell(tr, "under 2", "num");
+      bodyEl.appendChild(tr);
+    });
+  }
+
+  function fail(msg) {
+    resultEl.textContent = "";
+    errorEl.textContent = msg;
+  }
+
+  function measure() {
+    var parsed = parse(rowsEl.value);
+    var kept = [], struck = [];
+    parsed.rows.forEach(function (r) { (r.quota < FLOOR ? struck : kept).push(r); });
+
+    var modes = {}, order = [];
+    kept.forEach(function (r) {
+      if (!modes[r.mode]) { modes[r.mode] = { tokens: 0, quota: 0 }; order.push(r.mode); }
+      modes[r.mode].tokens += r.tokens;
+      modes[r.mode].quota += r.quota;
+    });
+
+    var want = baseEl.value.trim();
+    var baseName = "";
+    if (want) {
+      for (var i = 0; i < order.length; i++) {
+        if (order[i].toLowerCase() === want.toLowerCase()) { baseName = order[i]; break; }
+      }
+    } else if (order.length) {
+      baseName = order[0];
+    }
+
+    renderTable(modes, order, baseName, struck);
+
+    if (parsed.problems.length) { fail(parsed.problems[0]); return; }
+    if (struck.length) {
+      var names = struck.map(function (r) { return r.mode + " (line " + r.line + ")"; });
+      fail("Too small to measure: " + names.join(", ") + ". Quota must be 2 or more.");
+      return;
+    }
+    if (!parsed.rows.length) { fail("Add usage rows."); return; }
+    if (want && !baseName) { fail("No mode named " + want + "."); return; }
+    if (order.length < 2) { fail("Add a second mode."); return; }
+
+    var b = modes[baseName];
+    var bRate = per1k(b.quota, b.tokens);
+    var out = [];
+    order.forEach(function (name) {
+      if (name === baseName) return;
+      var m = modes[name];
+      out.push(name + ": " + (per1k(m.quota, m.tokens) / bRate).toFixed(2) + "x " + baseName);
+    });
+    errorEl.textContent = "";
+    resultEl.textContent = out.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); measure(); });
+  rowsEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); measure(); }
+  });
+  rowsEl.addEventListener("input", function () { demoTag.hidden = rowsEl.value !== SAMPLE; });
+
+  try { if (localStorage.getItem(KEY) === "1") formatEl.open = true; } catch (e) {}
+  formatEl.addEventListener("toggle", function () {
+    try { localStorage.setItem(KEY, formatEl.open ? "1" : "0"); } catch (e) {}
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("page-hidden", document.hidden);
+  });
+
+  rowsEl.value = SAMPLE;
+  demoTag.hidden = false;
+  measure();
+})();
+</script>
+</body>
+</html>

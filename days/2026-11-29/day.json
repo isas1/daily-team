@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-29",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-11-29\nSeason: 2026-11-09\n\n1. Watch restorer\n   Method: Replace one vague label with a clear action verb.\n   Stance: Cuts until only the core is left.\n   Temperament: Defends a familiar pattern when it helps.\n2. Furniture designer\n   Method: Keep the user's last choice when a panel closes.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Asks for the exact moment the motion should stop.\n3. Ergonomist\n   Method: Make the active state clear without relying on color.\n   Stance: Defends the material.\n   Temperament: Offers two small options before backing one.\n4. Cloud city inspector (future; invented) [guest]\n   Method: Check the weakest edge before adding another layer.\n   Stance: Pushes toward the strange.\n   Temperament: Tests the longest label in the room.\n\nConstraint: Hidden pages stop all animation work.\nTask: Metric card: a card for a service dashboard that changes time range and reveals the selected metric value.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "5775603cd0477d9e23e30610348dc97c5a620ac5941657c381c03821bdf49d17",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "5e3b6c9f20fc1150cd860081"
+    ]
+  },
+  "status": "needs review",
+  "error": null,
+  "decision": "Paste usage rows and press Measure to see how many times more quota each mode costs per token.",
+  "concept": "Quota Ratio",
+  "plan": "# Quota Ratio\n\n## Source and problem\n\n- **Selected source:** `5e3b6c9f20fc1150cd860081`, a Hacker News link to GitHub issue #1890 in `google-antigravity/antigravity-cli`. The saved title is \"Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token\".\n- **Problem:** A user reports that one agent mode uses four times the quota per token of the default mode. Anyone who suspects the same thing has to check their own usage and show a number.\n- **Why this lead:** It is a firsthand report with a measurable claim. It fits one offline page.\n- **Limits:** The saved material holds only the title. There is no issue body, reproduction or confirmation.\n- **Other leads set aside:**\n  - The PDF editor and the trending repositories are showcases. None states a problem.\n  - The account-ban and 2FA posts do not lead to a tool that takes the person's own input.\n- **Known workaround:** None is documented. The usual approach is to copy quota readings and token counts into a spreadsheet and divide by hand.\n\n## First screen (about 25 visible words)\n\n- One textarea labeled `Usage rows`, with sample placeholder `default, 200000, 2`.\n- One optional field labeled `Baseline`.\n- One button labeled `Measure`.\n- One result line.\n- One error line.\n- One collapsible `Format` note. It stays closed until opened.\n\nThe purpose and evidence stay in this record and do not appear on the screen.\n\n## Pitch\n\n**Watch restorer:** Strip it. Rows in, one multiplier out. The button says Measure, because that is what it does. \"Analyze\" names nothing.\n\n**Furniture designer:** When the Format note closes, it stays the way you left it. You come back with tomorrow's numbers and the page has not reset.\n\n**Ergonomist:** Two options for marking a row that fails. Strike it with a text reason, or move it into a \"set aside\" list. I back the text reason. Red alone tells a color-blind reader nothing.\n\n**Cloud city inspector:** Before you divide anything, check the weakest edge. The quota meter only moves in whole units. A run that moved it by 1 could really be anywhere from 0.5 to 1.5. That row is not data. It is noise wearing a number.\n\n## Clash\n\n1. **Cloud city inspector:** Try this. `default, 200000, 2`, then `custom-agent, 200000, 8`. Per thousand tokens that is 0.01 against 0.04. 4.00x. It matches the report.\n2. **Watch restorer:** Good. Then the result line is just `custom-agent: 4.00x default`. Nothing else.\n3. **Ergonomist:** Here is the mistake. Someone runs custom-agent for 5000 tokens, sees the meter tick 1, and pastes it. The spreadsheet says 20x. They file that.\n4. **Furniture designer:** So where does the motion stop? Does the page show 20x and then take it back?\n5. **Cloud city inspector:** It never shows it. Any row with a quota change under 2 is held out before division, and named.\n6. **Ergonomist:** Named in words: \"custom-agent: quota change under 2, too small to measure\". No result line until it is fixed.\n7. **Watch restorer:** A floor of 2 is a familiar rule. Half a unit of rounding on 2 is 25% error, and people can reason about that. Keep it fixed. No slider.\n8. **Furniture designer:** And when they fix the row, the error clears and the same result line fills in. No reset of the baseline they typed.\n\n## Decision\n\nPaste usage rows and press Measure to see how many times more quota each mode costs per token.\n\n**Concept: Quota Ratio**\n\n**Contributions:**\n- **Watch restorer:** The `Measure` verb and the single result-line format.\n- **Furniture designer:** The `Format` note keeps its open or closed state in localStorage. Fixing an error keeps the baseline the user typed.\n- **Ergonomist:** Rejected rows are named in text and marked with a strike. They never rely on color alone.\n- **Cloud city inspector:** The meter-floor rule. Rows with a quota change under 2 are excluded before any ratio is computed.\n\n**Comparison with past projects:**\n- Chained Scale (2026-11-19) also divided measured values. It corrected one print scale against an intended size.\n- Quota Ratio compares modes against a baseline mode. It also applies a resolution floor that refuses rows instead of averaging them.\n- Held Merge and Copy Gap compared lists. This project compares rates.\n\n## Build notes\n\n1. Build the controls:\n   - `solution-rows`: a textarea.\n   - `solution-base`: an optional text input. When empty, the first mode listed is the baseline.\n   - `solution-measure`: a button. Ctrl+Enter also runs it.\n   - `solution-result`: an output with `aria-live=\"polite\"`.\n   - `solution-error`: an error line.\n   - `solution-format`: a native `<details>` element. Its open or closed state persists in localStorage.\n2. Parse each line as `mode, tokens, quota change`.\n   - Sum the tokens and quota per mode.\n   - Before dividing, set aside any row whose quota change is under 2. Name it in `solution-error` and clear `solution-result`.\n   - Otherwise print one line per non-baseline mode as `mode: N.NNx baseline`, using two decimals.\n   - First case: fill `solution-rows` with `default, 200000, 2` and `custom-agent, 200000, 8`, then click `solution-measure`. `solution-result` reads `custom-agent: 4.00x default`.\n3. Style and behavior:\n   - Mono tabular figures, sans labels.\n   - Ink on paper, one blue focus ring.\n   - Struck rows carry a text reason.\n   - No animation. Any future motion must stop on `visibilitychange` when the page is hidden.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Quota Ratio\",\"audience\":\"Developers using Antigravity CLI agent modes who suspect one mode drains quota faster\",\"problem\":\"A user reports custom-agent mode uses 4x quota per token; others need to check their own usage and get a defensible multiplier\",\"interaction\":\"Paste lines of mode, tokens, quota change; optionally type a baseline mode; press Measure\",\"outcome\":\"One line per mode showing quota per token as a multiple of the baseline, e.g. custom-agent: 4.00x default\",\"recovery\":\"Rows with quota change under 2 are named in an error line and no ratio shows; editing or replacing them and pressing Measure restores the result\",\"mechanism\":\"Rows summed per mode; rows below the 2-unit meter floor are excluded before division; ratio is quota per 1k tokens of each mode over the baseline mode\",\"difference\":\"Usual approach: divide quota by tokens in a spreadsheet. Quota Ratio gives the multiplier in one paste and refuses rows too small for the meter, which a spreadsheet would divide into a false 20x\",\"whyNow\":\"One saved Hacker News link to a GitHub issue titled with a 4x quota claim. Only the title is saved; no body, repro or confirmation, so the tool lets people check rather than assume\",\"sourceIds\":[\"5e3b6c9f20fc1150cd860081\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"None documented in saved material; baseline is manual division of quota readings by token counts\",\"gap\":\"Manual division gives no warning when a quota change of 1 is mostly rounding, so short runs produce inflated multipliers\",\"improvement\":\"One paste and one press gives the multiplier; rows with quota change under 2 are refused and named instead of producing a false ratio\",\"signal\":\"consumes 4x quota per token\"},\"craft\":{\"rule\":\"Cloud city inspector, check the weakest edge before adding another layer: rows whose quota change is under 2 are excluded and named before any ratio is computed, so a 5000-token run that ticked the meter once yields an error, not 20x\",\"design\":\"Work surface: Usage rows textarea feeding one result line. Phone: rows, Baseline, Measure, then result and error pinned below. Mono tabular figures, sans labels, ink on paper, blue focus, struck rows with text reason. Sparse, about 25 words. No motion; hidden page stops any\",\"trial\":{\"start\":\"Fresh page, empty Usage rows, empty Baseline\",\"action\":\"Paste default, 200000, 2 and custom-agent, 200000, 8 on two lines; press Measure\",\"result\":\"Result line reads custom-agent: 4.00x default\",\"mistake\":\"Pasting custom-agent, 5000, 1 as the custom row, which manual division would report as 20x\",\"recovery\":\"Error names custom-agent as too small to measure; replace with a row of quota change 2 or more, press Measure, the ratio line returns and Baseline is kept\"}},\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rows\",\"value\":\"default, 200000, 2\\ncustom-agent, 200000, 8\"},{\"action\":\"click\",\"target\":\"solution-measure\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"custom-agent: 4.00x default\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rows\",\"value\":\"default, 100000, 4\\ncustom-agent, 100000, 6\"},{\"action\":\"click\",\"target\":\"solution-measure\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"custom-agent: 1.50x default\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rows\",\"value\":\"default, 200000, 2\\ncustom-agent, 5000, 1\"},{\"action\":\"click\",\"target\":\"solution-measure\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"custom-agent: quota change under 2, too small to measure\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rows\",\"value\":\"default, 200000, 2\\ncustom-agent, 100000, 4\"},{\"action\":\"click\",\"target\":\"solution-measure\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"custom-agent: 4.00x default\"}}],\"alternatives\":[{\"name\":\"Quota Ratio\",\"need\":\"Check whether one agent mode costs more quota per token than another\",\"mechanism\":\"Per-mode sums, 2-unit meter floor excludes noisy rows, ratio against baseline mode\",\"action\":\"Paste mode, tokens, quota change rows and press Measure\",\"result\":\"Per-mode multiplier line such as custom-agent: 4.00x default, or a named too-small row\",\"rejection\":\"Selected: it produces the number the report claims and blocks the most likely false reading\"},{\"name\":\"Issue Packet\",\"need\":\"File a clear reproduction on the issue tracker\",\"mechanism\":\"Form of mode, tokens, quota before and after rendered as a markdown table\",\"action\":\"Fill one form row per run and press Copy\",\"result\":\"Copyable markdown table for the issue comment\",\"rejection\":\"Rejected: formats data but does not tell the person whether the multiplier exists\"},{\"name\":\"Budget Forecast\",\"need\":\"Know how much work remains before quota runs out\",\"mechanism\":\"Remaining quota divided by per-token cost times a chosen multiplier\",\"action\":\"Type remaining quota and pick a mode\",\"result\":\"Tokens left per mode\",\"rejection\":\"Rejected: it assumes the 4x multiplier is known and correct, which the saved evidence does not confirm\"}]}\n```",
+  "planProblems": [
+    "Clash has 0 lines, outside 6 to 10"
+  ],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "3645630b50c927add76682e5223e3bd27dd26c8bf0cc71e3cf370464a2125849",
+      "solutionCheck": {
+        "artifactHash": "3645630b50c927add76682e5223e3bd27dd26c8bf0cc71e3cf370464a2125849",
+        "casesHash": "0a29dd74a8e4791e6e2d8add821d877b3bcbe4dfed6853fe5176e2c2b4f5038d",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Quota Ratio",
+    "audience": "Developers using Antigravity CLI agent modes who suspect one mode drains quota faster",
+    "problem": "A user reports custom-agent mode uses 4x quota per token; others need to check their own usage and get a defensible multiplier",
+    "interaction": "Paste lines of mode, tokens, quota change; optionally type a baseline mode; press Measure",
+    "outcome": "One line per mode showing quota per token as a multiple of the baseline, e.g. custom-agent: 4.00x default",
+    "recovery": "Rows with quota change under 2 are named in an error line and no ratio shows; editing or replacing them and pressing Measure restores the result",
+    "mechanism": "Rows summed per mode; rows below the 2-unit meter floor are excluded before division; ratio is quota per 1k tokens of each mode over the baseline mode",
+    "difference": "Usual approach: divide quota by tokens in a spreadsheet. Quota Ratio gives the multiplier in one paste and refuses rows too small for the meter, which a spreadsheet would divide into a false 20x",
+    "whyNow": "One saved Hacker News link to a GitHub issue titled with a 4x quota claim. Only the title is saved; no body, repro or confirmation, so the tool lets people check rather than assume",
+    "sourceIds": [
+      "5e3b6c9f20fc1150cd860081"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "None documented in saved material; baseline is manual division of quota readings by token counts",
+      "gap": "Manual division gives no warning when a quota change of 1 is mostly rounding, so short runs produce inflated multipliers",
+      "improvement": "One paste and one press gives the multiplier; rows with quota change under 2 are refused and named instead of producing a false ratio",
+      "signal": "consumes 4x quota per token"
+    },
+    "craft": {
+      "rule": "Cloud city inspector, check the weakest edge before adding another layer: rows whose quota change is under 2 are excluded and named before any ratio is computed, so a 5000-token run that ticked the meter once yields an error, not 20x",
+      "design": "Work surface: Usage rows textarea feeding one result line. Phone: rows, Baseline, Measure, then result and error pinned below. Mono tabular figures, sans labels, ink on paper, blue focus, struck rows with text reason. Sparse, about 25 words. No motion; hidden page stops any",
+      "trial": {
+        "start": "Fresh page, empty Usage rows, empty Baseline",
+        "action": "Paste default, 200000, 2 and custom-agent, 200000, 8 on two lines; press Measure",
+        "result": "Result line reads custom-agent: 4.00x default",
+        "mistake": "Pasting custom-agent, 5000, 1 as the custom row, which manual division would report as 20x",
+        "recovery": "Error names custom-agent as too small to measure; replace with a row of quota change 2 or more, press Measure, the ratio line returns and Baseline is kept"
+      }
+    },
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rows",
+            "value": "default, 200000, 2\ncustom-agent, 200000, 8"
+          },
+          {
+            "action": "click",
+            "target": "solution-measure"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "custom-agent: 4.00x default"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rows",
+            "value": "default, 100000, 4\ncustom-agent, 100000, 6"
+          },
+          {
+            "action": "click",
+            "target": "solution-measure"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "custom-agent: 1.50x default"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rows",
+            "value": "default, 200000, 2\ncustom-agent, 5000, 1"
+          },
+          {
+            "action": "click",
+            "target": "solution-measure"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "custom-agent: quota change under 2, too small to measure"
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rows",
+            "value": "default, 200000, 2\ncustom-agent, 100000, 4"
+          },
+          {
+            "action": "click",
+            "target": "solution-measure"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "custom-agent: 4.00x default"
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Quota Ratio",
+        "need": "Check whether one agent mode costs more quota per token than another",
+        "mechanism": "Per-mode sums, 2-unit meter floor excludes noisy rows, ratio against baseline mode",
+        "action": "Paste mode, tokens, quota change rows and press Measure",
+        "result": "Per-mode multiplier line such as custom-agent: 4.00x default, or a named too-small row",
+        "rejection": "Selected: it produces the number the report claims and blocks the most likely false reading"
+      },
+      {
+        "name": "Issue Packet",
+        "need": "File a clear reproduction on the issue tracker",
+        "mechanism": "Form of mode, tokens, quota before and after rendered as a markdown table",
+        "action": "Fill one form row per run and press Copy",
+        "result": "Copyable markdown table for the issue comment",
+        "rejection": "Rejected: formats data but does not tell the person whether the multiplier exists"
+      },
+      {
+        "name": "Budget Forecast",
+        "need": "Know how much work remains before quota runs out",
+        "mechanism": "Remaining quota divided by per-token cost times a chosen multiplier",
+        "action": "Type remaining quota and pick a mode",
+        "result": "Tokens left per mode",
+        "rejection": "Rejected: it assumes the 4x multiplier is known and correct, which the saved evidence does not confirm"
+      }
+    ]
+  },
+  "completed": true
+}
