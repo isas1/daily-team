@@ -13,17 +13,15 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-11-29: Quota Ratio
+### 2026-11-30: Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-<a href="days/2026-11-29/"><img src="days/2026-11-29/team.png" alt="Team for 2026-11-29: Watch restorer · Furniture designer · Ergonomist · Cloud city inspector" width="100%"></a>
+<a href="days/2026-11-30/"><img src="days/2026-11-30/team.png" alt="Team for 2026-11-30: Technical writer · Architectural model maker · Control room operator · Glass moth" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Paste usage rows and press Measure to see how many times more quota each mode costs per token.
+No asset today. No saved lead shows a concrete problem the team can solve.
 
-<a href="days/2026-11-29/"><img src="days/2026-11-29/cover.png" alt="Designed cover for Quota Ratio" width="100%"></a>
-
-[Open the day](days/2026-11-29/) · [Use it](https://isas1.github.io/daily-team/2026-11-29/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-11-30/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +41,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-11-30](days/2026-11-30/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Technical writer · Architectural model maker · Control room operator · Glass moth |
 | [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/cover.png" alt="Quota Ratio" width="160"></a> | Quota Ratio | Watch restorer · Furniture designer · Ergonomist · Cloud city inspector |
 | [2026-11-28](days/2026-11-28/) | <a href="days/2026-11-28/"><img src="days/2026-11-28/cover.png" alt="Copy Gap" width="160"></a> | Copy Gap | Technical illustrator · Cabinet maker · Color grading specialist · Ocean station keeper |
 | [2026-11-27](days/2026-11-27/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Wayfinding designer · Stage illusion builder · Railway signaller · Detail collector |
 | [2026-11-26](days/2026-11-26/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Paper engineer · Simulation modeller · Planetarium presenter · Remote habitat gardener |
 | [2026-11-25](days/2026-11-25/) | <a href="days/2026-11-25/"><img src="days/2026-11-25/cover.png" alt="Held Merge" width="160"></a> | Held Merge | Seismologist · Science demonstrator · Haptic interaction designer · Deep space dispatcher |
 | [2026-11-24](days/2026-11-24/) | No asset | Hold Lane | Voice interface designer · Captioning editor · Optical technician · Copper snail |
-| [2026-11-23](days/2026-11-23/) | No asset | Pair Ledger | Cognitive psychologist · Weather forecaster · Instrument tuner · Returning collaborator |
 
-[All 57 days](ARCHIVE.md)
+[All 58 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

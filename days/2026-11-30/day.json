@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-11-30\nSeason: 2026-11-09\n\n1. Technical writer\n   Method: Count the steps between intent and result, then remove one.\n   Stance: Speaks for the one who finds it.\n   Temperament: Changes their mind after a useful demonstration.\n2. Architectural model maker\n   Method: Replace a fake percentage with an honest pending state.\n   Stance: Insists it must be beautiful.\n   Temperament: Compares every idea to one from another field.\n3. Control room operator\n   Method: Keep the moving part inside a steady layout.\n   Stance: Wants it to last.\n   Temperament: Asks for the simplest case before the general one.\n4. Glass moth (creature; invented) [guest]\n   Method: Find the useful edge without flying toward decoration.\n   Stance: Breaks the frame.\n   Temperament: Asks what a stranger would expect next.\n\nConstraint: Every simulation can pause, advance one step and reset.\nTask: Rhythm sketchpad: an instrument for beginner music students that places beats on a loop and lets them hear how shifting one beat changes the groove.",
+  "provider": "claude",
+  "model": null,
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "f3fd2805b8da3b33cce4c30f7ee45e911a4b2724bd2e09da666fc9ce630bdd18",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": []
+  },
+  "status": "failed",
+  "error": "No saved lead shows a concrete problem the team can solve.",
+  "decision": "",
+  "concept": "",
+  "plan": "",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": []
+}
