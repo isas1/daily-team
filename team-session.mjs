@@ -74,13 +74,17 @@ export const dayTitle = (day) => day.concept || (day.brief || day.task).split(':
 // The task name alone, for subtitles under a concept headline.
 export const taskName = (day) => (day.brief || day.task).split(':')[0].trim();
 
+export function clashSpeakers(text = '') {
+  return [...text.matchAll(/^[ \t]*(?:(?:[-*]|\d+[.)])[ \t]+)?\*\*([^*\n]+?):?\*\*/gm)].map(m => m[1].trim());
+}
+
 // Problems with the session's shape and length, recorded but not retried.
 export function sessionProblems(text) {
   const parts = planSections(text);
   const problems = [];
   for (const h of ['Pitch', 'Clash']) if (parts[h] === undefined) problems.push(`no ${h} section`);
   if (parts.Decision === undefined && parts.Deadlock === undefined) problems.push('no Decision or Deadlock section');
-  const speakers = [...(parts.Clash ?? '').matchAll(/^\s*(?:[-*]\s+)?\*\*([^*\n]+?):?\*\*/gm)].map((m) => m[1].trim());
+  const speakers = clashSpeakers(parts.Clash);
   const [min, max] = CLASH_LINES;
   if (parts.Clash !== undefined && (speakers.length < min || speakers.length > max)) {
     problems.push(`Clash has ${speakers.length} lines, outside ${min} to ${max}`);

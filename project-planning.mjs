@@ -3,6 +3,9 @@ import { FEED_SOURCES } from './feed-planning.mjs';
 import { hash, parsePack } from './component-pack.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { experimentPlanProblems, expectedExperiment, validExperimentInput } from './experiment.mjs';
+import { INLINE_EDIT_CASES, inlineEditCases } from './evals/v4/inline-edit.mjs';
+import { foreverCredit, PILOT_BRIEF } from './forever-mcp.mjs';
 import { solutionCaseProblems, validSolutionReceipt } from './solution-check.mjs';
 
 export const PROJECTS_FROM = '2026-10-31';
@@ -47,8 +50,8 @@ export function projectSource(date) {
   return enabled[((day % enabled.length) + enabled.length) % enabled.length];
 }
 
-export function projectInput({ date, discovery, recent, brief = '', source = null, problemBriefs = [] }) {
-  const solve = date >= SOLUTIONS_FROM;
+export function projectInput({ date, discovery, recent, brief = '', source = null, problemBriefs = [], mission, componentInputs = [], componentHold }) {
+  const solve = Boolean(mission) || date >= SOLUTIONS_FROM;
   const task = brief || (solve
     ? 'Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.'
     : 'Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.');
@@ -58,7 +61,9 @@ export function projectInput({ date, discovery, recent, brief = '', source = nul
   });
   return { schemaVersion: 1, craftVersion: 1, mode: 'project', date, task, request: null,
     sources: discovery.status, custom: Boolean(brief), ...(source ? { feedPolicy: 'one-source-v1', selectedFeed: source.id } : {}),
-    ...(solve ? { solutionVersion: 1, qualityVersion: 1 } : {}),
+    ...(solve ? { solutionVersion: 1, qualityVersion: mission ? 2 : 1 } : {}),
+    ...(mission ? { experimentVersion: 1, mission, componentInputs, ...(componentHold ? { componentHold } : {}),
+      ...(mission === 'component-transfer' && brief === PILOT_BRIEF ? { experimentCaseSet: INLINE_EDIT_CASES } : {}) } : {}),
     candidates: [...(solve && !brief ? problemBriefs : []), ...fresh.map(i => ({ ...i, kind: 'feed' })), { id: 'daily-task', kind: 'task', task }],
     recent, inventory: null };
 }
@@ -126,6 +131,15 @@ export function projectProblems(project, input) {
       problems.push('select exactly one saved problem source, or use the explicit brief');
     }
     problems.push(...solutionProblems(project, source));
+    if (input.experimentVersion === 1) {
+      if (input.experimentCaseSet === INLINE_EDIT_CASES && hash(project.cases ?? null) !== hash(inlineEditCases())) {
+        problems.push('trial does not use the saved Inline Edit Field cases');
+      }
+      problems.push(...experimentPlanProblems(project.experiment, input.mission));
+      if (input.mission === 'component-transfer' && project.cases?.[2]?.preserve !== true) {
+        problems.push('transfer mistake must preserve the initial visible result');
+      }
+    }
   } else if (!Array.isArray(ids) || ids.length > 5 || new Set(ids).size !== ids.length || ids.some(id => !feeds.some(c => c.id === id))) {
     problems.push('project sources must reference unique saved feed IDs');
   } else {
@@ -152,11 +166,22 @@ export function projectProblems(project, input) {
 
 export const parseProject = parsePack; // Same exactly-one fenced JSON parser.
 
+export function projectWithSavedCases(project, input) {
+  return input.experimentCaseSet === INLINE_EDIT_CASES && project && !project.noProblem
+    ? { ...project, cases: inlineEditCases() } : project;
+}
+
 export function assertProjectExport(day, dir) {
   if (!day.projectMode) return;
   if (day.status === 'building') throw new Error('project generation still incomplete');
   const input = JSON.parse(readFileSync(join(dir, 'planning-input.json'), 'utf8'));
   if (input.mode !== 'project' || input.date !== day.date || hash(input) !== day.planning?.inputHash) throw new Error('project input hash/date mismatch');
+  if (input.experimentVersion !== undefined || day.experiment !== undefined || input.qualityVersion === 2) {
+    if (!validExperimentInput(input) || !day.experiment || hash(day.experiment) !== hash(expectedExperiment(day, input))) {
+      throw new Error('invalid experiment receipt');
+    }
+    if (input.componentHold && day.status !== 'failed') throw new Error('held source cannot export an artifact');
+  }
   if (day.status === 'failed') {
     if (input.solutionVersion === 1 && day.artifacts.some(a => a.status !== 'failed')) throw new Error('failed solution exposes an artifact');
     return input;
@@ -170,7 +195,13 @@ export function assertProjectExport(day, dir) {
     if (input.solutionVersion === 1 && (a.status !== 'ok' || !validSolutionReceipt(a.solutionCheck, day.project.cases, a.sha256, input.qualityVersion))) {
       throw new Error('daily solution is missing its passing browser receipt');
     }
-    if (a.status !== 'failed' && (!a.sha256 || hash(readFileSync(join(dir, a.file))) !== a.sha256)) throw new Error('project artifact hash mismatch');
+    if (a.status !== 'failed') {
+      const html = readFileSync(join(dir, a.file), 'utf8');
+      if (!a.sha256 || hash(html) !== a.sha256) throw new Error('project artifact hash mismatch');
+      if (input.mission === 'component-transfer' && !html.includes(foreverCredit(input.componentInputs[0]))) {
+        throw new Error('Forever component credit missing');
+      }
+    }
   }
   return input;
 }

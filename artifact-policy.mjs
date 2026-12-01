@@ -23,6 +23,7 @@ const COMPONENT_MAX_BYTES = 16 * 1024;
 const COMPONENT_MAX_WORDS = 80;
 // Component/pack limit remains ten; new packs default to six distinct tiles plus a demo.
 export const MAX_ARTIFACTS = 10;
+export const EXPERIMENT_SANDBOX = 'allow-scripts';
 export const ARTIFACT_SANDBOX = 'allow-scripts allow-modals allow-downloads allow-popups allow-forms';
 const PIECE_MAX_BYTES = 120 * 1024;
 export const PIECE_FILE = 'piece.html';
@@ -125,6 +126,14 @@ export function checkArtifact(html, mode = 'page') {
   return problems;
 }
 
+export function experimentArtifactProblems(html) {
+  const problems = [];
+  if (/<(?:iframe|frame|object|embed|base)\b/i.test(html)) problems.push('experiment embeds a browsing context');
+  if (/<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b/i.test(html)) problems.push('experiment uses automatic navigation');
+  if (/\b(?:window|globalThis)\s*\.\s*open\s*\(/.test(html)) problems.push('experiment opens a new window');
+  return problems;
+}
+
 // Replaces each library and font tag with the vendored file, after checking its hash.
 // Runs after checkArtifact, so library code is never scanned as if the model wrote it.
 export function inlineVendor(html) {
@@ -156,8 +165,9 @@ export function inlineVendor(html) {
 }
 
 // Blocks all network requests from the artifact.
-export function addCsp(html) {
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${CSP}">`;
+export function addCsp(html, qualityVersion) {
+  const policy = qualityVersion === 2 ? CSP + "; base-uri 'none'; frame-src 'none'; worker-src 'none'" : CSP;
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
   if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => `${m}\n${meta}`);
   if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, (m) => `${m}\n<head>${meta}</head>`);
   return `${meta}\n${html}`;

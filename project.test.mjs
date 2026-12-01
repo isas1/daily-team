@@ -326,7 +326,11 @@ test('problem-first candidates use reviewed Reddit and require direct evidence f
   assert.equal(snapshot.candidates[0].sourceId, 'reddit-reviewed');
   assert.ok(!SOLUTION_FEEDS.some(source => source.id.startsWith('reddit-')));
   assert.equal(reviewedProblems('problem-briefs.json', SOLUTIONS_FROM, [{ usedSources: verified.sourceIds }]).length, 1);
-  assert.equal(reviewedProblems('problem-briefs.json', '2027-03-01', []).length, 0);
+  const previous = reviewedProblems('problem-briefs.json', SOLUTIONS_FROM, []);
+  const fresh = reviewedProblems('problem-briefs.json', '2026-12-01', [{ usedSources: previous.map(lead => lead.id) }]);
+  assert.equal(fresh.length, 4);
+  assert.ok(fresh.every(lead => lead.reviewed === '2026-12-01'));
+  assert.equal(reviewedProblems('problem-briefs.json', '2027-03-02', []).length, 0);
   assert.deepEqual(projectProblems(verified, snapshot), []);
   assert.match(projectProblems({ ...verified, sourceIds: ['daily-task'] }, snapshot).join(';'), /exactly one saved problem/);
   const liveLead = { ...feeds[0], kind: 'feed', summary: 'A printed pattern measures too large', published: SOLUTIONS_FROM };

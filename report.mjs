@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { completeChecked, prepareProvider } from './providers.mjs';
-import { conceptName, parseTeam, planSections, taskName, today } from './team-session.mjs';
+import { clashSpeakers, conceptName, parseTeam, planSections, taskName, today } from './team-session.mjs';
 import { findBanned, sections } from './prompt-rules.mjs';
 import { markdownCell as cell } from './security.mjs';
 
@@ -104,14 +104,16 @@ export function weekDays(root, week) {
     const temperaments = members.map((m) => m.temperament).filter(Boolean);
     const artifacts = (day.artifacts || []).map((a) => {
       const file = join(dir, d, a.file || '');
-      return { file: a.file, lead: a.lead, status: a.status, problems: a.problems || [], bytes: a.file && existsSync(file) ? statSync(file).size : 0 };
+      return { file: a.file, lead: a.lead, status: a.status, ...(a.solutionCheck ? { browserPassed: true } : {}), problems: a.problems || [], bytes: a.file && existsSync(file) ? statSync(file).size : 0 };
     });
     return {
       date: day.date, status: day.status, task: taskName(day), concept: day.concept || conceptName(day.plan || '') || '',
       decision: day.decision || '', constraint, roles: members.filter((m) => !m.guest).map((m) => m.role),
       guest: guest ? { name: guest.role, kind: guest.guest.kind } : null, ...(temperaments.length ? { temperaments } : {}),
       format: current ? 'current' : 'old', deadlock: parts.Deadlock !== undefined, referee: Boolean(day.referee),
-      clashLines: current ? [...parts.Clash.matchAll(/^\s*(?:[-*]\s+)?\*\*([^*\n]+?):?\*\*/gm)].length : null,
+      clashLines: current ? clashSpeakers(parts.Clash).length : null,
+      ...(day.experiment ? { experiment: { mission: day.experiment.mission, verdict: day.experiment.verdict,
+        interactionFamily: day.experiment.interactionFamily, resultType: day.experiment.resultType } } : {}),
       planProblems: day.planProblems || [], artifacts,
     };
   });
@@ -144,7 +146,16 @@ export function metrics(facts) {
   for (const c of changes.commits) byArea[c.area] = (byArea[c.area] ?? 0) + 1;
   const guestKinds = {};
   for (const d of days) if (d.guest) guestKinds[d.guest.kind] = (guestKinds[d.guest.kind] ?? 0) + 1;
+  const trials = days.filter(d => d.experiment);
+  const shipped = trials.filter(d => d.experiment.verdict === 'ship');
+  const occupiedCells = new Set(shipped.map(({ experiment }) => [experiment.interactionFamily, experiment.resultType].join('/'))).size;
   return {
+    ...(trials.length ? { experiments: {
+      attempted: trials.length, built: trials.filter(d => d.artifacts.some(a => a.bytes > 0)).length,
+      browserPassed: trials.filter(d => d.artifacts.some(a => a.browserPassed)).length,
+      review: trials.filter(d => d.planProblems.length > 0 || d.experiment.verdict === 'hold').length,
+      ship: shipped.length, occupiedCells, repeatedCells: shipped.length - occupiedCells,
+    } } : {}),
     days: days.length, failed: days.filter((d) => d.status !== 'ok').length,
     flagged: days.filter((d) => d.planProblems.length || d.artifacts.some((a) => a.problems.length)).length,
     deadlocks: days.filter((d) => d.deadlock).length, refereed: days.filter((d) => d.referee).length,
@@ -186,6 +197,9 @@ export function renderTemplate(facts) {
   out.push('### Summary', '',
     `- Days recorded: ${m.days}${delta('days')}. Failed: ${m.failed}. Flagged for review: ${m.flagged}.`,
     `- Changes to the repository: ${m.commits}${delta('commits')}.`,
+    ...(m.experiments ? ['- V4 experiments: ' + m.experiments.attempted + ' attempts, ' + m.experiments.built
+      + ' builds, ' + m.experiments.browserPassed + ' browser passes, ' + m.experiments.review
+      + ' flagged for review, ' + m.experiments.ship + ' ship verdicts across ' + m.experiments.occupiedCells + ' interaction and result pairs.'] : []),
     ...(m.testsAtEnd != null ? [`- Tests: ${changes.testsAtStart ?? 'none'} at the start of the week, ${m.testsAtEnd} at the end.`] : []), '');
   out.push('### What changed', '');
   if (!changes.commits.length) out.push('No changes this week.', '');

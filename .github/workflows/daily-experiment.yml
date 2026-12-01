@@ -1,0 +1,84 @@
+name: Daily experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      mission:
+        description: Mission to run in shadow mode
+        type: choice
+        options: [component-transfer, solution]
+        default: component-transfer
+      provider:
+        description: Model provider
+        type: choice
+        options: [claude, openrouter]
+        default: claude
+      brief:
+        description: Optional task override
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-experiment
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        if: inputs.provider == 'claude'
+        run: npm install --global @anthropic-ai/claude-code@2.1.288
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.63.0
+          ./node_modules/.bin/playwright install chromium --only-shell
+      - name: Start experiment clock
+        run: |
+          echo "EXPERIMENT_DATE=$(TZ=Europe/Lisbon date +%F)" >> "$GITHUB_ENV"
+          echo "EXPERIMENT_START_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - name: Pin reviewed Forever source
+        if: inputs.mission == 'component-transfer'
+        continue-on-error: true
+        env:
+          FOREVER_KEY: ${{ secrets.FOREVER_KEY }}
+        run: node forever-mcp.mjs ui-microinteractions/32-inline-edit-field "$RUNNER_TEMP/forever-input.json"
+      - name: Run experiment
+        env:
+          MISSION: ${{ inputs.mission }}
+          BRIEF: ${{ inputs.brief }}
+          PROVIDER: ${{ inputs.provider }}
+          OPENROUTER_API_KEY: ${{ inputs.provider == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.provider == 'claude' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          MODEL: ${{ vars.MODEL }}
+        run: |
+          set -- --mission "$MISSION" --date "$EXPERIMENT_DATE" --out "$RUNNER_TEMP/experiment-days"
+          if [ -n "$BRIEF" ]; then set -- "$@" --brief "$BRIEF"; fi
+          if [ "$MISSION" = component-transfer ]; then
+            set -- "$@" --offline --forever-input "$RUNNER_TEMP/forever-input.json"
+          fi
+          node run.mjs "$@"
+      - name: Verify and export result
+        id: export
+        if: always() && env.EXPERIMENT_DATE != ''
+        run: |
+          elapsed_ms=$(($(date +%s%3N) - EXPERIMENT_START_MS))
+          node experiment-export.mjs "$RUNNER_TEMP/experiment-days/$EXPERIMENT_DATE" "$RUNNER_TEMP/experiment-result" "$elapsed_ms"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02c
+        if: always() && steps.export.outcome == 'success'
+        with:
+          name: daily-experiment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/experiment-result
+          if-no-files-found: ignore
+          retention-days: 14
