@@ -130,3 +130,36 @@ using a historical date; `--pack --brief` always retains component mode.
 Publishing verifies these receipts and exports the saved input and project HTML.
 The normal 06:00 UTC schedule uses project mode; workflow dispatch offers project
 or components. Existing culture editions continue as previously scheduled.
+
+## V4 shadow pilot
+
+Run **Daily experiment** by hand in Actions. The default task uses the reviewed
+Forever Inline Edit Field release. Set the repository secret FOREVER_KEY
+and the selected provider secret. The Forever key is present only in the pin
+step. That step verifies the selected source and writes a private input.
+The workflow uploads a verified experiment record and any passing offline
+HTML. The scheduled Daily workflow continues its normal V3 run.
+
+For a local pilot, use a fresh directory outside the archive. Keep the private
+input there for replay. Use the same input file, including its original pin.
+
+    pilot=$(mktemp -d)
+    node forever-mcp.mjs ui-microinteractions/32-inline-edit-field "$pilot/forever.json"
+    node run.mjs --mission component-transfer --forever-input "$pilot/forever.json" --offline --out "$pilot/days"
+
+Replay with the saved planning-input.json, the original private input file,
+the same date, and a fresh output directory. Runner and browser need no Forever
+access on replay. The model still needs its own provider. A source fault
+records a hold. Retry with --force and a valid pin to start again. The shadow
+workflow deletes private inputs with its temporary runner.
+
+The default brief has fixed primary, alternate, mistake and recovery checks
+in evals/v4/inline-edit.mjs. A custom brief uses the plan’s checks. The source
+license notice and a verified hash travel with the finished artifact. The
+experiment verdict and planner format flags are distinct. A ship verdict is
+permission to review a passing artifact in shadow mode.
+
+Before scheduling transfer days, run a hosted code pull with real entitlement,
+review five supervised scenarios, and collect 14 write-free shadow attempts.
+Keep a reviewed queue of at least four eligible evidence briefs before starting
+the paired solution pilot. See evals/v4/README.md for the comparison protocol.

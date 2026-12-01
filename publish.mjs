@@ -19,7 +19,7 @@ import { cardHtml, renderPng, titleCase } from './card.mjs';
 import { hasCover } from './cover.mjs';
 import { assertPackExport } from './component-pack.mjs';
 import { assertProjectExport } from './project-planning.mjs';
-import { ARTIFACT_SANDBOX } from './artifact-policy.mjs';
+import { ARTIFACT_SANDBOX, EXPERIMENT_SANDBOX } from './artifact-policy.mjs';
 import { markdownCell as cell } from './security.mjs';
 
 import { hasSim, highlights, watchHtml, WATCH_FILE } from './sim-view.mjs';
@@ -191,9 +191,10 @@ function readDay(day, daysDir) {
   const dir = join(daysDir, day.date);
   const packInput = assertPackExport(day, dir);
   const projectInput = assertProjectExport(day, dir);
+  const experiment = projectInput?.experimentVersion === 1 ? day.experiment : null;
   const evidence = formatFeedEvidence(day, projectInput ?? packInput ?? readPlanningInput(dir));
   const team = parseTeam(day.team);
-  return { dir, evidence, team, solution: solutionDetails(day, projectInput), solutionError: projectInput?.solutionVersion === 1 ? day.error : null,
+  return { dir, evidence, experiment, team, solution: solutionDetails(day, projectInput), solutionError: projectInput?.solutionVersion === 1 ? day.error : null,
     transcript: session(day, team), cover: hasCover(day, daysDir) };
 }
 
@@ -208,7 +209,7 @@ function writeMarkdown(file, text) {
   if (current !== text) writeFileSync(file, text);
 }
 
-function renderDayReadme(day, pagesUrl, { dir, cover, evidence, team, transcript, solution, solutionError }) {
+function renderDayReadme(day, pagesUrl, { dir, cover, evidence, team, transcript, solution, solutionError, experiment }) {
   const { constraint, season, suggestedBy, members } = team;
   return [
     `# ${day.date}: ${title(day)}`, '',
@@ -216,6 +217,11 @@ function renderDayReadme(day, pagesUrl, { dir, cover, evidence, team, transcript
     `<img src="team.png" alt="Team for ${day.date}: ${esc(memberRoles(members))}" width="100%">`, '',
     `**Task:** ${day.brief || day.task}`, '',
     ...(solution ? [`**Problem:** ${cell(solution.problem)}`, '', `**Improvement:** ${cell(solution.improvement)}`, '', `**Check:** ${solution.verification}`, ''] : []),
+    ...(experiment ? [
+      '**Experiment** ' + cell(experiment.mission + ' · ' + experiment.verdict), '',
+      cell(experiment.finding), '',
+      ...(experiment.source ? ['**Component** [' + cell(experiment.source.title) + '](' + experiment.source.sourceUrl + ') · MIT', ''] : []),
+    ] : []),
     ...(solutionError ? [`**Run result:** ${cell(solutionError)}`, ''] : []),
     ...(day.request ? [`**Request source:** [${cell(day.request.repository)} #${Number(day.request.number)}](https://github.com/${encodeURI(day.request.repository)}/issues/${Number(day.request.number)}). Local prototype; source issue stays open.`, ''] : []),
     ...(suggestedBy ? [`**Suggested by:** ${suggestedBy}`, ''] : []),
@@ -474,11 +480,11 @@ function dayFrames(day, { dir, team }) {
     const component = day.pack?.components.find((c) => c.row === a.row);
     const heading = a.kind === 'piece' ? 'Try it' : component ? component.name
       : a.row ? `Component ${a.row}${lead ? ` · ${lead}` : ''}` : 'Try it';
-    return `<h2>${esc(heading)}${note}</h2>\n<iframe sandbox="${ARTIFACT_SANDBOX}" title="${esc(heading)}" srcdoc="${esc(html)}"></iframe>`;
+    return `<h2>${esc(heading)}${note}</h2>\n<iframe sandbox="${day.experiment ? EXPERIMENT_SANDBOX : ARTIFACT_SANDBOX}" title="${esc(heading)}" srcdoc="${esc(html)}"></iframe>`;
   });
 }
 
-function dayPage(day, repo, archiveHtml, { root, pagesUrl, imagePrefix, current, neighbors }, { dir, cover, evidence, team, transcript, frames, solution }) {
+function dayPage(day, repo, archiveHtml, { root, pagesUrl, imagePrefix, current, neighbors }, { dir, cover, evidence, team, transcript, frames, solution, experiment }) {
   const comparison = existsSync(join(dir, 'comparison.html'))
     ? `<p><a href="${imagePrefix}comparison.html">Compare Opus, Sonnet, and Haiku</a>`
       + (existsSync(join(dir, 'comparison.mp4')) ? ` · <a href="${imagePrefix}comparison.mp4">Watch square video</a>` : '') + '</p>' : '';
@@ -494,6 +500,12 @@ function dayPage(day, repo, archiveHtml, { root, pagesUrl, imagePrefix, current,
     ...(solution ? [`<p><strong>Problem</strong> ${esc(solution.problem)}</p>`] : []),
     ...(solution ? [`<p>${esc(solution.improvement)}</p>`, `<p>${esc(solution.verification)}</p>`,
       ...(solution.source ? [`<p>${esc(solution.source.source)} · ${esc(solution.source.url)}</p>`] : [])] : []),
+    ...(experiment ? [
+      '<p><strong>Experiment</strong> ' + esc(experiment.mission + ' · ' + experiment.verdict) + '</p>',
+      '<p>' + esc(experiment.finding) + '</p>',
+      ...(experiment.source ? ['<p>Component <a href="' + esc(experiment.source.sourceUrl) + '">'
+        + esc(experiment.source.title) + '</a> · MIT</p>'] : []),
+    ] : []),
     ...(!day.edition ? [`<p><a href="${root}editions/">Extra editions</a></p>`] : []),
     day.request ? `<p>Request source: <a href="https://github.com/${esc(day.request.repository)}/issues/${Number(day.request.number)}">${esc(day.request.repository)} #${Number(day.request.number)}</a> · Local prototype</p>` : '',
     `<img class="card" src="${imagePrefix}team.png" alt="Team for ${day.date}: ${esc(memberRoles(team.members))}" loading="lazy">`,

@@ -14,5 +14,37 @@
     "problem": "A spreadsheet beginner needs to screen recurring imports of hundreds of rows, review ambiguous matches, and keep a clean master list.",
     "workaround": "Maintain a workbook macro or set up Power Query, then review potential matches before writing them to the master list.",
     "gap": "Give the user a reusable offline review step with pasted spreadsheet rows, a review queue for near matches and a downloadable merged result. Keep IDs and same-name records distinct until the user decides."
+  },
+  {
+    "reviewed": "2026-12-01",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1t4kb2v/",
+    "title": "Review broken links after a note rename",
+    "problem": "After renaming about 100 notes in Obsidian, a user found unresolved links despite enabling automatic updates.",
+    "workaround": "Undo the renames, restore a backup, or find and replace old links.",
+    "gap": "Compare pasted unresolved links with a current note inventory. Propose only unambiguous replacements and leave ambiguous links for review."
+  },
+  {
+    "reviewed": "2026-12-01",
+    "url": "https://www.reddit.com/r/sewing/comments/1ctnio0/",
+    "title": "Plan a print run for a tiled sewing pattern",
+    "problem": "A sewer taped 76 PDF pages for a multi-piece pattern. Selecting which pages to print and finding the adjoining tiles both cost time.",
+    "workaround": "Print only pages needed for the chosen version, then line up the marks by hand. A print shop can also help.",
+    "gap": "Turn a pasted page grid and chosen piece ranges into an ordered print and tape checklist. Skip unused tiles."
+  },
+  {
+    "reviewed": "2026-12-01",
+    "url": "https://www.reddit.com/r/aegisub/comments/1wa2lug/",
+    "title": "Tell subtitle offset from timing drift",
+    "problem": "Subtitles look out of sync in another player. The fix depends on whether the mismatch stays constant or grows.",
+    "workaround": "Use Shift Times for a constant offset. Check for variable frame rate and consider transcoding or retiming when drift grows.",
+    "gap": "Compare two time anchors and show whether to shift or investigate drift, with no media upload."
+  },
+  {
+    "reviewed": "2026-12-01",
+    "url": "https://www.reddit.com/r/3Dprinting/comments/1fjmj6e/",
+    "title": "Check if a partial filament spool can finish a print",
+    "problem": "Makers weigh partial spools to compare remaining filament with the slicer estimate. Empty spool weights vary.",
+    "workaround": "Subtract the estimated empty spool weight from the measured total, then compare the result with slicer grams.",
+    "gap": "Use a range of empty spool weights and a stated reserve to classify the job as fits, short, or uncertain."
   }
 ]
