@@ -56,7 +56,21 @@ async function tabTo(control, page, target) {
   throw new Error(target + ' cannot take keyboard focus');
 }
 
-async function checkCheckpoint(frame, entry, keyboard, naturalTab, page) {
+async function enterText(control, page, value) {
+  const acceptsText = await control.evaluate(el => el.isContentEditable || el.matches(
+    'textarea, input:not([type]), input:is([type="text"], [type="search"], [type="tel"], [type="url"], [type="email"], [type="password"], [type="number"])'));
+  // Segmented native controls have no portable keystroke sequence for their ISO values.
+  if (!acceptsText) return control.fill(value);
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.press('Backspace');
+  const lines = value.split(/\r\n|\n|\r/);
+  for (const [index, line] of lines.entries()) {
+    if (index) await page.keyboard.press('Enter');
+    if (line) await page.keyboard.type(line);
+  }
+}
+
+async function checkCheckpoint(frame, entry, { keyboard, naturalTab, touch, page }) {
   try {
     // The builder never sees the planner's error wording, so a mistake passes on any new visible message.
     const loose = entry.phase === 'mistake';
@@ -70,7 +84,8 @@ async function checkCheckpoint(frame, entry, keyboard, naturalTab, page) {
           throw new Error(`${target} cannot take keyboard focus`);
         }
       }
-      if (action === 'fill') await control.fill(value);
+      if (action === 'fill' && naturalTab) await enterText(control, page, value);
+      else if (action === 'fill') await control.fill(value);
       else if (action === 'select') await control.selectOption(value);
       else if (keyboard) {
         if (action !== 'click') {
@@ -79,6 +94,12 @@ async function checkCheckpoint(frame, entry, keyboard, naturalTab, page) {
         } else {
           const key = await control.evaluate(el => el.matches('input[type="checkbox"], input[type="radio"]') ? 'Space' : 'Enter');
           await control.press(key);
+        }
+      } else if (touch) {
+        if (action === 'click') await control.tap();
+        else {
+          if (await control.isChecked() !== (action === 'check')) await control.tap();
+          if (await control.isChecked() !== (action === 'check')) throw new Error(`${target} did not change on tap`);
         }
       } else await control[action]();
     }
@@ -96,12 +117,12 @@ async function checkCheckpoint(frame, entry, keyboard, naturalTab, page) {
     await result.waitFor({ state: 'visible' });
     if (clean(await result.innerText()) !== expected) throw new Error('unexpected output');
   } catch (error) {
-    const reason = error.message.match(/^solution-[\w-]+ (?:cannot take keyboard focus|did not change with Space)$/)?.[0];
+    const reason = error.message.match(/^solution-[\w-]+ (?:cannot take keyboard focus|did not change with Space|did not change on tap)$/)?.[0];
     throw new Error(`browser ${keyboard ? 'keyboard ' : ''}${entry.phase} failed: ${reason || `${entry.expect.target} did not show the expected visible result after the saved steps`}`);
   }
 }
 
-async function checkJourney(context, wrapper, entries, { phoneFit, keyboard, naturalTab, output }) {
+async function checkJourney(context, wrapper, entries, { phoneFit, keyboard, naturalTab, touch, output }) {
   const page = await context.newPage();
   const failures = [];
   if (naturalTab !== undefined) page.on('console', message => {
@@ -120,7 +141,7 @@ async function checkJourney(context, wrapper, entries, { phoneFit, keyboard, nat
     const retained = entry.preserve ? frame.locator('#' + output) : null;
     const before = retained ? clean(await retained.innerText()) : null;
     if (retained && (!before || !await retained.isVisible())) throw new Error('mistake case has no initial result to retain');
-    await checkCheckpoint(frame, entry, keyboard, naturalTab, page);
+    await checkCheckpoint(frame, entry, { keyboard, naturalTab, touch, page });
     if (retained && (!await retained.isVisible() || clean(await retained.innerText()) !== before)) {
       throw new Error('browser mistake changed the last good result');
     }
@@ -137,9 +158,11 @@ async function checkJourney(context, wrapper, entries, { phoneFit, keyboard, nat
 
 export async function checkSolution(browser, html, cases, qualityVersion) {
   const strict = qualityVersion === 2;
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
-  try {
-    let attemptedRequest = false;
+  const contexts = [];
+  let attemptedRequest = false;
+  const newContext = async options => {
+    const context = await browser.newContext({ ...options, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    contexts.push(context);
     await context.route('**/*', route => {
       attemptedRequest = true;
       return route.abort();
@@ -148,22 +171,30 @@ export async function checkSolution(browser, html, cases, qualityVersion) {
       context.on('page', page => page.on('popup', popup => { attemptedRequest = true; void popup.close(); }));
       await context.routeWebSocket('**/*', socket => { attemptedRequest = true; void socket.close(); });
     }
+    return context;
+  };
+  try {
+    const phone = await newContext({ viewport: { width: 390, height: 844 }, ...(strict ? { isMobile: true, hasTouch: true } : {}) });
+    const desktop = strict ? await newContext({ viewport: { width: 1024, height: 768 } }) : phone;
     const srcdoc = html.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    const wrapper = `<style>body{margin:0}iframe{border:0;width:100%;height:100vh}</style><iframe sandbox="${strict ? EXPERIMENT_SANDBOX : ARTIFACT_SANDBOX}" title="Try it" srcdoc="${srcdoc}"></iframe>`;
+    const viewport = strict ? '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' : '';
+    const wrapper = `${viewport}<style>body{margin:0}iframe{border:0;width:100%;height:100vh}</style><iframe sandbox="${strict ? EXPERIMENT_SANDBOX : ARTIFACT_SANDBOX}" title="Try it" srcdoc="${srcdoc}"></iframe>`;
     const [primary, alternate, mistake, recovery] = cases;
     const phoneFit = qualityVersion === 1 || strict;
-    const journeys = [[primary], [alternate], [mistake, recovery]]
-      .map(entries => checkJourney(context, wrapper, entries, {
-        phoneFit, keyboard: false, naturalTab: strict ? false : undefined, output: primary.expect.target,
-      }));
-    if (phoneFit) journeys.push(checkJourney(context, wrapper, [alternate], { phoneFit: false, keyboard: true, naturalTab: strict || undefined }));
-    const results = await Promise.allSettled(journeys);
+    const journeys = [[primary], [alternate], [mistake, recovery]];
+    const checks = journeys.map(entries => checkJourney(phone, wrapper, entries, {
+      phoneFit, keyboard: false, naturalTab: strict ? false : undefined, touch: strict, output: primary.expect.target,
+    }));
+    if (phoneFit) for (const entries of strict ? journeys : [[alternate]]) {
+      checks.push(checkJourney(desktop, wrapper, entries, { keyboard: true, naturalTab: strict || undefined, output: primary.expect.target }));
+    }
+    const results = await Promise.allSettled(checks);
     const failure = results.find(result => result.status === 'rejected');
     if (failure) throw failure.reason;
     if (attemptedRequest) throw new Error('browser attempted an external request');
     return { artifactHash: hash(html), casesHash: hash(cases), passed: [...PHASES],
-      ...(phoneFit ? { quality: { phoneFit: true, keyboardReplay: true, ...(strict ? { offline: true, naturalTab: true } : {}) } } : {}) };
+      ...(phoneFit ? { quality: { phoneFit: true, keyboardReplay: true, ...(strict ? { offline: true, naturalTab: true, touchReplay: true, keyboardEveryPhase: true } : {}) } } : {}) };
   } finally {
-    await context.close();
+    await Promise.all(contexts.map(context => context.close()));
   }
 }

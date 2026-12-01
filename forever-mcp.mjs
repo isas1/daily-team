@@ -1,4 +1,4 @@
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readFileSync, readSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { hash } from './component-pack.mjs';
 
@@ -32,7 +32,7 @@ export function validForeverPin(pin) {
     && Object.entries(PILOT_COMPONENT).every(([key, value]) => pin[key] === value)
     && typeof pin.componentId === 'string' && /^[a-z0-9:/_-]{1,160}$/i.test(pin.componentId)
     && typeof pin.pulledAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(pin.pulledAt)
-    && Number.isFinite(Date.parse(pin.pulledAt));
+    && Number.isFinite(Date.parse(pin.pulledAt)) && new Date(pin.pulledAt).toISOString() === pin.pulledAt;
 }
 
 export function checkedForeverInput(input) {
@@ -43,22 +43,32 @@ export function checkedForeverInput(input) {
 
 export function readForeverInput(file) {
   if (!file) fail('source_missing');
-  let value;
+  let value, fd;
   try {
-    const info = statSync(file);
+    // Open once, then check the opened file and cap the bytes read even if it grows.
+    fd = openSync(file, constants.O_RDONLY | constants.O_NONBLOCK);
+    const info = fstatSync(fd);
     if (!info.isFile() || info.size > MAX_RESPONSE) fail('source_mismatch');
-    const data = readFileSync(file);
-    if (data.length > MAX_RESPONSE) fail('source_mismatch');
-    value = JSON.parse(data);
+    const data = Buffer.alloc(MAX_RESPONSE + 1);
+    let used = 0;
+    while (used < data.length) {
+      const count = readSync(fd, data, used, data.length - used, null);
+      if (count === 0) break;
+      used += count;
+    }
+    if (used > MAX_RESPONSE) fail('source_mismatch');
+    value = JSON.parse(data.subarray(0, used));
   } catch (error) {
     if (error instanceof ForeverInputError) throw error;
     fail(error.code === 'ENOENT' ? 'source_missing' : 'source_mismatch');
+  } finally {
+    if (fd !== undefined) closeSync(fd);
   }
   if (value?.schemaVersion === 1 && SOURCE_HOLDS.includes(value.hold)) fail(value.hold);
   return checkedForeverInput(value);
 }
 
-async function responseJson(response) {
+async function responseJson(response, signal) {
   const reader = response.body?.getReader();
   if (!reader) fail('bad_response');
   const chunks = [];
@@ -68,13 +78,13 @@ async function responseJson(response) {
       const { value, done } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_RESPONSE) { await reader.cancel(); fail('bad_response'); }
+      if (size > MAX_RESPONSE) { void reader.cancel().catch(() => {}); fail('bad_response'); }
       chunks.push(value);
     }
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, size)));
   } catch (error) {
     if (error instanceof ForeverInputError) throw error;
-    fail(error.name === 'TimeoutError' ? 'timeout' : 'bad_response');
+    fail(signal.reason?.name === 'TimeoutError' || error?.name === 'TimeoutError' ? 'timeout' : 'bad_response');
   } finally { reader.releaseLock(); }
 }
 
@@ -82,6 +92,7 @@ function toolError(code) {
   if (['AUTH_REQUIRED', 'FORBIDDEN_KEYLESS_CODE'].includes(code)) fail('auth_required');
   if (['COPY_QUOTA_EXCEEDED', 'DAILY_LIMIT', 'RATE_LIMITED'].includes(code)) fail('quota_exceeded');
   if (code === 'UNAVAILABLE') fail('unavailable');
+  if (code === 'NOT_FOUND') fail('not_found');
   fail('bad_response');
 }
 
@@ -91,29 +102,38 @@ export async function fetchForeverInput({ slug = PILOT_COMPONENT.slug, key, fetc
   let id = 0;
   async function rpc(method, params, { code = false, notification = false } = {}) {
     const message = { jsonrpc: '2.0', ...(notification ? {} : { id: ++id }), method, params };
+    const signal = AbortSignal.timeout(8_000);
     let response;
     try {
       response = await fetcher(ENDPOINT, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8_000),
+        method: 'POST', redirect: 'error', signal,
         headers: { Accept: 'application/json, text/event-stream', 'Content-Type': 'application/json',
           'MCP-Protocol-Version': PROTOCOL, ...(code ? { Authorization: `Bearer ${key}` } : {}) },
         body: JSON.stringify(message),
       });
-    } catch (error) { fail(error.name === 'TimeoutError' ? 'timeout' : 'unavailable'); }
-    if (response.status === 401 || response.status === 403) fail('auth_required');
-    if (response.status === 429) fail('quota_exceeded');
-    if (response.status >= 500) fail('unavailable');
-    if (notification && response.status === 202) return;
-    if (!response.ok || notification || !/^application\/json\b/i.test(response.headers.get('Content-Type') || '')) fail('bad_response');
-    const body = await responseJson(response);
+    } catch (error) { fail(error?.name === 'TimeoutError' ? 'timeout' : 'unavailable'); }
+    try {
+      if (response.status === 401 || response.status === 403) fail('auth_required');
+      if (response.status === 429) fail('quota_exceeded');
+      if (response.status >= 500) fail('unavailable');
+      if (!response.ok || (notification
+        ? response.status !== 202
+        : !/^application\/json(?:\s*;|\s*$)/i.test(response.headers.get('Content-Type') || ''))) fail('bad_response');
+    } catch (error) {
+      void response.body?.cancel().catch(() => {});
+      throw error;
+    }
+    if (notification) return;
+    const body = await responseJson(response, signal);
     if (body?.jsonrpc !== '2.0' || body.id !== message.id || !body.result || body.error) fail('bad_response');
     if (body.result.isError) toolError(body.result.structuredContent?.error?.code);
     return body.result;
   }
   const call = async (name, args, options) => {
     const result = await rpc('tools/call', { name, arguments: args }, options);
-    if (!result.structuredContent || result.isError !== false) fail('bad_response');
-    return result.structuredContent;
+    const content = result.structuredContent;
+    if (!content || typeof content !== 'object' || Array.isArray(content) || result.isError !== false) fail('bad_response');
+    return content;
   };
   const init = await rpc('initialize', { protocolVersion: PROTOCOL, capabilities: {},
     clientInfo: { name: 'daily-team-v4', version: '1.0' } });
@@ -129,13 +149,13 @@ export async function fetchForeverInput({ slug = PILOT_COMPONENT.slug, key, fetc
   const selected = { version_id: PILOT_COMPONENT.versionId };
   if (hit.version_id !== selected.version_id) fail('source_mismatch');
   const details = await call('get_component', selected);
-  const licence = await call('get_license', selected);
   const pin = { ...PILOT_COMPONENT, componentId: details.component_id, pulledAt: now().toISOString() };
   if (!validForeverPin(pin) || details.component_id !== hit.component_id || details.slug !== slug
       || details.version_id !== pin.versionId || details.source_url !== pin.sourceUrl
       || details.content_hash !== pin.sourceHash || details.license?.id !== pin.license
-      || licence.license?.id !== pin.license
       || !Number.isInteger(details.byte_length) || details.byte_length < 1 || details.byte_length > MAX_SOURCE) fail('source_mismatch');
+  const licence = await call('get_license', selected);
+  if (licence.slug !== slug || licence.version_id !== pin.versionId || licence.license?.id !== pin.license) fail('source_mismatch');
 
   // Retrying a transient transport loss only repeats this pinned identity.
   const pull = () => call('get_component_code', { ...selected, format: 'html' }, { code: true });
@@ -149,9 +169,9 @@ export async function fetchForeverInput({ slug = PILOT_COMPONENT.slug, key, fetc
       || source.content_hash !== pin.sourceHash || source.license?.id !== pin.license || source.format !== 'html'
       || source.truncated !== false || typeof source.code !== 'string'
       || Buffer.byteLength(source.code) !== source.byte_length) fail('source_mismatch');
-  const header = /^<!--\n  SPDX-License-Identifier: MIT\n  Forever Components: [^\n]+\n  Source: [^\n]+\n  Licence: https:\/\/forevercomponents\.com\/licence\n-->\n/;
-  if (!header.test(source.code)) fail('source_mismatch');
-  const html = source.code.replace(header, '');
+  const header = `<!--\n  SPDX-License-Identifier: ${pin.license}\n  Forever Components: ${pin.slug}\n  Source: ${pin.sourceUrl}\n  Licence: https://forevercomponents.com/licence\n-->\n`;
+  if (!source.code.startsWith(header)) fail('source_mismatch');
+  const html = source.code.slice(header.length);
   if (Buffer.byteLength(html) !== details.byte_length) fail('source_mismatch');
   return checkedForeverInput({ schemaVersion: 1, pin, html });
 }

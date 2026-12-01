@@ -138,7 +138,10 @@ Forever Inline Edit Field release. Set the repository secret FOREVER_KEY
 and the selected provider secret. The Forever key is present only in the pin
 step. That step verifies the selected source and writes a private input.
 The workflow uploads a verified experiment record and any passing offline
-HTML. The scheduled Daily workflow continues its normal V3 run.
+HTML. The export includes actual model names, a receipt hash, and elapsed time
+from before the source pull through runner exit. Install time is excluded.
+Record model cost separately from provider usage. The scheduled Daily workflow
+continues its normal V3 run.
 
 For a local pilot, use a fresh directory outside the archive. Keep the private
 input there for replay. Use the same input file, including its original pin.
@@ -154,7 +157,8 @@ records a hold. Retry with --force and a valid pin to start again. The shadow
 workflow deletes private inputs with its temporary runner.
 
 The default brief has fixed primary, alternate, mistake and recovery checks
-in evals/v4/inline-edit.mjs. A custom brief uses the plan’s checks. The source
+in evals/v4/inline-edit.mjs. Chromium runs the four stages with phone taps and
+desktop keyboard controls. A custom brief uses the plan’s checks. The source
 license notice and a verified hash travel with the finished artifact. The
 experiment verdict and planner format flags are distinct. A ship verdict is
 permission to review a passing artifact in shadow mode.

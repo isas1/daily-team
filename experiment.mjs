@@ -49,7 +49,7 @@ export function experimentRecord(day, input, verdict, reason = null) {
     source: input.componentInputs[0] ?? null,
     inputHash: hash(input),
     models: { planner: day.model, builder: artifact?.model ?? null },
-    rubricVersion: 'browser-v2',
+    rubricVersion: check?.quality?.touchReplay && check?.quality?.keyboardEveryPhase ? 'browser-v2.1' : 'browser-v2',
     ...(plan ? { hypothesis: plan.hypothesis, baseline: plan.baseline, interactionFamily: plan.interactionFamily,
       resultType: plan.resultType, neighbors: neighbors(day.project, input.recent), ...(input.mission === 'component-transfer' ? { reusedControl: plan.reusedControl } : {}) } : {}),
     evidence: check ? { artifactHash: check.artifactHash, casesHash: check.casesHash } : null,

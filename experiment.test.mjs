@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { hash } from './component-pack.mjs';
+import { exportExperiment } from './experiment-export.mjs';
 import { assertProjectExport, projectInput, projectWithSavedCases } from './project-planning.mjs';
 import { PILOT_BRIEF, PILOT_COMPONENT } from './forever-mcp.mjs';
 import { addCsp, experimentArtifactProblems } from './artifact-policy.mjs';
@@ -49,9 +50,25 @@ test('transfer snapshot holds when its private replay input is absent and protec
     assert.ok(!existsSync(join(dir, 'forever-input.json')));
     assertProjectExport(day, dir);
 
+    const exportDir = join(root, 'export');
+    exportExperiment(dir, exportDir, 2345);
+    assert.deepEqual(readdirSync(exportDir), ['experiment.json']);
+    const exported = parse(join(exportDir, 'experiment.json'));
+    assert.equal(exported.receiptHash, hash(day.experiment));
+    assert.equal(exported.elapsedMs, 2345);
+    assert.equal(exported.browserPass, false);
+    assert.equal(exported.source.sourceHash, pin.sourceHash);
+    assert.equal(exported.provider, day.provider);
+    assert.ok(!('plan' in exported));
+    assert.throws(() => exportExperiment(dir, join(root, 'invalid-time'), -1), /elapsed time/);
+
     const artifact = join(dir, 'sentinel.html');
     writeFileSync(artifact, 'Previous work');
     const complete = { ...day, status: 'ok' };
+    const forged = join(root, 'forged');
+    writeFileSync(path, JSON.stringify({ ...day, experiment: { ...day.experiment, verdict: 'ship' } }));
+    assert.throws(() => exportExperiment(dir, forged, 123), /invalid experiment receipt/);
+    assert.ok(!existsSync(forged));
     writeFileSync(path, JSON.stringify(complete));
     const corrupt = join(root, 'private.json');
     writeFileSync(corrupt, JSON.stringify({ schemaVersion: 1, pin, html: '<html>wrong</html>' }));
@@ -144,6 +161,8 @@ test('V4 Chromium validates real Tab navigation, prior state, and offline behavi
     const html = addCsp(fixture, 2);
     const receipt = await checkSolution(browser, html, cases, 2);
     assert.ok(validSolutionReceipt(receipt, cases, hash(html), 2));
+    assert.equal(receipt.quality.touchReplay, true);
+    assert.equal(receipt.quality.keyboardEveryPhase, true);
     assert.ok(!validSolutionReceipt({ ...receipt, quality: { phoneFit: true, keyboardReplay: true } }, cases, hash(html), 2));
     const takesResult = fixture.replace('error.textContent = "Enter a letter";', 'output.textContent = ""; error.textContent = "Enter a letter";');
     await assert.rejects(checkSolution(browser, addCsp(takesResult, 2), cases, 2), /last good result/);
