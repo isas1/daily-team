@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitle shift or scale</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #55524b;
+    --paper: #f6f3ec;
+    --card: #fffdf8;
+    --line: #cfc9bc;
+    --blue: #1f4fa8;
+    --amber: #8a5a00;
+    --red: #b3261e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.4 var(--sans); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 14px 0; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .lead { margin: 0 0 14px; color: var(--muted); }
+  form { margin: 0; }
+  .anchors { display: grid; grid-template-columns: 1fr; gap: 10px; position: relative; }
+  .demo {
+    position: absolute; top: -2px; right: 0;
+    font: 600 0.72rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); border: 1.5px solid var(--line); border-radius: 4px; padding: 3px 6px;
+    background: var(--card);
+  }
+  fieldset {
+    margin: 0; padding: 8px 10px 10px; border: 1.5px solid var(--line); border-radius: 8px;
+    background: var(--card); min-width: 0;
+  }
+  legend { font-weight: 600; padding: 0 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 2px; }
+  input {
+    width: 100%; min-width: 0; font: 1rem/1.2 var(--mono); font-variant-numeric: tabular-nums;
+    padding: 9px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink);
+  }
+  input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+  .rail { display: block; width: 100%; height: 72px; margin: 10px 0 4px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+  button {
+    font: 600 1rem/1 var(--sans); min-height: 44px; padding: 0 16px; border-radius: 6px;
+    border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  button.primary { background: var(--ink); color: var(--paper); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .out {
+    position: sticky; bottom: 0; background: var(--paper);
+    border-top: 1.5px solid var(--line); padding: 10px 0 12px; z-index: 2;
+  }
+  .res {
+    display: flex; gap: 10px; align-items: center; justify-content: space-between;
+    border-left: 4px solid var(--line); padding: 4px 0 4px 10px; min-height: 48px;
+  }
+  .res[data-state="shift"] { border-left-color: var(--blue); }
+  .res[data-state="scale"] { border-left-color: var(--amber); }
+  .res[data-state="drift"] { border-left-color: var(--ink); }
+  .res[data-state="error"] { border-left-color: var(--red); }
+  .res-text { min-width: 0; }
+  #solution-result { display: block; font: 600 1rem/1.3 var(--mono); overflow-wrap: anywhere; }
+  .res[data-state="shift"] #solution-result { color: var(--blue); }
+  .res[data-state="scale"] #solution-result { color: var(--amber); }
+  #solution-span { display: block; font: 0.85rem/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  #solution-error { margin: 0; color: var(--red); font-weight: 600; }
+  #solution-error:empty { display: none; }
+  #status { font-size: 0.85rem; color: var(--muted); }
+  details { margin: 18px 0 24px; border-top: 1.5px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  details ul { padding-left: 18px; margin: 8px 0; }
+  details li { margin-bottom: 6px; }
+  details a { color: var(--blue); }
+  @media (min-width: 640px) {
+    main { padding-top: 28px; }
+    .anchors { grid-template-columns: 1fr 1fr; padding-top: 0; }
+    .demo { top: -26px; }
+    .out { position: static; border-top: 0; padding-top: 0; }
+  }
+  @media (max-width: 639px) {
+    .anchors { padding-top: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Subtitle shift or scale</h1>
+  <p class="lead">Enter when two lines show and when they're heard.</p>
+
+  <form id="form" novalidate autocomplete="off">
+    <div class="anchors">
+      <span class="demo" id="demo">Demo</span>
+      <fieldset>
+        <legend>Early</legend>
+        <div class="pair">
+          <div>
+            <label for="solution-sub1">Shown</label>
+            <input id="solution-sub1" type="text" spellcheck="false" placeholder="h:mm:ss.mmm">
+          </div>
+          <div>
+            <label for="solution-heard1">Heard</label>
+            <input id="solution-heard1" type="text" spellcheck="false" placeholder="h:mm:ss.mmm">
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Late</legend>
+        <div class="pair">
+          <div>
+            <label for="solution-sub2">Shown</label>
+            <input id="solution-sub2" type="text" spellcheck="false" placeholder="h:mm:ss.mmm">
+          </div>
+          <div>
+            <label for="solution-heard2">Heard</label>
+            <input id="solution-heard2" type="text" spellcheck="false" placeholder="h:mm:ss.mmm">
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <svg class="rail" id="rail" role="img" aria-label="Offset rail" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <div class="actions">
+      <button type="submit" class="primary" id="solution-check">Check</button>
+      <button type="button" id="solution-swap">Swap</button>
+      <button type="button" id="solution-reset">Reset</button>
+    </div>
+
+    <div class="out">
+      <div class="res" id="res" data-state="">
+        <div class="res-text">
+          <output id="solution-result" for="solution-sub1 solution-heard1 solution-sub2 solution-heard2" aria-live="polite"></output>
+          <span id="solution-span"></span>
+          <p id="solution-error" role="alert"></p>
+        </div>
+        <button type="button" id="solution-copy" disabled>Copy</button>
+      </div>
+      <span id="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Puppet maker (lead): rail with 1.5px offset bars matched to the timecode stroke; PAL sample run.</li>
+      <li>Flight deck designer: result order Shift, then Scale with its fps pair, then Investigate; 24/25 refusal test.</li>
+      <li>Medical illustrator: same-line mistake, span guard and error text, span readout, no-motion check.</li>
+      <li>Pocket octopus (guest): one action per control; Reset empties the fields; Swap reverses columns and flips the ratio label.</li>
+    </ul>
+    <p>Source: <a href="https://www.reddit.com/r/aegisub/comments/1wa2lug/">Tell subtitle offset from timing drift</a> (r/aegisub).</p>
+    <p>Demo values are local samples. Nothing is uploaded.</p>
+  </details>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var F = ["solution-sub1", "solution-heard1", "solution-sub2", "solution-heard2"].map($);
+  var NAMES = ["Early shown", "Early heard", "Late shown", "Late heard"];
+  var DEMO = ["0:01:00.000", "0:00:57.542", "0:40:00.000", "0:38:21.696"];
+  var FPS = [23.976, 24, 25];
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  var result = $("solution-result"), span = $("solution-span"), err = $("solution-error");
+  var res = $("res"), copyBtn = $("solution-copy"), status = $("status");
+  var rail = $("rail"), demoTag = $("demo");
+  var last = null, frame = 0, statusTimer = 0;
+
+  function parse(s) {
+    var m = /^(?:(\d+):)?([0-5]?\d):([0-5]?\d)(?:[.,](\d{1,3}))?$/.exec(s.trim());
+    if (!m) return null;
+    var ms = m[4] ? Number((m[4] + "00").slice(0, 3)) : 0;
+    return Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + ms;
+  }
+
+  function signed(x, dp) {
+    var lim = 0.5 * Math.pow(10, -dp);
+    var sign = (x < 0 && Math.abs(x) >= lim) ? "-" : "+";
+    return sign + Math.abs(x).toFixed(dp);
+  }
+
+  function clearOut() {
+    result.textContent = "";
+    span.textContent = "";
+    err.textContent = "";
+    res.setAttribute("data-state", "");
+    copyBtn.disabled = true;
+    last = null;
+    schedule();
+  }
+
+  function fail(i, msg, focus) {
+    clearOut();
+    err.textContent = msg;
+    res.setAttribute("data-state", "error");
+    F[i].setAttribute("aria-invalid", "true");
+    if (focus) F[i].focus();
+  }
+
+  function compute(focus) {
+    F.forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    var v = [];
+    for (var i = 0; i < 4; i++) {
+      var raw = F[i].value;
+      if (!raw.trim()) { fail(i, "Fill in " + NAMES[i] + ".", focus); return; }
+      var t = parse(raw);
+      if (t === null) { fail(i, NAMES[i] + ": use h:mm:ss.mmm", focus); return; }
+      v.push(t);
+    }
+    var s1 = v[0], h1 = v[1], s2 = v[2], h2 = v[3];
+    if (s2 <= s1) { fail(2, "Late shown must be after early shown.", focus); return; }
+
+    var o1 = h1 - s1, o2 = h2 - s2;
+    var spanMin = (s2 - s1) / 60000;
+    var text, state;
+
+    if (Math.abs(o2 - o1) <= 100) {
+      state = "shift";
+      text = "Shift all lines " + signed((o1 + o2) / 2000, 3) + " s";
+    } else {
+      var a = (h2 - h1) / (s2 - s1);
+      var best = null;
+      for (var x = 0; x < FPS.length; x++) {
+        for (var y = 0; y < FPS.length; y++) {
+          if (x === y) continue;
+          var r = FPS[x] / FPS[y];
+          var rel = Math.abs(a / r - 1);
+          if (rel <= 0.0005 && (!best || rel < best.rel)) best = { r: r, from: FPS[x], to: FPS[y], rel: rel };
+        }
+      }
+      if (best) {
+        state = "scale";
+        var b = ((h1 - best.r * s1) + (h2 - best.r * s2)) / 2000;
+        text = "Scale all lines by " + best.r.toFixed(5) + " (" + best.from + " to " + best.to + " fps)";
+        if (Math.abs(b) >= 0.0005) text += " then shift " + signed(b, 3) + " s";
+      } else {
+        state = "drift";
+        var perMin = ((o2 - o1) / 1000) / spanMin;
+        text = "Drift " + signed(perMin, 2) + " s per minute: check variable frame rate";
+      }
+    }
+
+    err.textContent = "";
+    result.textContent = text;
+    span.textContent = "Span " + spanMin.toFixed(1) + " min";
+    res.setAttribute("data-state", state);
+    copyBtn.disabled = false;
+    last = { s1: s1, s2: s2, o1: o1, o2: o2, state: state };
+    schedule();
+  }
+
+  function el(name, attrs) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(function () { frame = 0; drawRail(); });
+  }
+
+  function drawRail() {
+    while (rail.firstChild) rail.removeChild(rail.firstChild);
+    var W = Math.max(200, Math.round(rail.clientWidth || 360)), H = 72, mid = 36, pad = 12;
+    rail.setAttribute("viewBox", "0 0 " + W + " " + H);
+    rail.appendChild(el("line", { x1: pad, y1: mid, x2: W - pad, y2: mid, stroke: "#1a1a1a", "stroke-width": 1.5 }));
+    if (!last) { rail.setAttribute("aria-label", "Offset rail, empty"); return; }
+
+    var color = { shift: "#1f4fa8", scale: "#8a5a00", drift: "#1a1a1a" }[last.state];
+    var tmax = last.s2 * 1.06 || 1;
+    var X = function (t) { return pad + (t / tmax) * (W - 2 * pad); };
+    var maxAbs = Math.max(Math.abs(last.o1), Math.abs(last.o2));
+    var k = maxAbs ? 28 / maxAbs : 0;
+    var x1 = X(last.s1), x2 = X(last.s2);
+    var y1 = mid - last.o1 * k, y2 = mid - last.o2 * k;
+
+    rail.appendChild(el("polygon", {
+      points: x1 + "," + mid + " " + x1 + "," + y1 + " " + x2 + "," + y2 + " " + x2 + "," + mid,
+      fill: color, "fill-opacity": 0.12
+    }));
+    rail.appendChild(el("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: color, "stroke-width": 1.5, "stroke-dasharray": "3 3" }));
+    [[x1, y1], [x2, y2]].forEach(function (p) {
+      rail.appendChild(el("line", { x1: p[0], y1: mid - 6, x2: p[0], y2: mid + 6, stroke: "#55524b", "stroke-width": 1.5 }));
+      rail.appendChild(el("line", { x1: p[0], y1: mid, x2: p[0], y2: p[1], stroke: color, "stroke-width": 1.5 }));
+      rail.appendChild(el("circle", { cx: p[0], cy: p[1], r: 2.5, fill: color }));
+    });
+    rail.setAttribute("aria-label", "Offsets: early " + signed(last.o1 / 1000, 3) + " s, late " + signed(last.o2 / 1000, 3) + " s");
+  }
+
+  function hideDemo() { demoTag.hidden = true; }
+
+  function say(msg) {
+    status.textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { status.textContent = ""; }, 2000);
+  }
+
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+
+  $("solution-swap").addEventListener("click", function () {
+    var had = !!last;
+    for (var i = 0; i < 4; i += 2) {
+      var t = F[i].value; F[i].value = F[i + 1].value; F[i + 1].value = t;
+    }
+    hideDemo();
+    if (had) compute(false);
+  });
+
+  $("solution-reset").addEventListener("click", function () {
+    F.forEach(function (f) { f.value = ""; f.removeAttribute("aria-invalid"); });
+    hideDemo();
+    clearOut();
+    status.textContent = "";
+    F[0].focus();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = result.textContent;
+    if (!text) return;
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        say(ok ? "Copied" : "Copy failed");
+      } catch (e) { say("Copy failed"); }
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { say("Copied"); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+
+  F.forEach(function (f) {
+    f.addEventListener("input", function () { f.removeAttribute("aria-invalid"); hideDemo(); });
+  });
+
+  window.addEventListener("resize", schedule);
+
+  DEMO.forEach(function (v, i) { F[i].value = v; });
+  compute(false);
+})();
+</script>
+</body>
+</html>

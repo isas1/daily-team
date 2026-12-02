@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 58 days recorded.
+Every daily team and the asset it made, newest first. 59 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-02](days/2026-12-02/) | Shift or Scale | <a href="days/2026-12-02/"><img src="days/2026-12-02/cover.png" alt="Shift or Scale" width="160"></a> [asset](days/2026-12-02/artifact-1.html) |
 | [2026-11-30](days/2026-11-30/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |
 | [2026-11-29](days/2026-11-29/) | Quota Ratio | <a href="days/2026-11-29/"><img src="days/2026-11-29/cover.png" alt="Quota Ratio" width="160"></a> [asset](days/2026-11-29/artifact-1.html) |
 | [2026-11-28](days/2026-11-28/) | Copy Gap | <a href="days/2026-11-28/"><img src="days/2026-11-28/cover.png" alt="Copy Gap" width="160"></a> [asset](days/2026-11-28/artifact-1.html) |

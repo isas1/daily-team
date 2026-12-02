@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-02",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-02\nSeason: 2026-11-09\n\n1. Puppet maker\n   Method: Match icon weight to the weight of nearby text.\n   Stance: Insists it must be beautiful.\n   Temperament: Answers a question with a quick experiment.\n2. Flight deck designer\n   Method: Name the useful result before naming the concept.\n   Stance: Wants it to last.\n   Temperament: Proposes a test that could prove them wrong.\n3. Medical illustrator\n   Method: Check the control with motion turned off.\n   Stance: Speaks for the one who finds it.\n   Temperament: Holds back until everyone has given a number.\n4. Pocket octopus (creature; invented) [guest]\n   Method: Give each action its own clear reach and feedback.\n   Stance: Breaks the frame.\n   Temperament: Tracks the unresolved point until someone answers.\n\nConstraint: The component has a clear reset or reverse action.\nTask: Pipeline panel: a status panel for a build tool that expands a failed step, shows its log and retries it in a local demo.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "8f5c5a22c6be93fa1bcd530b1f061cf4da66a131fc1b60aaaf0b81e530c86686",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "reddit-1wa2lug"
+    ]
+  },
+  "status": "needs review",
+  "error": null,
+  "decision": "Type when two subtitle lines show and when they're heard; the page says shift, scale, or investigate.",
+  "concept": "Shift or Scale",
+  "plan": "# Shift or Scale\n\n## Problem\n\nThe source is reviewed brief `reddit-1wa2lug` (r/aegisub, reviewed 2026-12-01). Subtitles look out of sync in another player. The fix depends on whether the mismatch stays constant or grows.\n\nThe known workaround has two branches. For a constant offset, use Aegisub Shift Times. When the mismatch grows, check for variable frame rate and consider transcoding or retiming. The gap in the brief: compare two time anchors and say whether to shift or investigate drift, with no media upload.\n\nThe live feeds were not used:\n- The 15 GitHub Trending items are agent tooling releases with no stated user problem.\n- The 20 Hacker News items are news or essays.\n- The 13 Smashing items include a cross-browser checklist article, which names no concrete failure.\n\nThree other reviewed briefs were set aside:\n- The Obsidian link brief repeats the list-compare shape of Copy Gap (11-28) and Held Merge (11-25).\n- The sewing brief sits close to Chained Scale (11-19), a print-scale tool.\n- The filament brief is a single subtraction with a range.\n\nThe subtitle brief has a two-way decision plus a third outcome that a fixed table can name.\n\nRecent-project check: Quota Ratio and Chained Scale divide numbers, but neither compares two points on a timeline. Anchor Zoom (11-07) shares a word only. This project's name, problem and mechanism are new.\n\n## Directions\n\n**1. Shift or Scale (chosen)**\n- **Who and when:** A person whose subtitles drift in VLC or Plex after they worked in Aegisub. They have already tried one Shift Times.\n- **First action:** Type two pairs of times. Each pair is a subtitle time and the moment the line is actually heard. One pair comes from an early line, one from a late line. Then press Check.\n- **Result:** One instruction line:\n  - `Shift all lines +2.000 s`, or\n  - a scale factor named after a frame-rate pair, or\n  - a drift rate with a pointer to variable frame rate.\n\n  Copy puts the line on the clipboard. Swap reverses the subtitle and heard columns. Reset empties all four fields.\n\n**2. Retimed Copy**\n- **Who and when:** Someone who already knows the offset. They want a fixed `.srt` file without opening Aegisub.\n- **First action:** Paste the `.srt` text and type one offset.\n- **Result:** A downloadable shifted `.srt`, with Undo shift.\n- **Rejected:** Aegisub Shift Times already does this. It also never answers the question the brief raises: shift or something else.\n\n**3. Sync Tap**\n- **Who and when:** Someone watching in another player who cannot read exact heard times.\n- **First action:** Tap a key each time a line is spoken.\n- **Result:** A drift line plotted from the taps.\n- **Rejected:** Human tap lag is roughly 200 to 300 ms. That exceeds the 100 ms tolerance that separates shift from drift, so the plot would report drift that is not there.\n\n## Rule\n\n`craft.rule` comes from the Flight deck designer's method: name the useful result before naming the concept. It changes how the result state is chosen.\n\n1. **Shift.** If the two offsets are within 0.100 s of each other, the tool outputs a shift by their mean.\n2. **Scale.** Otherwise it computes the slope `a = (heard2 − heard1) / (sub2 − sub1)`. It compares `a` with six frame-rate ratios built from 23.976, 24 and 25 fps. A match within 0.05% sets the state to Scale, with the exact factor and the fps pair.\n3. **Investigate.** With no match, the state is Investigate, with drift in seconds per minute and a pointer to variable frame rate.\n\nWithout the rule, the tool would print \"drift\" and stop.\n\nThe surprising result: anchors whose offsets run from −2.458 s to −98.304 s are a single PAL speed change, 23.976 to 25 fps. The person can act on that with one scale factor. Transcoding is not needed.\n\n## Pitch\n\n**Flight deck designer:** Two anchors. One early line, one late line. Heard time minus subtitle time at each. Same gap, you shift. Gap grows, you scale or you go looking. And the screen says the action first: \"Shift all lines +2.000 s.\" The word \"offset\" never has to appear. It lasts because it uses only two timestamps and no media file.\n\n**Puppet maker:** Then make the gap visible. Draw a time rail, a tick at each anchor, and the offset as a bar hanging off each tick. Equal bars mean shift. A wedge means scale. The bar stroke matches the 1.5px weight of the mono timecodes, so the drawing reads at the same weight as the numbers.\n\n**Pocket octopus:** Four fields and four buttons, and each button reaches one thing. Check reads. Swap flips the columns. Reset empties. Copy carries the line away. No button reaches two things.\n\n**Medical illustrator:** I'll give my number after the others give theirs.\n\n## Clash\n\n**Puppet maker:** Quick try. Early line 0:01:00.000, heard 0:00:57.542. Late line 0:40:00.000, heard 0:38:21.696. Offsets minus 2.458, minus 98.304. Wedge. Slope 0.95904.\n\n**Flight deck designer:** That is 23.976 over 25. Exactly. So it isn't variable frame rate at all, it's a PAL speedup. Test that could prove me wrong: feed it 24 over 25. It has to land on 0.96 and refuse 0.95904. The two are 0.1% apart, twice the window.\n\n**Pocket octopus:** Still open. Reset and Swap. Reset back to the sample, or back to empty?\n\n**Flight deck designer:** Empty. A sample left in the fields gets copied as if it were the person's own data.\n\n**Medical illustrator:** Numbers are in, so here is mine. The person who finds this is mid-episode, scrubbing. They'll check the same line twice. Early line 0:01:00.000, late line 0:01:00.000. Zero span. Divide and you get nonsense or Infinity.\n\n**Pocket octopus:** Then Check needs its own feedback for that. A red line under the fields. Result empty. Nothing to Copy.\n\n**Medical illustrator:** And say why. \"Late line must come after the early line.\" Show the span in minutes next to the result, so they can see that 39 minutes is a real test and 10 seconds is not.\n\n**Puppet maker:** With motion off, the bars just appear. Good. No drawn-on sweep means nothing to wait for.\n\n**Pocket octopus:** One more open point. Swap. If they typed heard into subtitle, Swap fixes it, and the ratio flips to 25 to 23.976. The label has to flip too.\n\n**Flight deck designer:** It does. The table holds both directions.\n\n## Decision\n\nType when two subtitle lines show and when they're heard; the page says shift, scale, or investigate.\n\nConcept: Shift or Scale\n\nThe objection from the clash changes the build. A zero or negative span blocks the result and shows a red reason. The span in minutes is printed beside every result, so a person can judge whether the anchors are far enough apart.\n\n**Member contributions:**\n- **Flight deck designer:** The result-first rule. Results are named in this order: Shift, then Scale with its fps pair, then Investigate. Also the 24/25 refusal test.\n- **Puppet maker:** The rail with offset bars at 1.5px, matched to the timecode stroke. Also the PAL sample run.\n- **Medical illustrator:** The same-line mistake, the span guard and its error text, the span readout, and the no-motion check.\n- **Pocket octopus:** One action per control, with Reset emptying the fields. Swap reverses the columns, and the ratio label flips with it.\n\nThe constraint is met by Reset, which clears all fields and the result, and by Swap, which reverses the subtitle and heard columns.\n\n## Build notes\n\n1. **Markup.** Build one HTML file with these elements:\n   - text inputs `solution-sub1`, `solution-heard1`, `solution-sub2`, `solution-heard2`\n   - buttons `solution-check`, `solution-swap`, `solution-reset`, `solution-copy`\n   - output `solution-result`, with `aria-live`\n   - error `solution-error`\n\n   Parse `h:mm:ss.mmm`. On a parse failure, show the reason in `solution-error` and empty `solution-result`.\n2. **Logic.** Compute `off = heard − sub` for each anchor. Require `sub2 > sub1`.\n   - If the offsets differ by 0.100 s or less, output `Shift all lines ±X.XXX s`, using the mean offset.\n   - Otherwise compute the slope `a` and match it within 0.05% against `from/to` for the pairs {23.976, 24, 25}. Output `Scale all lines by <a, 5 dp> (<from> to <to> fps)`. Append `then shift ±X.XXX s` only when `|b| ≥ 0.0005`, where `b` is computed from the matched ratio.\n   - With no match, output `Drift N.NN s per minute: check variable frame rate`.\n\n   Print the span in minutes beside the result. Swap exchanges each subtitle/heard pair. Reset empties all fields and outputs. Copy writes the result text to the clipboard.\n3. **Rail and layout.** Draw an SVG rail with two ticks and two offset bars at 1.5px stroke, with no transitions. Lay out as follows:\n   - desktop: the two anchor rows side by side above the rail\n   - phone: Early, Late, Check, then the result and Copy pinned at the bottom\n\n   First test: from a fresh page, fill 0:01:00.000, 0:01:02.000, 0:40:00.000 and 0:40:02.000, then click Check. Expect `Shift all lines +2.000 s`.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Shift or Scale\",\"audience\":\"People whose subtitles drift in another player after an Aegisub Shift Times did not fix them\",\"problem\":\"Subtitles are out of sync and the fix depends on whether the mismatch is constant or grows; one trial shift does not tell them which\",\"interaction\":\"Type subtitle and heard times for an early and a late line, press Check; Swap reverses columns, Reset empties, Copy copies\",\"outcome\":\"One instruction line: Shift all lines by N s, Scale by a named fps factor, or drift per minute with a variable frame rate pointer, plus span in minutes\",\"recovery\":\"A zero or negative span or bad timecode shows a red reason and empties the result; fix the field and press Check again\",\"mechanism\":\"Offsets within 0.100 s give a mean shift; otherwise the slope is matched within 0.05% to 23.976/24/25 fps ratios to give Scale, else Investigate\",\"difference\":\"Baseline is Aegisub Shift Times then rewatching a late scene; here two typed anchors give the shift, a named scale factor, or a VFR pointer before any retiming\",\"whyNow\":\"Reviewed brief reddit-1wa2lug dated 2026-12-01; live feeds held no concrete problem. No demand or frequency is claimed\",\"sourceIds\":[\"reddit-1wa2lug\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Use Shift Times for a constant offset; check for variable frame rate and consider transcoding or retiming when drift grows\",\"gap\":\"Compare two time anchors and show whether to shift or investigate drift, with no media upload\",\"improvement\":\"One Check on two typed anchors gives the shift value or a named fps scale factor, replacing a trial Shift Times plus rewatching a late scene to see if it held\"},\"craft\":{\"rule\":\"Flight deck designer: name the useful result before the concept. Result state is chosen as Shift, then Scale with a matched fps pair within 0.05%, else Investigate; without it the tool only says drift\",\"design\":\"Work surface: two anchor rows over a time rail with 1.5px offset bars, equal for shift, wedged for scale. Phone: Early, Late, Check, result+Copy pinned. Mono tabular timecodes, sans labels, ink on paper, blue shift, amber scale, red error. About 25 words. No motion\",\"trial\":{\"start\":\"Fresh page, four empty time fields, empty result\",\"action\":\"Early 0:01:00.000 heard 0:00:57.542; late 0:40:00.000 heard 0:38:21.696; press Check\",\"result\":\"Offset bars wedge; result reads Scale all lines by 0.95904 (23.976 to 25 fps) with span 39.0 min\",\"mistake\":\"Late line typed as the same subtitle time as the early line, 0:01:00.000, giving zero span\",\"recovery\":\"Red reason appears and result empties; retype the late line at a later subtitle time and press Check; a shift or scale line returns\"}},\"alternatives\":[{\"name\":\"Shift or Scale\",\"need\":\"Know whether to shift, scale, or investigate\",\"mechanism\":\"Two anchors, 0.100 s tolerance, slope matched to fps ratio table\",\"action\":\"Type two subtitle and heard time pairs, press Check\",\"result\":\"One copyable instruction line with span in minutes\",\"rejection\":\"Selected: answers the brief's open question and names PAL-type speed changes\"},{\"name\":\"Retimed Copy\",\"need\":\"Apply a known offset to an .srt without Aegisub\",\"mechanism\":\"Parse pasted .srt, add offset to every cue, keep Undo shift\",\"action\":\"Paste .srt text and type an offset\",\"result\":\"Downloadable shifted .srt\",\"rejection\":\"Duplicates Shift Times and never diagnoses constant versus growing mismatch\"},{\"name\":\"Sync Tap\",\"need\":\"Measure sync without reading exact times\",\"mechanism\":\"Keypress timestamps against cue times fitted to a line\",\"action\":\"Tap a key as each line is spoken\",\"result\":\"Drift plot over the episode\",\"rejection\":\"Tap lag of roughly 200-300 ms exceeds the 100 ms tolerance, so it reports false drift\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-sub1\",\"value\":\"0:01:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard1\",\"value\":\"0:01:02.000\"},{\"action\":\"fill\",\"target\":\"solution-sub2\",\"value\":\"0:40:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard2\",\"value\":\"0:40:02.000\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Shift all lines +2.000 s\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-sub1\",\"value\":\"0:01:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard1\",\"value\":\"0:00:57.542\"},{\"action\":\"fill\",\"target\":\"solution-sub2\",\"value\":\"0:40:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard2\",\"value\":\"0:38:21.696\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Scale all lines by 0.95904 (23.976 to 25 fps)\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-sub1\",\"value\":\"0:01:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard1\",\"value\":\"0:01:02.000\"},{\"action\":\"fill\",\"target\":\"solution-sub2\",\"value\":\"0:01:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard2\",\"value\":\"0:01:02.000\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Late line must come after the early line.\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-sub2\",\"value\":\"0:30:00.000\"},{\"action\":\"fill\",\"target\":\"solution-heard2\",\"value\":\"0:30:02.050\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Shift all lines +2.025 s\"}}]}\n```",
+  "planProblems": [
+    "session is 1493 words, more than 1200"
+  ],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "a3b3fbee368b3504b8b8d4efb87fb177cbe1e7dfbef6cd975d16d485837f219a",
+      "solutionCheck": {
+        "artifactHash": "a3b3fbee368b3504b8b8d4efb87fb177cbe1e7dfbef6cd975d16d485837f219a",
+        "casesHash": "84a7622b2336dc68a13169a6a303f3183951f1d06bdeecf288cdf485d7360082",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Shift or Scale",
+    "audience": "People whose subtitles drift in another player after an Aegisub Shift Times did not fix them",
+    "problem": "Subtitles are out of sync and the fix depends on whether the mismatch is constant or grows; one trial shift does not tell them which",
+    "interaction": "Type subtitle and heard times for an early and a late line, press Check; Swap reverses columns, Reset empties, Copy copies",
+    "outcome": "One instruction line: Shift all lines by N s, Scale by a named fps factor, or drift per minute with a variable frame rate pointer, plus span in minutes",
+    "recovery": "A zero or negative span or bad timecode shows a red reason and empties the result; fix the field and press Check again",
+    "mechanism": "Offsets within 0.100 s give a mean shift; otherwise the slope is matched within 0.05% to 23.976/24/25 fps ratios to give Scale, else Investigate",
+    "difference": "Baseline is Aegisub Shift Times then rewatching a late scene; here two typed anchors give the shift, a named scale factor, or a VFR pointer before any retiming",
+    "whyNow": "Reviewed brief reddit-1wa2lug dated 2026-12-01; live feeds held no concrete problem. No demand or frequency is claimed",
+    "sourceIds": [
+      "reddit-1wa2lug"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Use Shift Times for a constant offset; check for variable frame rate and consider transcoding or retiming when drift grows",
+      "gap": "Compare two time anchors and show whether to shift or investigate drift, with no media upload",
+      "improvement": "One Check on two typed anchors gives the shift value or a named fps scale factor, replacing a trial Shift Times plus rewatching a late scene to see if it held"
+    },
+    "craft": {
+      "rule": "Flight deck designer: name the useful result before the concept. Result state is chosen as Shift, then Scale with a matched fps pair within 0.05%, else Investigate; without it the tool only says drift",
+      "design": "Work surface: two anchor rows over a time rail with 1.5px offset bars, equal for shift, wedged for scale. Phone: Early, Late, Check, result+Copy pinned. Mono tabular timecodes, sans labels, ink on paper, blue shift, amber scale, red error. About 25 words. No motion",
+      "trial": {
+        "start": "Fresh page, four empty time fields, empty result",
+        "action": "Early 0:01:00.000 heard 0:00:57.542; late 0:40:00.000 heard 0:38:21.696; press Check",
+        "result": "Offset bars wedge; result reads Scale all lines by 0.95904 (23.976 to 25 fps) with span 39.0 min",
+        "mistake": "Late line typed as the same subtitle time as the early line, 0:01:00.000, giving zero span",
+        "recovery": "Red reason appears and result empties; retype the late line at a later subtitle time and press Check; a shift or scale line returns"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Shift or Scale",
+        "need": "Know whether to shift, scale, or investigate",
+        "mechanism": "Two anchors, 0.100 s tolerance, slope matched to fps ratio table",
+        "action": "Type two subtitle and heard time pairs, press Check",
+        "result": "One copyable instruction line with span in minutes",
+        "rejection": "Selected: answers the brief's open question and names PAL-type speed changes"
+      },
+      {
+        "name": "Retimed Copy",
+        "need": "Apply a known offset to an .srt without Aegisub",
+        "mechanism": "Parse pasted .srt, add offset to every cue, keep Undo shift",
+        "action": "Paste .srt text and type an offset",
+        "result": "Downloadable shifted .srt",
+        "rejection": "Duplicates Shift Times and never diagnoses constant versus growing mismatch"
+      },
+      {
+        "name": "Sync Tap",
+        "need": "Measure sync without reading exact times",
+        "mechanism": "Keypress timestamps against cue times fitted to a line",
+        "action": "Tap a key as each line is spoken",
+        "result": "Drift plot over the episode",
+        "rejection": "Tap lag of roughly 200-300 ms exceeds the 100 ms tolerance, so it reports false drift"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-sub1",
+            "value": "0:01:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard1",
+            "value": "0:01:02.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-sub2",
+            "value": "0:40:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard2",
+            "value": "0:40:02.000"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Shift all lines +2.000 s"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-sub1",
+            "value": "0:01:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard1",
+            "value": "0:00:57.542"
+          },
+          {
+            "action": "fill",
+            "target": "solution-sub2",
+            "value": "0:40:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard2",
+            "value": "0:38:21.696"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Scale all lines by 0.95904 (23.976 to 25 fps)"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-sub1",
+            "value": "0:01:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard1",
+            "value": "0:01:02.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-sub2",
+            "value": "0:01:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard2",
+            "value": "0:01:02.000"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Late line must come after the early line."
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-sub2",
+            "value": "0:30:00.000"
+          },
+          {
+            "action": "fill",
+            "target": "solution-heard2",
+            "value": "0:30:02.050"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Shift all lines +2.025 s"
+        }
+      }
+    ]
+  },
+  "completed": true
+}

@@ -1,6 +1,309 @@
 {
   "items": [
     {
+      "id": "e6357f1e7e944cc84f059f59",
+      "title": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click."
+    },
+    {
+      "id": "c87cd13d69aef69146c01790",
+      "title": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+    },
+    {
+      "id": "301f2d14985e5303f37abc05",
+      "title": "GoogleChrome/modern-web-guidance-src",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Keep your coding agent up to date with the latest web best practices"
+    },
+    {
+      "id": "8b1c7ec39d8341ccd07a023f",
+      "title": "n8n-io/nod",
+      "url": "https://github.com/n8n-io/nod",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n."
+    },
+    {
+      "id": "c489e6fb5febf2abff16877b",
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+    },
+    {
+      "id": "b88590c43555a909e1ff4309",
+      "title": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
+    },
+    {
+      "id": "379642deb53f3714eb4d3fd4",
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Chrome DevTools for coding agents"
+    },
+    {
+      "id": "f9da1acd54ca38642ffd3679",
+      "title": "tradermonty/claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development."
+    },
+    {
+      "id": "10a12acb9645adccd1054069",
+      "title": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
+    },
+    {
+      "id": "5e8027802f61d7f22ead2d33",
+      "title": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "An open source design system that's fully customizable and agent ready"
+    },
+    {
+      "id": "2622cdbdf6f6e22b82c00d31",
+      "title": "pookjw/HermesEnabler",
+      "url": "https://github.com/pookjw/HermesEnabler",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Enable Hermès Watch Faces on any Apple Watch devices"
+    },
+    {
+      "id": "2f31f6b854b3cc16d4646d00",
+      "title": "we-promise/sure",
+      "url": "https://github.com/we-promise/sure",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "The personal finance app for everyone (by everyone)"
+    },
+    {
+      "id": "733644813585c48ab91f3223",
+      "title": "obsidianmd/obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas."
+    },
+    {
+      "id": "d148e3d2c2843c2bb453066d",
+      "title": "dream-num/univer",
+      "url": "https://github.com/dream-num/univer",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
+    },
+    {
+      "id": "bd036b2924d3b3d21ca3cfbe",
+      "title": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-02T00:00:00.000Z",
+      "observed": true,
+      "summary": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+    },
+    {
+      "id": "5485f95e9963682aee215f48",
+      "title": "Warren Buffett has died",
+      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T23:04:12.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "f5ce7335958208badea830c6",
+      "title": "Caveling-2-Mini (post-trained/fine-tuned Inkling-2-Mini)",
+      "url": "https://caveman.so/news/introducing-caveling-2-mini",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T21:20:01.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "d4ae0688aa18eac2150d2a0d",
+      "title": "The cost of a story, and how it’s gone since we removed the paywall",
+      "url": "https://www.sltrib.com/annual-report-2026/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T21:14:21.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "fa3f072c4d187611e4085a6a",
+      "title": "GTA 6 and the weaponization of copyright",
+      "url": "https://blog.dera.page/posts/gta-6-weaponization-of-copyright/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T21:01:18.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "5e20d17e7bf2cf33a6f8ed71",
+      "title": "Unnatural Maths",
+      "url": "https://www.lrb.co.uk/blog/2026/december/unnatural-maths",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T21:00:51.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "31c70c8ab4a2f4dc4e43aee6",
+      "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+      "url": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T20:39:45.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "60360f65d74c9446c18c288b",
+      "title": "Z2RAM Claims SRAM Memory Speeds at Much Greater Density",
+      "url": "https://spectrum.ieee.org/sram-memory-z2ram",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T20:30:45.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8b5e5c90fed6a947099ab095",
+      "title": "ATProto's private data protocol is now in beta",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T19:07:37.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "da1cd117d2aa9edd570b00d1",
+      "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
+      "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T18:05:55.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0cc8ad6c16bce6743ae8b079",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T17:52:30.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "04d1f4178773cabf66319857",
+      "title": "Michael Caine has died",
+      "url": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T17:09:12.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "055d22012f22f68eac1fb1d4",
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T17:06:27.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "be91896f26e194735576add4",
+      "title": "Ty 1.0: Fast Python type checker and language server",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T16:55:20.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "d7fc64141297a4b7c29d3f56",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T16:27:59.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "24778b3544eeb3f9b4cdafb0",
+      "title": "Cryptopocalypse",
+      "url": "https://www.argmin.net/p/cryptopocalypse",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T15:37:49.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "551c14c19c8e27ad1afa0e3c",
+      "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+      "url": "https://hugo0.com/micromorts",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T14:13:59.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "436500582097e7c9f1523eb1",
+      "title": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes",
+      "url": "https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/",
+      "source": "Smashing Magazine",
+      "sourceId": "smashing",
+      "published": "2026-12-01T10:00:00.000Z",
+      "summary": "A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release."
+    },
+    {
       "id": "bdba46125a1204742d595bfe",
       "title": "Compare AI models side by side in a spreadsheet format",
       "url": "https://gentable.ai/",
@@ -109,6 +412,15 @@
       "summary": "Comments"
     },
     {
+      "id": "432975d7456619ee20d82c2d",
+      "title": "Advent of Code 2026",
+      "url": "https://adventofcode.com/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-11-30T11:52:50.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "c1c90db3e50a63bb159dee02",
       "title": "A Little Magic In December’s Hustle (2026 Wallpapers Edition)",
       "url": "https://smashingmagazine.com/2026/11/desktop-wallpaper-calendars-december-2026/",
@@ -116,6 +428,15 @@
       "sourceId": "smashing",
       "published": "2026-11-30T10:00:00.000Z",
       "summary": "With December just around the corner, how about some new desktop wallpapers to welcome the last month of the year — and the holiday season, if you’re celebrating? Our latest collection has got you covered. Enjoy!"
+    },
+    {
+      "id": "fdd779614d21662ab09439f7",
+      "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-11-30T04:25:25.000Z",
+      "summary": "Comments"
     },
     {
       "id": "1cc5abe5ee61508886c82a92",
@@ -127,154 +448,13 @@
       "summary": "Comments"
     },
     {
-      "id": "e6357f1e7e944cc84f059f59",
-      "title": "backnotprop/plannotator",
-      "url": "https://github.com/backnotprop/plannotator",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click."
-    },
-    {
-      "id": "c87cd13d69aef69146c01790",
-      "title": "google-labs-code/stitch-skills",
-      "url": "https://github.com/google-labs-code/stitch-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
-    },
-    {
-      "id": "301f2d14985e5303f37abc05",
-      "title": "GoogleChrome/modern-web-guidance-src",
-      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Keep your coding agent up to date with the latest web best practices"
-    },
-    {
-      "id": "8b1c7ec39d8341ccd07a023f",
-      "title": "n8n-io/nod",
-      "url": "https://github.com/n8n-io/nod",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n."
-    },
-    {
-      "id": "c489e6fb5febf2abff16877b",
-      "title": "alibaba/open-code-review",
-      "url": "https://github.com/alibaba/open-code-review",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
-    },
-    {
-      "id": "b88590c43555a909e1ff4309",
-      "title": "mvanhorn/last30days-skill",
-      "url": "https://github.com/mvanhorn/last30days-skill",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
-    },
-    {
-      "id": "379642deb53f3714eb4d3fd4",
-      "title": "ChromeDevTools/chrome-devtools-mcp",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Chrome DevTools for coding agents"
-    },
-    {
-      "id": "f9da1acd54ca38642ffd3679",
-      "title": "tradermonty/claude-trading-skills",
-      "url": "https://github.com/tradermonty/claude-trading-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development."
-    },
-    {
-      "id": "10a12acb9645adccd1054069",
-      "title": "ag-ui-protocol/ag-ui",
-      "url": "https://github.com/ag-ui-protocol/ag-ui",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
-    },
-    {
-      "id": "5e8027802f61d7f22ead2d33",
-      "title": "meta/astryx",
-      "url": "https://github.com/meta/astryx",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "An open source design system that's fully customizable and agent ready"
-    },
-    {
-      "id": "2622cdbdf6f6e22b82c00d31",
-      "title": "pookjw/HermesEnabler",
-      "url": "https://github.com/pookjw/HermesEnabler",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Enable Hermès Watch Faces on any Apple Watch devices"
-    },
-    {
-      "id": "2f31f6b854b3cc16d4646d00",
-      "title": "we-promise/sure",
-      "url": "https://github.com/we-promise/sure",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "The personal finance app for everyone (by everyone)"
-    },
-    {
-      "id": "733644813585c48ab91f3223",
-      "title": "obsidianmd/obsidian-skills",
-      "url": "https://github.com/obsidianmd/obsidian-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas."
-    },
-    {
-      "id": "d148e3d2c2843c2bb453066d",
-      "title": "dream-num/univer",
-      "url": "https://github.com/dream-num/univer",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
-    },
-    {
-      "id": "bd036b2924d3b3d21ca3cfbe",
-      "title": "kajisho5/ffmpeg-skill",
-      "url": "https://github.com/kajisho5/ffmpeg-skill",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-11-30T00:00:00.000Z",
-      "observed": true,
-      "summary": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+      "id": "75bcecf2a01109fcb262272c",
+      "title": "So you just bought a $450M Leonardo da Vinci painting. Now what? (2017)",
+      "url": "https://news.artnet.com/market/so-you-just-bought-a-450-million-da-vinci-now-what-1156268",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-11-30T00:21:05.000Z",
+      "summary": "Comments"
     },
     {
       "id": "cc1729875938751b41a662f6",
@@ -337,6 +517,15 @@
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-11-29T13:02:00.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2764f95696e6a638315978a0",
+      "title": "TCP/IP over the air with LinHT",
+      "url": "https://m17project.org/2026/11/27/tcp-ip-over-the-air-with-linht/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-11-29T12:59:16.000Z",
       "summary": "Comments"
     },
     {
@@ -725,201 +914,12 @@
       "sourceId": "hacker-news",
       "published": "2026-11-27T01:13:49.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "aebfbe56731bd98a52c5ac34",
-      "title": "AI made self-hosting fun again",
-      "url": "https://janlukas.blog/posts/ai-self-hosting",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T21:47:45.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5a9cc3a0f53057a074843d1a",
-      "title": "Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad",
-      "url": "https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T21:08:05.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5896797fd3159e6ec9f78c44",
-      "title": "CTO of 'RansomwareHelp' indicted for wire fraud",
-      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T17:47:45.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a0439c16159af772d6b3f2ab",
-      "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
-      "url": "https://github.com/antonpictures/youtube-punisher",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T17:36:47.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "f879ffca2b4432049503fdee",
-      "title": "First images of the impact of DART asteroid deflection experiment",
-      "url": "https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T17:24:37.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b9e86c3e5474315633802f3f",
-      "title": "The Balatro Timeline",
-      "url": "https://localthunk.com/blog/balatro-timeline-3aarh",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T17:20:27.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "40cb249974695259a7456e7f",
-      "title": "AMD-specific fork of llama.cpp",
-      "url": "https://devnull.land/amd-specific-llama-cpp",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T17:11:29.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "81bc8d124fc6611d2e4ae2ea",
-      "title": "Show HN: Three Linux VMs in a browser tab, each running a different browser",
-      "url": "https://michidk.github.io/sidebyside/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T15:00:06.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "84a8485377b7e2c912f7c96f",
-      "title": "Tell HN: Happy Thanksgiving",
-      "url": "https://news.ycombinator.com/item?id=50655664",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T14:26:54.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "9ed08d0c44f38d625310fd3c",
-      "title": "Signals",
-      "url": "https://www.quarter--mile.com/Signals",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T14:00:05.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "90e2cd8ad7c7ff9dcf601c8c",
-      "title": "45°C inlets just killed the chiller. Most people haven't noticed yet",
-      "url": "https://www.theregister.com/hpc/2026/11/26/45c-inlets-just-killed-the-chiller-most-people-havent-noticed-yet/5311831",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T13:48:11.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e36f5aced82b9ff4cca63eed",
-      "title": "Head of Software Engineering – NOX Metals",
-      "url": "https://news.ycombinator.com/item?id=50654353",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T12:00:00.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "4299a3ba81334a440e04b32d",
-      "title": "Euro-Office comes to your desktop with the Nextcloud Office Desktop app",
-      "url": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T11:50:49.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "6bfee4b6633aba4486ebffca",
-      "title": "Intel One Mono font (2023)",
-      "url": "https://github.com/intel/intel-one-mono",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T10:11:01.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e2ac2e209969c35f750b80f0",
-      "title": "Moat: Your OpenRouter Replacement",
-      "url": "https://commandcode.ai/moat",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T06:32:48.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "8faef7845888ef16c9d73af2",
-      "title": "Vernor Vinge: The curse of the mummy's tomb (1992)",
-      "url": "https://akkartik.name/post/straumli",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T06:08:18.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "f7e705e01dfe92d0eead474e",
-      "title": "Lions' Commentary on Unix: Why It Was Secretly Copied for 20 Years",
-      "url": "https://fosscomics.com/posts/17.%20Lions%27%20Commentary%20on%20Unix/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T05:12:59.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "52b1e8ab150bada034568ba2",
-      "title": "Minipg: PostgreSQL as a Single Executable",
-      "url": "https://progrium.github.io/minipg/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T03:00:48.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2d5e4fa6115e59850e179e93",
-      "title": "Tell HN: Lots of Ask HNs again",
-      "url": "https://news.ycombinator.com/item?id=50649864",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T00:43:34.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "8d6011ef6480cc59e88f77b7",
-      "title": "Collection of preserved UI style guides",
-      "url": "https://aresluna.org/ui-style-guides/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-26T00:40:00.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1bfb90103b3c1d8e3d87c8f4",
-      "title": "The New York Times warns photographers not to update Photoshop over AI features",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-25T21:18:02.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-11-30",
-    "hacker-news": "2026-11-30",
-    "github-trending": "2026-11-30",
+    "smashing": "2026-12-02",
+    "hacker-news": "2026-12-02",
+    "github-trending": "2026-12-02",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
