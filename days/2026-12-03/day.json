@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-03\nSeason: 2026-11-09\n\n1. Lens grinder\n   Method: Build a version with one deliberate error and see if testers notice it. [new]\n   Stance: Pushes toward the strange.\n   Temperament: Offers two small options before backing one.\n2. Voice interface designer [new]\n   Method: Explain the project in three captions, then cut the one nobody needs. [new]\n   Stance: Defends the material.\n   Temperament: Wants to see the resting frame first.\n3. Science demonstrator [new]\n   Method: Write one sentence naming what a builder can reuse.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Rejects a claim until the state can be shown.\n4. Porcelain hare (creature; invented) [guest]\n   Method: Land a quick move without a second bounce.\n   Stance: Cuts until only the core is left.\n   Temperament: Interrupts with a counterexample, then listens.\n\nConstraint: A panel returns focus to its trigger on close.\nTask: Plan card: a card for a pricing page that changes billing period and clearly marks the selected plan.",
+  "provider": "claude",
+  "model": null,
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "d0935f438f874fe714cc74ca1eeda90079d0790b050fce44f6b7f5f5d9998532",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": []
+  },
+  "status": "failed",
+  "error": "plan failed: claude: You've hit your weekly limit · resets 10am (UTC)",
+  "decision": "",
+  "concept": "",
+  "plan": "",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": []
+}

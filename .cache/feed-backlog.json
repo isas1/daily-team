@@ -1,12 +1,48 @@
 {
   "items": [
     {
+      "id": "839da9410b28ed4d01ca1a84",
+      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+      "url": "https://github.com/dellarb/registreasy",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-03T04:53:34.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "626464d07b4ae297efca8811",
+      "title": "Jeff Dean's startup raises $1.2B Seed Round",
+      "url": "https://www.discoveryloop.com/blog/our-seed-round/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-03T04:29:02.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "95be51e5180ad1df0014fda7",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-03T03:58:00.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "bc499e212893359d1ee591da",
+      "title": "Agent harnesses need their eBPF",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-03T03:55:54.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "e6357f1e7e944cc84f059f59",
       "title": "backnotprop/plannotator",
       "url": "https://github.com/backnotprop/plannotator",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click."
     },
@@ -16,7 +52,7 @@
       "url": "https://github.com/google-labs-code/stitch-skills",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
     },
@@ -26,7 +62,7 @@
       "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Keep your coding agent up to date with the latest web best practices"
     },
@@ -36,7 +72,7 @@
       "url": "https://github.com/n8n-io/nod",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n."
     },
@@ -46,7 +82,7 @@
       "url": "https://github.com/alibaba/open-code-review",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
     },
@@ -56,9 +92,9 @@
       "url": "https://github.com/mvanhorn/last30days-skill",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
-      "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
+      "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
     },
     {
       "id": "379642deb53f3714eb4d3fd4",
@@ -66,7 +102,7 @@
       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Chrome DevTools for coding agents"
     },
@@ -76,7 +112,7 @@
       "url": "https://github.com/tradermonty/claude-trading-skills",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development."
     },
@@ -86,7 +122,7 @@
       "url": "https://github.com/ag-ui-protocol/ag-ui",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
     },
@@ -96,7 +132,7 @@
       "url": "https://github.com/meta/astryx",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "An open source design system that's fully customizable and agent ready"
     },
@@ -106,7 +142,7 @@
       "url": "https://github.com/pookjw/HermesEnabler",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Enable Hermès Watch Faces on any Apple Watch devices"
     },
@@ -116,7 +152,7 @@
       "url": "https://github.com/we-promise/sure",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "The personal finance app for everyone (by everyone)"
     },
@@ -126,7 +162,7 @@
       "url": "https://github.com/obsidianmd/obsidian-skills",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas."
     },
@@ -136,7 +172,7 @@
       "url": "https://github.com/dream-num/univer",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
       "summary": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
     },
@@ -146,9 +182,117 @@
       "url": "https://github.com/kajisho5/ffmpeg-skill",
       "source": "GitHub Trending (weekly, observed)",
       "sourceId": "github-trending",
-      "published": "2026-12-02T00:00:00.000Z",
+      "published": "2026-12-03T00:00:00.000Z",
       "observed": true,
-      "summary": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+      "summary": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+    },
+    {
+      "id": "3d53e8506e743a6f30cf77bc",
+      "title": "After a year of tinkering, my factory is finally running smoothly",
+      "url": "https://twitter.com/Steve_Yegge/status/2127977854944288923",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T21:52:43.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e7398d2446d88f07c83bc277",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T21:26:00.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "09371aa900006e47752b731d",
+      "title": "Anthropic and OpenAI should release their secret internal models",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T20:28:54.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e03f220265126b446139bcab",
+      "title": "What to Make of the NSA Advisory",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T19:24:41.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "93f65eabaa26158f26d27e16",
+      "title": "Zig gets improved float parser/formatter",
+      "url": "https://codeberg.org/ziglang/zig/pulls/37793",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T18:42:21.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "25cf5d63fa25d1d608718653",
+      "title": "Amber Eye: a Slay the Spire engine approaching top-level play",
+      "url": "https://8e9f.github.io/amber_eye/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T18:38:35.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "931bd5b229cb4e8589ca5e2f",
+      "title": "Laravel Go",
+      "url": "https://github.com/laravel/go",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T18:16:11.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8ff195f91ea553517ad047d0",
+      "title": "The end of freelance web development",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T18:00:41.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0d2660735665c475fd678b1e",
+      "title": "We moved 1.7 TB off pgvector to our own Rust search engine",
+      "url": "https://circleback.ai/blog/moving-meeting-search-off-postgres-and-pgvector",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T17:05:49.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4317164a850b924a35204d14",
+      "title": "B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
+      "url": "https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T16:35:22.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "7a6ada97debcfda0be819409",
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T15:52:27.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "d67d6b0ca268bc5356ceb4c6",
+      "title": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-02T15:41:51.000Z",
+      "summary": "Comments"
     },
     {
       "id": "5485f95e9963682aee215f48",
@@ -223,6 +367,15 @@
       "summary": "Comments"
     },
     {
+      "id": "4c545524bd32de899d7f3149",
+      "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
+      "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T18:52:27.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "da1cd117d2aa9edd570b00d1",
       "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
       "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
@@ -277,12 +430,30 @@
       "summary": "Comments"
     },
     {
+      "id": "87e38cf4d0402398a58ee525",
+      "title": "Ask HN: Who is hiring? (December 2026)",
+      "url": "https://news.ycombinator.com/item?id=50716606",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T16:01:40.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "24778b3544eeb3f9b4cdafb0",
       "title": "Cryptopocalypse",
       "url": "https://www.argmin.net/p/cryptopocalypse",
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-12-01T15:37:49.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2e62f24a8217fd66ef5fd4e7",
+      "title": "Dfdu: Fast disk usage browser for the terminal and desktop",
+      "url": "https://github.com/jordond/dfdu",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-01T15:08:08.000Z",
       "summary": "Comments"
     },
     {
@@ -302,6 +473,15 @@
       "sourceId": "smashing",
       "published": "2026-12-01T10:00:00.000Z",
       "summary": "A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release."
+    },
+    {
+      "id": "f719cf34b98d8b122f418a39",
+      "title": "The E-ink Computing Challenge",
+      "url": "https://riddle.press/the-e-ink-computing-challenge/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-11-30T20:30:18.000Z",
+      "summary": "Comments"
     },
     {
       "id": "bdba46125a1204742d595bfe",
@@ -734,192 +914,12 @@
       "sourceId": "hacker-news",
       "published": "2026-11-28T09:42:09.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "1c749128592cff7356f64afb",
-      "title": "Knuth: Moratorium on Error Reports",
-      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-28T03:49:21.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "807ee205622074b4b0b99087",
-      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
-      "url": "https://unkernel.dev/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-28T03:19:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "6014e95e790a416f03d60b8f",
-      "title": "Universal 3D nanoscale assembly with DNA polycubes",
-      "url": "https://www.science.org/doi/10.1126/scirobotics.aeh7974",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-28T02:02:38.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "990f58ceeb055fd185ae5dcf",
-      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
-      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T23:06:29.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "9948eca81c3431bf18e3a90e",
-      "title": "Cloth Simulation with XBPD",
-      "url": "https://ricar.do/2026/11/26/cloth-sim.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T19:21:54.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "ffbfe873b32cbcec15a4b9f4",
-      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T15:40:31.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "ff46556d3568b91149add839",
-      "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
-      "url": "https://bouncemarket.minhanhday.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T15:01:50.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "820851b842e525cd3ba8e946",
-      "title": "Norse Atlantic suspends all flights as it faces potential collapse",
-      "url": "https://www.bbc.com/news/articles/c9kgmd0ldy0lo",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T14:09:44.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7a20b37957c0dbe0167b0cb3",
-      "title": "Paolo Soleri built a utopian eco-city in the Arizona desert",
-      "url": "https://www.worldofinteriors.com/story/paolo-soleri-arconsati-arizona",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T13:30:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "81f25e5b093279fee6e4b17d",
-      "title": "She Reported Her Sexual Assault. The Marine Corps Kicked Her Out",
-      "url": "https://thewarhorse.org/marine-corps-administrative-separation-after-sexual-assault/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T13:06:34.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "871c0f70af3fb915a719f88a",
-      "title": "Mental Health Resources and Political Engagement",
-      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/ssqu.70219",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T13:01:02.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "50a0c4869eb8329a2ba809c2",
-      "title": "US Air Force's cloud computing platform hacked",
-      "url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T12:54:11.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "36719fccb70113fd3b6e4134",
-      "title": "New York and California age gating rules go into effect in the new year",
-      "url": "https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T12:43:40.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "33281210e96d6fbb675c402c",
-      "title": "A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]",
-      "url": "https://eprint.iacr.org/2026/3020.pdf",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T12:08:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "aa1371a3feb2092561b1bee6",
-      "title": "Kimi for Science: More scientific ideas, made possible",
-      "url": "https://www.kimi.ai/news/kimi-for-science-program",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T12:03:11.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "483bd90d112d6123316a5f50",
-      "title": "The Math Behind Counter-Strike Surfing",
-      "url": "https://healeycodes.com/the-math-behind-counter-strike-surfing",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T10:47:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b645d71050c86d3dc77818e2",
-      "title": "Claude sabotaging ML research tasks?",
-      "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T08:28:08.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a8f643349bc099825e7c4281",
-      "title": "The group chat where your AI talks behind your back",
-      "url": "https://construct22.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T06:44:34.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a39f7e1d78ef2d58224aa315",
-      "title": "Buy Nothing Day – Friday November 27th 2026",
-      "url": "https://www.buynothingday.co.uk/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T05:52:42.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "cc032371e29e1cf4d8eeae0a",
-      "title": "Hard Drive pricing has gotten bad",
-      "url": "https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-11-27T01:13:49.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-02",
-    "hacker-news": "2026-12-02",
-    "github-trending": "2026-12-02",
+    "smashing": "2026-12-03",
+    "hacker-news": "2026-12-03",
+    "github-trending": "2026-12-03",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
