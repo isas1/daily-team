@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spool Bracket</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --paper:#f6f3ec; --line:#cfc8b8; --muted:#5b564c;
+    --fits:#1f56b8; --short:#b3261e; --unc:#a85f00; --focus:#1f56b8;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+  body{padding:16px;max-width:860px;margin:0 auto;overflow-x:hidden}
+  h1{font-size:1.35rem;margin:0}
+  .q{margin:2px 0 14px;color:var(--muted)}
+  main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:720px){
+    main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+    .surface{order:2}
+  }
+  .surface{border:1px solid var(--line);background:#fffdf8;padding:12px;border-radius:6px;min-width:0}
+  .slot{height:4.6em;width:100%;overflow:hidden;border-left:4px solid var(--line);padding:4px 0 4px 10px}
+  .surface[data-v="fits"] .slot{border-left-color:var(--fits)}
+  .surface[data-v="short"] .slot{border-left-color:var(--short)}
+  .surface[data-v="unc"] .slot{border-left-color:var(--unc)}
+  .top{display:flex;justify-content:space-between;align-items:center;height:1.4em;font-size:.8rem;color:var(--muted)}
+  .chip{border:1px solid var(--muted);border-radius:3px;padding:0 5px}
+  #solution-result{display:block;font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.4em}
+  #solution-error{display:block;color:var(--short);font-size:.92rem;line-height:1.25}
+  .acts{display:flex;align-items:center;gap:10px;margin:8px 0 4px;height:2.2em}
+  #copy-status{font-size:.85rem;color:var(--muted)}
+  svg{display:block;width:100%;height:auto;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  form{display:grid;gap:12px;min-width:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label,legend{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  fieldset{border:0;padding:0;margin:0;min-width:0}
+  .in{display:flex;align-items:center;gap:6px}
+  .in span{font-family:var(--mono);color:var(--muted);width:1.2em}
+  input{width:100%;min-width:0;font:1.05rem var(--mono);font-variant-numeric:tabular-nums;padding:9px 8px;border:1px solid #8a8375;border-radius:4px;background:#fff;color:var(--ink)}
+  input[aria-invalid="true"]{border-color:var(--short);border-width:2px}
+  button{font:600 1rem var(--sans);padding:10px 18px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);padding:6px 12px;font-size:.9rem}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  details{margin-top:28px;font-size:.88rem;color:var(--muted)}
+  details ul{padding-left:18px}
+  a{color:var(--fits)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<h1>Spool Bracket</h1>
+<p class="q">Will this spool finish the print?</p>
+
+<main>
+  <section class="surface" id="surface" aria-label="Result">
+    <div class="slot">
+      <div class="top"><span class="chip" id="demo-tag">Demo</span></div>
+      <output id="solution-result" for="solution-total solution-empty-min solution-empty-max solution-job solution-reserve" aria-live="polite"></output>
+      <span id="solution-error" role="alert" aria-live="assertive"></span>
+    </div>
+    <div class="acts">
+      <button type="button" class="ghost" id="solution-copy" disabled>Copy</button>
+      <span id="copy-status" aria-live="polite"></span>
+    </div>
+    <svg id="solution-bar" viewBox="0 0 340 64" role="img" aria-label="No result"></svg>
+  </section>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <div>
+        <label for="solution-total">Spool + filament</label>
+        <div class="in"><input id="solution-total" type="number" inputmode="decimal" step="any" min="0"><span aria-hidden="true">g</span></div>
+      </div>
+      <div>
+        <label for="solution-job">Print job</label>
+        <div class="in"><input id="solution-job" type="number" inputmode="decimal" step="any" min="0"><span aria-hidden="true">g</span></div>
+      </div>
+    </div>
+    <div><button type="submit" id="solution-check">Check</button></div>
+    <fieldset>
+      <legend>Empty spool</legend>
+      <div class="row">
+        <div>
+          <label for="solution-empty-min"><span class="vh">Empty spool </span>Min</label>
+          <div class="in"><input id="solution-empty-min" type="number" inputmode="decimal" step="any" min="0"><span aria-hidden="true">g</span></div>
+        </div>
+        <div>
+          <label for="solution-empty-max"><span class="vh">Empty spool </span>Max</label>
+          <div class="in"><input id="solution-empty-max" type="number" inputmode="decimal" step="any" min="0"><span aria-hidden="true">g</span></div>
+        </div>
+      </div>
+    </fieldset>
+    <div class="row">
+      <div>
+        <label for="solution-reserve">Reserve</label>
+        <div class="in"><input id="solution-reserve" type="number" inputmode="decimal" step="any" min="0"><span aria-hidden="true">%</span></div>
+      </div>
+    </div>
+  </form>
+</main>
+
+<details>
+  <summary>Credits</summary>
+  <ul>
+    <li>Optical technician (lead): the question at the top, the empty-spool min–max range, the reserve that makes Uncertain a valid answer.</li>
+    <li>Kinetic sculptor: the stop point on every verdict. Spare grams at worst for Fits, percent of job where the print stops for Short and Uncertain.</li>
+    <li>Planetarium presenter: gram labels, bracket and ticks checked at 320 px, the net-weight error message.</li>
+    <li>The Apprentice: ran the sample alone, found the stall at the total field, cut the presets.</li>
+  </ul>
+  <p>Remaining = total − max to total − min. Fits if worst ≥ job + reserve. Short if best &lt; job. Otherwise Uncertain. Demo values are local sample data.</p>
+  <p>Source: <a href="https://www.reddit.com/r/3Dprinting/comments/1fjmj6e/" rel="noreferrer noopener">Check if a partial filament spool can finish a print</a></p>
+</details>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var F = {
+    total: $("solution-total"), min: $("solution-empty-min"), max: $("solution-empty-max"),
+    job: $("solution-job"), reserve: $("solution-reserve")
+  };
+  var NAMES = { total:"Spool + filament", min:"Empty min", max:"Empty max", job:"Print job", reserve:"Reserve" };
+  var ORDER = ["total","job","min","max","reserve"];
+  var DEMO = { total:412, min:150, max:250, job:180, reserve:10 };
+  var KEY = "spoolBracket.v1";
+  var result = $("solution-result"), err = $("solution-error"), bar = $("solution-bar");
+  var surface = $("surface"), copyBtn = $("solution-copy"), copyStatus = $("copy-status");
+  var NS = "http://www.w3.org/2000/svg";
+  var COLORS = { fits:"#1f56b8", short:"#b3261e", unc:"#a85f00" };
+
+  function load(){
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e) { s = null; }
+    F.total.value = DEMO.total; F.job.value = DEMO.job;
+    F.min.value = s && isFinite(s.min) ? s.min : DEMO.min;
+    F.max.value = s && isFinite(s.max) ? s.max : DEMO.max;
+    F.reserve.value = s && isFinite(s.reserve) ? s.reserve : DEMO.reserve;
+  }
+  function save(v){
+    try { localStorage.setItem(KEY, JSON.stringify({min:v.min, max:v.max, reserve:v.reserve})); } catch(e) {}
+  }
+
+  function fmt(g){ return String(Math.round(g * 10) / 10); }
+
+  function clearBar(){
+    bar.replaceChildren();
+    bar.setAttribute("aria-label", "No result");
+  }
+
+  function fail(k, msg){
+    result.textContent = "";
+    surface.dataset.v = "";
+    clearBar();
+    copyBtn.disabled = true;
+    copyStatus.textContent = "";
+    err.textContent = msg;
+    F[k].setAttribute("aria-invalid", "true");
+    F[k].focus();
+  }
+
+  function el(name, attrs, text){
+    var n = document.createElementNS(NS, name);
+    for (var a in attrs) n.setAttribute(a, attrs[a]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function drawBar(worst, best, job, need, v){
+    var W = 340, pad = 14;
+    var top = Math.max(best, need, job, 1) * 1.12;
+    var step = top > 200 ? 50 : 10;
+    top = Math.ceil(top / step) * step;
+    var x = function(g){ return pad + Math.max(0, g) / top * (W - 2 * pad); };
+    var w0 = Math.max(0, worst), xw = x(w0), xb = x(best), xj = x(job), xn = x(need);
+    var nodes = [];
+    nodes.push(el("line", {x1:pad, y1:34, x2:W-pad, y2:34, stroke:"#8a8375", "stroke-width":1}));
+    nodes.push(el("rect", {x:xw, y:21, width:Math.max(2, xb - xw), height:6, fill:COLORS[v]}));
+    if (xb - xw >= 64){
+      nodes.push(el("text", {x:xw, y:14, "font-size":11, fill:"#1a1a1a"}, fmt(w0)));
+      nodes.push(el("text", {x:xb, y:14, "font-size":11, fill:"#1a1a1a", "text-anchor":"end"}, fmt(best)));
+    } else {
+      nodes.push(el("text", {x:(xw + xb) / 2, y:14, "font-size":11, fill:"#1a1a1a", "text-anchor":"middle"}, fmt(w0) + "–" + fmt(best)));
+    }
+    nodes.push(el("line", {x1:xj, y1:17, x2:xj, y2:42, stroke:"#1a1a1a", "stroke-width":2}));
+    nodes.push(el("line", {x1:xn, y1:17, x2:xn, y2:42, stroke:"#1a1a1a", "stroke-width":1.5, "stroke-dasharray":"3 2"}));
+    var close = xn - xj < 34;
+    nodes.push(el("text", {x:close ? xj - 3 : xj, y:56, "font-size":11, fill:"#1a1a1a", "text-anchor":close ? "end" : "middle"}, fmt(job)));
+    if (need !== job){
+      nodes.push(el("text", {x:close ? xn + 3 : xn, y:56, "font-size":11, fill:"#5b564c", "text-anchor":close ? "start" : "middle"}, fmt(need)));
+    }
+    bar.replaceChildren.apply(bar, nodes);
+    bar.setAttribute("aria-label", "Remaining " + fmt(w0) + " to " + fmt(best) + " g. Job " + fmt(job) + " g. Job plus reserve " + fmt(need) + " g.");
+  }
+
+  function check(){
+    ORDER.forEach(function(k){ F[k].removeAttribute("aria-invalid"); });
+    var v = {};
+    for (var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i], raw = F[k].value.trim(), n = Number(raw);
+      if (raw === "" || !isFinite(n)) return fail(k, "Enter a number for " + NAMES[k] + ".");
+      v[k] = n;
+    }
+    if (v.min < 0) return fail("min", "Empty min can't be below 0 g.");
+    if (v.reserve < 0) return fail("reserve", "Reserve can't be below 0%.");
+    if (v.min > v.max) return fail("min", "Empty min is above Empty max.");
+    if (v.total < v.min) return fail("total", "Total is below the lightest empty spool. Weigh with the spool on.");
+    if (v.job <= 0) return fail("job", "Print job must be above 0 g.");
+
+    var worst = v.total - v.max, best = v.total - v.min;
+    var need = v.job * (1 + v.reserve / 100);
+    var pct = function(g){ return Math.floor(Math.max(0, g) * 100 / v.job + 1e-9); };
+    var verdict, line;
+    if (worst >= need){
+      verdict = "fits";
+      line = "Fits: " + Math.floor(worst - v.job + 1e-9) + " g spare at worst";
+    } else if (best < v.job){
+      verdict = "short";
+      line = "Short: stops between " + pct(worst) + "% and " + pct(best) + "%";
+    } else {
+      verdict = "unc";
+      line = "Uncertain: worst case stops at " + pct(worst) + "% of job";
+    }
+    err.textContent = "";
+    result.textContent = line;
+    surface.dataset.v = verdict;
+    copyBtn.disabled = false;
+    copyStatus.textContent = "";
+    drawBar(worst, best, v.job, need, verdict);
+    save(v);
+  }
+
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); check(); });
+
+  var demoTag = $("demo-tag");
+  ORDER.forEach(function(k){
+    F[k].addEventListener("input", function(){ demoTag.hidden = true; });
+  });
+
+  copyBtn.addEventListener("click", function(){
+    var text = result.textContent;
+    if (!text) return;
+    function fallback(){
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.left = "-9999px";
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+      document.body.removeChild(t);
+      copyStatus.textContent = ok ? "Copied" : "Copy failed";
+      copyBtn.focus();
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ copyStatus.textContent = "Copied"; }, fallback);
+      } else { fallback(); }
+    } catch(e) { fallback(); }
+  });
+
+  load();
+  check();
+})();
+</script>
+</body>
+</html>

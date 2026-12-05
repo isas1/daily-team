@@ -13,17 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-04: Tape Map
+### 2026-12-05: Spool Bracket
 
-<a href="days/2026-12-04/"><img src="days/2026-12-04/team.png" alt="Team for 2026-12-04: Precision machinist · Escape room designer · Kite maker · Velvet beetle" width="100%"></a>
+<a href="days/2026-12-05/"><img src="days/2026-12-05/team.png" alt="Team for 2026-12-05: Optical technician · Kinetic sculptor · Planetarium presenter · The Apprentice" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Type your pattern's grid and piece pages, press Plan, and get what to print and which edges to tape.
+**Decision:** You weigh a partial spool, type the job's grams, and see whether it will finish.
 
-<a href="days/2026-12-04/"><img src="days/2026-12-04/cover.png" alt="Designed cover for Tape Map" width="100%"></a>
+<a href="days/2026-12-05/"><img src="days/2026-12-05/cover.png" alt="Designed cover for Spool Bracket" width="100%"></a>
 
-[Open the day](days/2026-12-04/) · [Use it](https://isas1.github.io/daily-team/2026-12-04/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-05/) · [Use it](https://isas1.github.io/daily-team/2026-12-05/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/cover.png" alt="Spool Bracket" width="160"></a> | Spool Bracket | Optical technician · Kinetic sculptor · Planetarium presenter · The Apprentice |
 | [2026-12-04](days/2026-12-04/) | <a href="days/2026-12-04/"><img src="days/2026-12-04/cover.png" alt="Tape Map" width="160"></a> | Tape Map | Precision machinist · Escape room designer · Kite maker · Velvet beetle |
 | [2026-12-03](days/2026-12-03/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Lens grinder · Voice interface designer · Science demonstrator · Porcelain hare |
 | [2026-12-02](days/2026-12-02/) | <a href="days/2026-12-02/"><img src="days/2026-12-02/cover.png" alt="Shift or Scale" width="160"></a> | Shift or Scale | Puppet maker · Flight deck designer · Medical illustrator · Pocket octopus |
 | [2026-11-30](days/2026-11-30/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Technical writer · Architectural model maker · Control room operator · Glass moth |
 | [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/cover.png" alt="Quota Ratio" width="160"></a> | Quota Ratio | Watch restorer · Furniture designer · Ergonomist · Cloud city inspector |
 | [2026-11-28](days/2026-11-28/) | <a href="days/2026-11-28/"><img src="days/2026-11-28/cover.png" alt="Copy Gap" width="160"></a> | Copy Gap | Technical illustrator · Cabinet maker · Color grading specialist · Ocean station keeper |
-| [2026-11-27](days/2026-11-27/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Wayfinding designer · Stage illusion builder · Railway signaller · Detail collector |
 
-[All 61 days](ARCHIVE.md)
+[All 62 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
