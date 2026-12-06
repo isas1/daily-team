@@ -1,6 +1,273 @@
 {
   "items": [
     {
+      "id": "a433a1cb678b1666646b4c95",
+      "title": "LLM UI Smells and How to Avoid Them",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T13:36:11.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "fa35f42c0d18d90a1d4e61dd",
+      "title": "An Antikythera Field Trip",
+      "url": "https://analogue.press/p/an-antikythera-field-trip",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T12:57:20.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "619778b05e1ce62fa7585a8c",
+      "title": "Local models are good enough now",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T12:32:50.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2b62da49872c716e41cca3c8",
+      "title": "Intel confirms Hyper-Threading flaw in several CPUs",
+      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T07:53:47.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2b02c0a5b70fda38f0c177ea",
+      "title": "Minisign 2 Is Here",
+      "url": "https://00f.net/2026/12/04/minisign2/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T06:49:14.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8716eaf93dc3ca3a33cc3771",
+      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T05:37:18.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "6f962f2646f30c06776e8593",
+      "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T04:03:56.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0125f82617943e2fb7ca804d",
+      "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T02:14:12.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "9d0b38f8973162846bfd2e57",
+      "title": "The bitter lesson for agent memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-06T00:06:28.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "b1d2de33ab4ec7572ef0967b",
+      "title": "anthropics/formal-math",
+      "url": "https://github.com/anthropics/formal-math",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": ""
+    },
+    {
+      "id": "f9df08c201fdc4c723f480f6",
+      "title": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
+    },
+    {
+      "id": "3db40af345d5afa2a2657bdd",
+      "title": "p-e-w/heretic",
+      "url": "https://github.com/p-e-w/heretic",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more"
+    },
+    {
+      "id": "b88590c43555a909e1ff4309",
+      "title": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
+    },
+    {
+      "id": "ce3bf530c35576de8f3585f0",
+      "title": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
+    },
+    {
+      "id": "0a8884baa5f55aa6602b2f44",
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+    },
+    {
+      "id": "9647b08a450e2820321356b1",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "The Open Standard for Generative UI"
+    },
+    {
+      "id": "f6c3adbf52c79b3178a8fe68",
+      "title": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices."
+    },
+    {
+      "id": "3e6e2216af9ab2fb198eb42f",
+      "title": "kunkundi/crossdesk",
+      "url": "https://github.com/kunkundi/crossdesk",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。"
+    },
+    {
+      "id": "9c939c7199afd9a60700695b",
+      "title": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop."
+    },
+    {
+      "id": "8c6014a36ca90e3fbda99713",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "An agentic skills framework & software development methodology that works."
+    },
+    {
+      "id": "872178780cb4ed91da4b8b0c",
+      "title": "yc-software/qm",
+      "url": "https://github.com/yc-software/qm",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Multiplayer agent harness for teams"
+    },
+    {
+      "id": "a50d216def4cada3ac1d6bd9",
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Cursor plugin specification and official plugins"
+    },
+    {
+      "id": "7b21ca671ae9b2cb822f3dae",
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "Bitcoin Core integration/staging tree"
+    },
+    {
+      "id": "c87cd13d69aef69146c01790",
+      "title": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-06T00:00:00.000Z",
+      "observed": true,
+      "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+    },
+    {
+      "id": "dcdb472b1120b10887668745",
+      "title": "I gave Claude a $100 drone and some instructions",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-05T23:13:03.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "693902e89ac71d1986e6d9e0",
+      "title": "OpenBridge, a modern standard for industrial UIs",
+      "url": "https://www.openbridge.no/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-05T21:31:51.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e78807b5697078d3659dd894",
+      "title": "The need for at least a third mobile OS option",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-05T19:30:07.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4dc1b7a8c0508de0bbdad860",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-05T17:22:31.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "2f7b88194f0cb46065953aa2",
       "title": "Website where an animated cat generates your password",
       "url": "https://www.catpassword.com/",
@@ -143,126 +410,6 @@
       "sourceId": "hacker-news",
       "published": "2026-12-05T00:32:42.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "b1d2de33ab4ec7572ef0967b",
-      "title": "anthropics/formal-math",
-      "url": "https://github.com/anthropics/formal-math",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": ""
-    },
-    {
-      "id": "3db40af345d5afa2a2657bdd",
-      "title": "p-e-w/heretic",
-      "url": "https://github.com/p-e-w/heretic",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more"
-    },
-    {
-      "id": "f9df08c201fdc4c723f480f6",
-      "title": "VoltAgent/awesome-design-md",
-      "url": "https://github.com/VoltAgent/awesome-design-md",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
-    },
-    {
-      "id": "b88590c43555a909e1ff4309",
-      "title": "mvanhorn/last30days-skill",
-      "url": "https://github.com/mvanhorn/last30days-skill",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
-    },
-    {
-      "id": "ce3bf530c35576de8f3585f0",
-      "title": "zhouxiaoka/autoclip",
-      "url": "https://github.com/zhouxiaoka/autoclip",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
-    },
-    {
-      "id": "9c939c7199afd9a60700695b",
-      "title": "cathrynlavery/diagram-design",
-      "url": "https://github.com/cathrynlavery/diagram-design",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop."
-    },
-    {
-      "id": "0a8884baa5f55aa6602b2f44",
-      "title": "stablyai/orca",
-      "url": "https://github.com/stablyai/orca",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
-    },
-    {
-      "id": "8c6014a36ca90e3fbda99713",
-      "title": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "An agentic skills framework & software development methodology that works."
-    },
-    {
-      "id": "c87cd13d69aef69146c01790",
-      "title": "google-labs-code/stitch-skills",
-      "url": "https://github.com/google-labs-code/stitch-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
-    },
-    {
-      "id": "872178780cb4ed91da4b8b0c",
-      "title": "yc-software/qm",
-      "url": "https://github.com/yc-software/qm",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "Multiplayer agent harness for teams"
-    },
-    {
-      "id": "a50d216def4cada3ac1d6bd9",
-      "title": "cursor/plugins",
-      "url": "https://github.com/cursor/plugins",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "Cursor plugin specification and official plugins"
-    },
-    {
-      "id": "9647b08a450e2820321356b1",
-      "title": "thesysdev/openui",
-      "url": "https://github.com/thesysdev/openui",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-05T00:00:00.000Z",
-      "observed": true,
-      "summary": "The Open Standard for Generative UI"
     },
     {
       "id": "11418a0ccfe2dccc786b0bd6",
@@ -410,6 +557,15 @@
       "summary": "Comments"
     },
     {
+      "id": "06a4a9685fed4da7d856ceae",
+      "title": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
+      "url": "https://www.youtube.com/watch?v=-1AajkwngqM",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-04T01:36:36.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "7e2258c27f963b23ff51067f",
       "title": "I quit big tech to build with AI",
       "url": "https://drawsolve.com/blog/building-with-ai",
@@ -417,16 +573,6 @@
       "sourceId": "hacker-news",
       "published": "2026-12-04T00:55:48.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "f6c3adbf52c79b3178a8fe68",
-      "title": "elementalsouls/Claude-BugHunter",
-      "url": "https://github.com/elementalsouls/Claude-BugHunter",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-04T00:00:00.000Z",
-      "observed": true,
-      "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices."
     },
     {
       "id": "5dd922e14c0ccf9b5c66ad63",
@@ -509,6 +655,15 @@
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-12-03T12:26:38.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "18d8d9e18999d1e0a5dfc14c",
+      "title": "Handling dates and times in SQL queries with PostgreSQL",
+      "url": "https://www.mon-code.net/post/186/handling-dates-and-times-in-sql-queries-with-postgresql",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-03T10:59:21.000Z",
       "summary": "Comments"
     },
     {
@@ -775,165 +930,12 @@
       "sourceId": "hacker-news",
       "published": "2026-12-02T15:52:27.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "d67d6b0ca268bc5356ceb4c6",
-      "title": "Nvidia partners with SpaceX to launch datacenters into space",
-      "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-02T15:41:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b07c48aa63ddb355810c64ed",
-      "title": "Making cement in seconds just needs a big microwave",
-      "url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-02T00:13:24.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5485f95e9963682aee215f48",
-      "title": "Warren Buffett has died",
-      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T23:04:12.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "f5ce7335958208badea830c6",
-      "title": "Caveling-2-Mini (post-trained/fine-tuned Inkling-2-Mini)",
-      "url": "https://caveman.so/news/introducing-caveling-2-mini",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T21:20:01.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "d4ae0688aa18eac2150d2a0d",
-      "title": "The cost of a story, and how it’s gone since we removed the paywall",
-      "url": "https://www.sltrib.com/annual-report-2026/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T21:14:21.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fa3f072c4d187611e4085a6a",
-      "title": "GTA 6 and the weaponization of copyright",
-      "url": "https://blog.dera.page/posts/gta-6-weaponization-of-copyright/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T21:01:18.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5e20d17e7bf2cf33a6f8ed71",
-      "title": "Unnatural Maths",
-      "url": "https://www.lrb.co.uk/blog/2026/december/unnatural-maths",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T21:00:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "31c70c8ab4a2f4dc4e43aee6",
-      "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
-      "url": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T20:39:45.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "60360f65d74c9446c18c288b",
-      "title": "Z2RAM Claims SRAM Memory Speeds at Much Greater Density",
-      "url": "https://spectrum.ieee.org/sram-memory-z2ram",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T20:30:45.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "8b5e5c90fed6a947099ab095",
-      "title": "ATProto's private data protocol is now in beta",
-      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T19:07:37.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "4c545524bd32de899d7f3149",
-      "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
-      "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T18:52:27.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "da1cd117d2aa9edd570b00d1",
-      "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
-      "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T18:05:55.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "0cc8ad6c16bce6743ae8b079",
-      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-      "url": "https://www.aboutamazon.com/amazon-ergo",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T17:52:30.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "04d1f4178773cabf66319857",
-      "title": "Michael Caine has died",
-      "url": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T17:09:12.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "055d22012f22f68eac1fb1d4",
-      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T17:06:27.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "be91896f26e194735576add4",
-      "title": "Ty 1.0: Fast Python type checker and language server",
-      "url": "https://astral.sh/blog/ty-1.0",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T16:55:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "d7fc64141297a4b7c29d3f56",
-      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-01T16:27:59.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-05",
-    "hacker-news": "2026-12-05",
-    "github-trending": "2026-12-05",
+    "smashing": "2026-12-06",
+    "hacker-news": "2026-12-06",
+    "github-trending": "2026-12-06",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
