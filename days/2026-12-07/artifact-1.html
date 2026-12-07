@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix broken note links</title>
+<style>
+:root{
+  --ink:#1b1b1a;--paper:#f6f4ee;--line:#c9c4b6;--track:#6b675d;--muted:#4a4a45;
+  --fix:#1d4ed8;--fixbg:#e3ebfd;
+  --chk:#7a4b00;--chkbg:#fbe8bd;
+  --none:#4f4f4f;--nonebg:#e7e5df;
+  --err:#a3001b;--errbg:#fde6ea;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans)}
+body{overflow-x:hidden}
+main{
+  max-width:1040px;margin:0 auto;padding:12px;display:grid;gap:12px;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"head" "bar" "ledger" "inputs" "credits";
+}
+main>*{min-width:0}
+header{grid-area:head}
+h1{margin:4px 0 0;font-size:22px;line-height:1.2}
+.bar{
+  grid-area:bar;position:sticky;top:0;z-index:2;background:var(--paper);
+  padding:8px 0;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+}
+.ledger-wrap{grid-area:ledger}
+.inputs{grid-area:inputs;display:grid;gap:10px;align-content:start}
+.credits{grid-area:credits;display:grid;gap:8px;font-size:14px}
+button{
+  font:600 16px var(--sans);min-height:44px;padding:8px 16px;border-radius:8px;cursor:pointer;
+  border:2px solid var(--fix);
+}
+#solution-match{background:var(--fix);color:#fff}
+#solution-copy{background:var(--paper);color:var(--fix)}
+button:disabled{border-color:var(--line);color:var(--muted);background:var(--nonebg);cursor:not-allowed}
+#solution-summary{flex:1 1 140px;font:700 16px var(--mono);min-width:0}
+#solution-error{
+  flex-basis:100%;margin:0;padding:6px 10px;border:2px solid var(--err);border-radius:6px;
+  background:var(--errbg);color:var(--err);font-weight:600;font-size:15px;
+}
+#solution-error:empty{display:none}
+#note{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
+#note:empty{display:none}
+label{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.tag{font:600 12px var(--sans);padding:1px 6px;border:1px solid var(--muted);border-radius:4px;color:var(--muted)}
+textarea{
+  width:100%;max-width:100%;font:16px/1.45 var(--mono);color:var(--ink);background:#fffdf8;
+  border:1px solid var(--track);border-radius:6px;padding:8px;resize:vertical;
+  white-space:pre;overflow-x:auto;
+}
+textarea[aria-invalid="true"]{border:2px solid var(--err)}
+:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+col.lk{width:28%}
+thead th{font:600 13px var(--sans);text-align:left;color:var(--muted);padding:0 4px 4px;border-bottom:1px solid var(--line)}
+tbody th{font:500 13px var(--mono);text-align:left;padding:6px 4px;overflow-wrap:anywhere}
+td{padding:5px 4px;vertical-align:middle;overflow-wrap:anywhere;font-family:var(--mono)}
+td.pass{background:linear-gradient(var(--track),var(--track)) center/100% 2px no-repeat}
+td.hit{border:2px solid;border-radius:6px}
+td.fix{color:var(--fix);background:var(--fixbg);border-style:solid}
+td.check{color:var(--chk);background:var(--chkbg);border-style:dashed}
+td.none{color:var(--none);background:var(--nonebg);border-style:dotted}
+td.hit b{display:block;font:700 13px var(--sans)}
+td.hit .t{display:block;color:var(--ink);font-size:12px}
+table.stale tbody{opacity:.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details{border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:6px 0;padding-left:18px}
+a{color:var(--fix)}
+#fixwrap{flex-basis:100%}
+@media (min-width:800px){
+  main{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+    grid-template-rows:auto auto 1fr auto;
+    grid-template-areas:"head head" "inputs bar" "inputs ledger" "credits credits";
+  }
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Fix broken note links</h1></header>
+
+  <section class="bar" aria-label="Match controls">
+    <button id="solution-match" type="button">Match</button>
+    <output id="solution-summary" aria-label="Summary" aria-live="polite"></output>
+    <button id="solution-copy" type="button">Copy fixes</button>
+    <p id="solution-error" role="alert"></p>
+    <p id="note" role="status"></p>
+    <div id="fixwrap" hidden>
+      <label for="fixout">Fixes</label>
+      <textarea id="fixout" rows="3" readonly></textarea>
+    </div>
+  </section>
+
+  <section class="ledger-wrap" aria-label="Ledger">
+    <table id="solution-ledger">
+      <caption class="sr">Each link climbs the rungs left to right and stops at the first match.</caption>
+      <colgroup><col class="lk"><col><col><col><col></colgroup>
+      <thead><tr><th scope="col">Link</th><th scope="col">exact</th><th scope="col">case</th><th scope="col">fold</th><th scope="col">within</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="inputs" aria-label="Inputs">
+    <div>
+      <label for="solution-links">Links <span class="tag" id="demo">Demo</span></label>
+      <textarea id="solution-links" rows="5" spellcheck="false">
+[[weekly review]]
+[[Budget]]
+[[Meeting Notes]]
+[[Roadmap]]</textarea>
+    </div>
+    <div>
+      <label for="solution-notes">Notes</label>
+      <textarea id="solution-notes" rows="6" spellcheck="false">
+Projects/Budget 2025.md
+Areas/Weekly Review.md
+Daily/Meeting Notes.md
+Archive/Meeting Notes.md
+Areas/weekly-review-template.md</textarea>
+    </div>
+  </section>
+
+  <section class="credits" aria-label="More">
+    <details>
+      <summary>Rules</summary>
+      <p>Each link stops at the first rung with a match. One match: fix. Two or more: check. None: none. Ctrl+Enter runs Match. Headings and aliases are kept. Sample data is local.</p>
+    </details>
+    <details>
+      <summary>Credits</summary>
+      <p>Link Ladder.</p>
+      <ul>
+        <li>Weather forecaster (lead): parsed state kept apart from the ledger; Copy reads state; summary restates the goal in counts.</li>
+        <li>Hydrologist: the no-brackets error names the line and keeps the input.</li>
+        <li>Silversmith: the within rung and the one-change trial that showed why the ladder stops.</li>
+        <li>Hypatia (guest, historical): the stopping ladder and the rung column for every row.</li>
+      </ul>
+      <p>Source: <a href="https://www.reddit.com/r/ObsidianMD/comments/1t4kb2v/" rel="noopener noreferrer">Review broken links after a note rename</a>. One report.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const linksEl = $('solution-links'), notesEl = $('solution-notes');
+  const matchBtn = $('solution-match'), copyBtn = $('solution-copy');
+  const sumEl = $('solution-summary'), errEl = $('solution-error');
+  const ledger = $('solution-ledger'), tbody = ledger.tBodies[0];
+  const note = $('note'), demo = $('demo'), fixWrap = $('fixwrap'), fixOut = $('fixout');
+
+  const RUNGS = ['exact', 'case', 'fold', 'within'];
+  const fold = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const TESTS = [
+    (n, l) => n.name === l.name,
+    (n, l) => n.lower === l.lower,
+    (n, l) => l.fold !== '' && n.fold === l.fold,
+    (n, l) => l.fold !== '' && n.fold.includes(l.fold)
+  ];
+
+  // State lives here; the DOM is only a view of it.
+  let state = { rows: [], error: null };
+
+  function baseName(s) {
+    let name = s.trim().replace(/\.md$/i, '');
+    const i = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
+    if (i >= 0) name = name.slice(i + 1);
+    return name.trim();
+  }
+
+  function parseNotes(text) {
+    const seen = new Set(), out = [];
+    text.split(/\r?\n/).forEach(line => {
+      const p = line.trim().replace(/^\[\[/, '').replace(/\]\]$/, '').trim();
+      if (!p || seen.has(p)) return;
+      seen.add(p);
+      const name = baseName(p);
+      if (!name) return;
+      out.push({ path: p, name, lower: name.toLowerCase(), fold: fold(name) });
+    });
+    return out;
+  }
+
+  function parseLink(raw) {
+    let s = raw, alias = '', head = '';
+    const p = s.indexOf('|');
+    if (p >= 0) { alias = s.slice(p); s = s.slice(0, p); }
+    const h = s.indexOf('#');
+    if (h >= 0) { head = s.slice(h); s = s.slice(0, h); }
+    const name = baseName(s);
+    return { raw, name, suffix: head + alias, lower: name.toLowerCase(), fold: fold(name) };
+  }
+
+  function parseLinks(text) {
+    const lines = text.split(/\r?\n/), links = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].trim()) continue;
+      const re = /\[\[([^\[\]]+)\]\]/g;
+      let m, found = 0;
+      while ((m = re.exec(lines[i])) !== null) {
+        if (!m[1].trim()) continue;
+        links.push(parseLink(m[1]));
+        found++;
+      }
+      if (!found) return { error: { line: i + 1 }, lines };
+    }
+    return { links, lines };
+  }
+
+  function climb(link, notes) {
+    if (link.name) {
+      for (let r = 0; r < RUNGS.length; r++) {
+        const hits = notes.filter(n => TESTS[r](n, link));
+        if (hits.length) return { link, rung: r, hits, kind: hits.length === 1 ? 'fix' : 'check' };
+      }
+    }
+    return { link, rung: -1, hits: [], kind: 'none' };
+  }
+
+  function fixLines() {
+    return state.rows
+      .filter(r => r.kind === 'fix')
+      .map(r => {
+        const nw = r.hits[0].name + r.link.suffix;
+        return nw === r.link.raw ? null : '[[' + r.link.raw + ']] -> [[' + nw + ']]';
+      })
+      .filter(Boolean);
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    tbody.replaceChildren();
+    ledger.classList.remove('stale');
+    if (state.error) {
+      errEl.textContent = 'Line ' + state.error.line + ': no [[link]] found. Inputs kept.';
+      sumEl.textContent = '';
+      linksEl.setAttribute('aria-invalid', 'true');
+      copyBtn.disabled = true;
+      return;
+    }
+    errEl.textContent = '';
+    linksEl.removeAttribute('aria-invalid');
+    let f = 0, c = 0, n = 0;
+    state.rows.forEach(r => {
+      if (r.kind === 'fix') f++; else if (r.kind === 'check') c++; else n++;
+      const tr = document.createElement('tr');
+      const th = el('th', null, r.link.raw);
+      th.scope = 'row';
+      tr.appendChild(th);
+      const stop = r.kind === 'none' ? RUNGS.length - 1 : r.rung;
+      for (let i = 0; i < RUNGS.length; i++) {
+        const td = document.createElement('td');
+        if (i < stop) {
+          td.className = 'pass';
+          td.appendChild(el('span', 'sr', 'no match'));
+        } else if (i === stop) {
+          td.className = 'hit ' + r.kind;
+          td.appendChild(el('b', null, r.kind));
+          if (r.kind === 'fix') {
+            td.appendChild(el('span', 't', r.hits[0].name));
+            td.title = r.hits[0].path;
+          } else if (r.kind === 'check') {
+            td.appendChild(el('span', 't', r.hits.length + ' notes'));
+            td.title = r.hits.map(h => h.path).join('\n');
+          }
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+    sumEl.textContent = f + ' fix · ' + c + ' check · ' + n + ' none';
+    copyBtn.disabled = fixLines().length === 0;
+  }
+
+  function match(fromUser) {
+    note.textContent = '';
+    fixWrap.hidden = true;
+    const parsed = parseLinks(linksEl.value);
+    if (parsed.error) {
+      state = { rows: [], error: parsed.error };
+      render();
+      if (fromUser) {
+        const ln = parsed.error.line, lines = parsed.lines;
+        const start = lines.slice(0, ln - 1).join('\n').length + (ln > 1 ? 1 : 0);
+        linksEl.focus();
+        try { linksEl.setSelectionRange(start, start + lines[ln - 1].length); } catch (e) {}
+      }
+      return;
+    }
+    const notes = parseNotes(notesEl.value);
+    state = { rows: parsed.links.map(l => climb(l, notes)), error: null };
+    render();
+  }
+
+  async function copyFixes() {
+    const lines = fixLines();
+    if (!lines.length) return;
+    const text = lines.join('\n');
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        const t = document.createElement('textarea');
+        t.value = text;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.left = '-9999px';
+        document.body.appendChild(t);
+        t.select();
+        ok = document.execCommand('copy');
+        t.remove();
+        copyBtn.focus();
+      } catch (e) { ok = false; }
+    }
+    if (ok) {
+      fixWrap.hidden = true;
+      note.textContent = lines.length + (lines.length === 1 ? ' line copied.' : ' lines copied.');
+    } else {
+      fixOut.value = text;
+      fixWrap.hidden = false;
+      fixOut.focus();
+      fixOut.select();
+      note.textContent = 'Copy blocked. Text selected below.';
+    }
+  }
+
+  function onEdit() {
+    demo.hidden = true;
+    if (!state.error) {
+      ledger.classList.add('stale');
+      note.textContent = 'Edited. Press Match.';
+    }
+  }
+
+  function onKey(e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      match(true);
+    }
+  }
+
+  matchBtn.addEventListener('click', () => match(true));
+  copyBtn.addEventListener('click', copyFixes);
+  [linksEl, notesEl].forEach(t => {
+    t.addEventListener('input', onEdit);
+    t.addEventListener('keydown', onKey);
+  });
+
+  match(false);
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 63 days recorded.
+Every daily team and the asset it made, newest first. 64 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-07](days/2026-12-07/) | Link Ladder | <a href="days/2026-12-07/"><img src="days/2026-12-07/cover.png" alt="Link Ladder" width="160"></a> [asset](days/2026-12-07/artifact-1.html) |
 | [2026-12-06](days/2026-12-06/) | Claim Thread | no asset |
 | [2026-12-05](days/2026-12-05/) | Spool Bracket | <a href="days/2026-12-05/"><img src="days/2026-12-05/cover.png" alt="Spool Bracket" width="160"></a> [asset](days/2026-12-05/artifact-1.html) |
 | [2026-12-04](days/2026-12-04/) | Tape Map | <a href="days/2026-12-04/"><img src="days/2026-12-04/cover.png" alt="Tape Map" width="160"></a> [asset](days/2026-12-04/artifact-1.html) |

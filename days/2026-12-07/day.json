@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-07",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-07\nSeason: 2026-11-09\n\n1. Weather forecaster [new]\n   Method: Separate the sample state from the rendered view.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Restates the goal whenever the talk drifts.\n2. Hydrologist [new]\n   Method: Give a tester a goal instead of an instruction and watch the route they take. [new]\n   Stance: Defends the material.\n   Temperament: Tracks the unresolved point until someone answers.\n3. Silversmith\n   Method: Change one input at a time and write down everything that moved. [new]\n   Stance: Pushes toward the strange.\n   Temperament: Builds a rough version rather than discuss it.\n4. Hypatia (historical; died 415) [guest] [new]\n   Method: Show the working so others can check each step.\n   Stance: Cuts until only the core is left.\n   Temperament: Asks for the simplest case before the general one.\n\nConstraint: No information relies only on color.\nTask: Split action: a split button for a publishing tool that offers save, schedule and draft choices with clear state feedback.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "733cdbacd128b917caf83ba78cd63c4bce26b4b71d0ca22bb4a5d83482566a31",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "reddit-1t4kb2v"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "Paste your broken links and your note list; each link gets one safe fix or stays flagged.",
+  "concept": "Link Ladder",
+  "plan": "## Pitch\n\n**Hypatia:** Take the simplest case first. One link, `[[Budget]]`, and one note, `Budget 2025.md`. Ask the narrowest question, then the next narrowest. Exact name, then ignore case, then ignore spaces and dashes, then look for the name inside a longer one. Stop at the first step that finds anything. Show which step found it. Call it Link Ladder.\n\n**Weather forecaster:** A different approach: Rename Replay. You paste the file list from before the rename and the list from after. The tool works out what became what and gives you a rename map. People feel safer when they can see the whole rename and not only the breakage.\n\n**Hydrologist:** Mine is Note Patcher. Paste one note's markdown, get the same note back with its links rewritten. The material is the note text. Leave it whole.\n\n**Silversmith:** I'll build the ladder in rough form and change one line at a time. I want to see where it does something odd.\n\n## Clash\n\n**Weather forecaster:** Goal again. A person renamed about 100 notes. Some links still don't resolve. They want fixes they can trust, and nothing guessed.\n\n**Hydrologist:** Replay needs the old file list. The report says the fallback was restoring a backup. Someone without a backup has no before-list. Patcher means 100 pastes. Neither one finishes the job.\n\n**Silversmith:** Rough ladder, running. Links: `[[weekly review]]`, `[[Budget]]`, `[[Meeting Notes]]`, `[[Roadmap]]`. Notes include `Areas/Weekly Review.md` and `Areas/weekly-review-template.md`. `weekly review` stops at the case step, one match, fix.\n\n**Silversmith:** Now I remove the stop and let it fall through to the within step. `weekly review` hits two notes and becomes ambiguous. Same input, worse answer. Stopping early is what keeps it safe.\n\n**Hypatia:** So the stop is the rule. `Meeting Notes` matches exactly in two folders, so it is held even though the name is perfect. The row has to say \"2 notes\", or nobody will believe it.\n\n**Hydrologist:** I gave a tester a goal and no instructions. She pasted her note paths into the Links box. `Projects/Budget 2025.md` with no brackets. What happens to that.\n\n**Silversmith:** My rough version treated it as a link named \"Budget 2025\" and proposed a fix to itself.\n\n**Hydrologist:** Then it's wrong without saying so. Reject any Links line with no `[[...]]` and name the line number.\n\n**Weather forecaster:** And keep what she typed. The error clears when she fixes the box and presses Match. Nothing she pasted is lost.\n\n**Hypatia:** Agreed. Ladder wins.\n\n## Decision\n\nPaste your broken links and your note list; each link gets one safe fix or stays flagged.\n\nConcept: Link Ladder\n\nThe source is reviewed brief reddit-1t4kb2v. A user renamed about 100 notes in Obsidian and still had unresolved links, even with automatic updates turned on. Each unresolved link climbs four rungs: exact, case, fold, within. It stops at the first rung with any match. One match gives a fix. Two or more give check. None gives none. Copy fixes writes only the fix rows as `[[old]] -> [[new]]` lines. Headings and aliases are kept.\n\n- Hypatia: the stopping ladder. A rung column shows the step that matched for every row.\n- Silversmith: the within rung, plus the one-change trial that showed why the ladder has to stop.\n- Hydrologist: the no-brackets error, which names the line and keeps the input.\n- Weather forecaster: parsed state kept apart from the rendered ledger. Copy reads the state, not the DOM. The summary restates the goal in counts.\n\nPast comparison: Held Merge and Copy Gap compared two lists and produced one ledger. Link Ladder adds an ordered axis. Each row shows how far it had to climb, and the stop on that axis decides the result.\n\n## Build notes\n\n1. Controls: `solution-links` (textarea, one `[[link]]` per line, headings and aliases allowed), `solution-notes` (textarea, one path per line), `solution-match` (button), `solution-summary`, `solution-error`, `solution-ledger`, `solution-copy` (button). Parsing: strip folders and `.md` from notes. From links, strip the folder, `#heading` and `|alias`, and keep the suffix for output. Fold means lowercase with every non-alphanumeric character removed. Within means the folded note name contains the folded link.\n2. Ladder: for each link, test rungs in order and stop at the first rung with one or more matches. Render the ledger as rows of link, rung word, and result word (`fix`, `check · N notes`, `none`). The summary reads `F fix · C check · N none`. A Links line with no `[[...]]` sets `solution-error` to a line-numbered message and leaves both textareas untouched. Pressing Match again clears the error.\n3. First case to pass: fill `solution-links` with `[[weekly review]]`, `[[Budget]]`, `[[Meeting Notes]]`, `[[Roadmap]]`. Fill `solution-notes` with `Projects/Budget 2025.md`, `Areas/Weekly Review.md`, `Daily/Meeting Notes.md`, `Archive/Meeting Notes.md`, `Areas/weekly-review-template.md`. Click `solution-match`. `solution-summary` shows `2 fix · 1 check · 1 none`. Status uses words as well as color: blue fix, amber check, gray none, red error.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Link Ladder\",\"audience\":\"Obsidian users who renamed many notes and still see unresolved links\",\"problem\":\"After renaming about 100 notes with automatic link updates on, some links stay unresolved, and the only known fixes are undoing renames, restoring a backup or find-and-replace one link at a time\",\"interaction\":\"Paste unresolved links and the current note list, press Match, review rows, press Copy fixes\",\"outcome\":\"Every link is listed as fix with its one target, check with a note count, or none; Copy fixes gives old -> new lines for the safe ones only\",\"recovery\":\"A Links line without [[...]] shows a line-numbered error, keeps both inputs, and clears on the next Match after correction\",\"mechanism\":\"Four-rung ladder (exact, case, fold, within) that stops at the first rung with any match; one match proposes, two or more hold as check, none reports none; the rung is shown per row\",\"difference\":\"Find-and-replace needs one search per link and a manual target choice, and cannot tell which of two same-named notes is meant; the ladder lists all links in one pass and never replaces an ambiguous one\",\"whyNow\":\"One reviewed Reddit brief dated 2026-12-01 describes the failure and workaround; this is a single report, not measured demand\",\"sourceIds\":[\"reddit-1t4kb2v\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Undo the renames, restore a backup, or find and replace old links\",\"gap\":\"No step compares the unresolved links with the current note inventory and separates unambiguous replacements from ambiguous ones\",\"improvement\":\"One Match lists every pasted link with its result; ambiguous links are marked check with a note count, where find-and-replace would need one search per link and a manual choice\"},\"craft\":{\"rule\":\"Hypatia: show the working and cut to the core. The match stops at the first rung with any hit and shows that rung, so a looser rung cannot turn a clean case match into an ambiguous within match\",\"design\":\"Work surface: ledger, four rung columns left to right; each row stops at its rung, result in words. Phone: Links, Notes, Match, summary+Copy pinned, ledger. Mono links, sans labels, ink on paper, blue fix, amber check, gray none, red error. Under 30 words. No motion\",\"trial\":{\"start\":\"Fresh page. Notes: Budget 2025, Weekly Review, two Meeting Notes in different folders, weekly-review-template\",\"action\":\"Links [[weekly review]], [[Budget]], [[Meeting Notes]], [[Roadmap]]; press Match\",\"result\":\"weekly review fixed at case, Budget fixed at within, Meeting Notes check with 2 notes at exact, Roadmap none; summary 2 fix, 1 check, 1 none\",\"mistake\":\"Pasting note paths with no [[ ]] into the Links box\",\"recovery\":\"Line-numbered error appears and inputs stay; replace the line with a bracketed link, press Match, and the summary and ledger return\"}},\"alternatives\":[{\"name\":\"Link Ladder\",\"need\":\"Repair unresolved links using only the current note list\",\"mechanism\":\"Ordered match rungs that stop at the first hit, with ambiguous results held\",\"action\":\"Paste unresolved links and the note list, press Match\",\"result\":\"Per-link fix, check with count, or none, plus copyable old -> new lines\",\"rejection\":\"Selected: works without a backup and never auto-picks between two notes\"},{\"name\":\"Rename Replay\",\"need\":\"See the full rename map from before and after listings\",\"mechanism\":\"Diff two file inventories to infer which old name became which new name\",\"action\":\"Paste the pre-rename and post-rename file lists, press Diff\",\"result\":\"A table of inferred renames with unmatched files on each side\",\"rejection\":\"Needs a pre-rename list the user may not have, and maps files, not the broken links\"},{\"name\":\"Note Patcher\",\"need\":\"Fix links inside one note's text\",\"mechanism\":\"Rewrite [[links]] inline against the note list and output the corrected markdown\",\"action\":\"Paste one note's markdown and the note list, press Patch\",\"result\":\"The same note text with links rewritten, ready to paste back\",\"rejection\":\"About 100 renamed notes means many pastes, and inline edits hide which links were guesses\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-links\",\"value\":\"[[weekly review]]\\n[[Budget]]\\n[[Meeting Notes]]\\n[[Roadmap]]\"},{\"action\":\"fill\",\"target\":\"solution-notes\",\"value\":\"Projects/Budget 2025.md\\nAreas/Weekly Review.md\\nDaily/Meeting Notes.md\\nArchive/Meeting Notes.md\\nAreas/weekly-review-template.md\"},{\"action\":\"click\",\"target\":\"solution-match\"}],\"expect\":{\"target\":\"solution-summary\",\"text\":\"2 fix · 1 check · 1 none\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-links\",\"value\":\"[[Budget]]\"},{\"action\":\"fill\",\"target\":\"solution-notes\",\"value\":\"Projects/Budget 2025.md\\nProjects/Budget 2026.md\"},{\"action\":\"click\",\"target\":\"solution-match\"}],\"expect\":{\"target\":\"solution-summary\",\"text\":\"0 fix · 1 check · 0 none\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-links\",\"value\":\"Projects/Budget 2025.md\"},{\"action\":\"fill\",\"target\":\"solution-notes\",\"value\":\"Projects/Budget 2025.md\"},{\"action\":\"click\",\"target\":\"solution-match\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Line 1 has no [[link]]. Paste links like [[Old name]].\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-links\",\"value\":\"[[budget 2025]]\"},{\"action\":\"click\",\"target\":\"solution-match\"}],\"expect\":{\"target\":\"solution-summary\",\"text\":\"1 fix · 0 check · 0 none\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "44c61df90f4b9165784f416aed3876e4a711fd06e997d79cdf40bd8ef5f2628e",
+      "solutionCheck": {
+        "artifactHash": "44c61df90f4b9165784f416aed3876e4a711fd06e997d79cdf40bd8ef5f2628e",
+        "casesHash": "f0820fbf9fa64033a616b234ef547437401d802e485af7cb89b42168be07bb59",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Link Ladder",
+    "audience": "Obsidian users who renamed many notes and still see unresolved links",
+    "problem": "After renaming about 100 notes with automatic link updates on, some links stay unresolved, and the only known fixes are undoing renames, restoring a backup or find-and-replace one link at a time",
+    "interaction": "Paste unresolved links and the current note list, press Match, review rows, press Copy fixes",
+    "outcome": "Every link is listed as fix with its one target, check with a note count, or none; Copy fixes gives old -> new lines for the safe ones only",
+    "recovery": "A Links line without [[...]] shows a line-numbered error, keeps both inputs, and clears on the next Match after correction",
+    "mechanism": "Four-rung ladder (exact, case, fold, within) that stops at the first rung with any match; one match proposes, two or more hold as check, none reports none; the rung is shown per row",
+    "difference": "Find-and-replace needs one search per link and a manual target choice, and cannot tell which of two same-named notes is meant; the ladder lists all links in one pass and never replaces an ambiguous one",
+    "whyNow": "One reviewed Reddit brief dated 2026-12-01 describes the failure and workaround; this is a single report, not measured demand",
+    "sourceIds": [
+      "reddit-1t4kb2v"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Undo the renames, restore a backup, or find and replace old links",
+      "gap": "No step compares the unresolved links with the current note inventory and separates unambiguous replacements from ambiguous ones",
+      "improvement": "One Match lists every pasted link with its result; ambiguous links are marked check with a note count, where find-and-replace would need one search per link and a manual choice"
+    },
+    "craft": {
+      "rule": "Hypatia: show the working and cut to the core. The match stops at the first rung with any hit and shows that rung, so a looser rung cannot turn a clean case match into an ambiguous within match",
+      "design": "Work surface: ledger, four rung columns left to right; each row stops at its rung, result in words. Phone: Links, Notes, Match, summary+Copy pinned, ledger. Mono links, sans labels, ink on paper, blue fix, amber check, gray none, red error. Under 30 words. No motion",
+      "trial": {
+        "start": "Fresh page. Notes: Budget 2025, Weekly Review, two Meeting Notes in different folders, weekly-review-template",
+        "action": "Links [[weekly review]], [[Budget]], [[Meeting Notes]], [[Roadmap]]; press Match",
+        "result": "weekly review fixed at case, Budget fixed at within, Meeting Notes check with 2 notes at exact, Roadmap none; summary 2 fix, 1 check, 1 none",
+        "mistake": "Pasting note paths with no [[ ]] into the Links box",
+        "recovery": "Line-numbered error appears and inputs stay; replace the line with a bracketed link, press Match, and the summary and ledger return"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Link Ladder",
+        "need": "Repair unresolved links using only the current note list",
+        "mechanism": "Ordered match rungs that stop at the first hit, with ambiguous results held",
+        "action": "Paste unresolved links and the note list, press Match",
+        "result": "Per-link fix, check with count, or none, plus copyable old -> new lines",
+        "rejection": "Selected: works without a backup and never auto-picks between two notes"
+      },
+      {
+        "name": "Rename Replay",
+        "need": "See the full rename map from before and after listings",
+        "mechanism": "Diff two file inventories to infer which old name became which new name",
+        "action": "Paste the pre-rename and post-rename file lists, press Diff",
+        "result": "A table of inferred renames with unmatched files on each side",
+        "rejection": "Needs a pre-rename list the user may not have, and maps files, not the broken links"
+      },
+      {
+        "name": "Note Patcher",
+        "need": "Fix links inside one note's text",
+        "mechanism": "Rewrite [[links]] inline against the note list and output the corrected markdown",
+        "action": "Paste one note's markdown and the note list, press Patch",
+        "result": "The same note text with links rewritten, ready to paste back",
+        "rejection": "About 100 renamed notes means many pastes, and inline edits hide which links were guesses"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-links",
+            "value": "[[weekly review]]\n[[Budget]]\n[[Meeting Notes]]\n[[Roadmap]]"
+          },
+          {
+            "action": "fill",
+            "target": "solution-notes",
+            "value": "Projects/Budget 2025.md\nAreas/Weekly Review.md\nDaily/Meeting Notes.md\nArchive/Meeting Notes.md\nAreas/weekly-review-template.md"
+          },
+          {
+            "action": "click",
+            "target": "solution-match"
+          }
+        ],
+        "expect": {
+          "target": "solution-summary",
+          "text": "2 fix · 1 check · 1 none"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-links",
+            "value": "[[Budget]]"
+          },
+          {
+            "action": "fill",
+            "target": "solution-notes",
+            "value": "Projects/Budget 2025.md\nProjects/Budget 2026.md"
+          },
+          {
+            "action": "click",
+            "target": "solution-match"
+          }
+        ],
+        "expect": {
+          "target": "solution-summary",
+          "text": "0 fix · 1 check · 0 none"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-links",
+            "value": "Projects/Budget 2025.md"
+          },
+          {
+            "action": "fill",
+            "target": "solution-notes",
+            "value": "Projects/Budget 2025.md"
+          },
+          {
+            "action": "click",
+            "target": "solution-match"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Line 1 has no [[link]]. Paste links like [[Old name]]."
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-links",
+            "value": "[[budget 2025]]"
+          },
+          {
+            "action": "click",
+            "target": "solution-match"
+          }
+        ],
+        "expect": {
+          "target": "solution-summary",
+          "text": "1 fix · 0 check · 0 none"
+        }
+      }
+    ]
+  },
+  "completed": true
+}
