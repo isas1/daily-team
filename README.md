@@ -13,17 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-07: Link Ladder
+### 2026-12-08: Crossing Check
 
-<a href="days/2026-12-07/"><img src="days/2026-12-07/team.png" alt="Team for 2026-12-07: Weather forecaster · Hydrologist · Silversmith · Hypatia" width="100%"></a>
+<a href="days/2026-12-08/"><img src="days/2026-12-08/team.png" alt="Team for 2026-12-08: Instrument tuner · Braille transcriber · Puzzle setter · Captain Nemo" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Paste your broken links and your note list; each link gets one safe fix or stays flagged.
+**Decision:** Paste a component's props and its examples, press Check, and see which example attributes break the props.
 
-<a href="days/2026-12-07/"><img src="days/2026-12-07/cover.png" alt="Designed cover for Link Ladder" width="100%"></a>
+<a href="days/2026-12-08/"><img src="days/2026-12-08/cover.png" alt="Designed cover for Crossing Check" width="100%"></a>
 
-[Open the day](days/2026-12-07/) · [Use it](https://isas1.github.io/daily-team/2026-12-07/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-08/) · [Use it](https://isas1.github.io/daily-team/2026-12-08/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/cover.png" alt="Crossing Check" width="160"></a> | Crossing Check | Instrument tuner · Braille transcriber · Puzzle setter · Captain Nemo |
 | [2026-12-07](days/2026-12-07/) | <a href="days/2026-12-07/"><img src="days/2026-12-07/cover.png" alt="Link Ladder" width="160"></a> | Link Ladder | Weather forecaster · Hydrologist · Silversmith · Hypatia |
 | [2026-12-06](days/2026-12-06/) | No asset | Claim Thread | Captioning editor · Cognitive psychologist · Paper engineer · Thread lizard |
 | [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/cover.png" alt="Spool Bracket" width="160"></a> | Spool Bracket | Optical technician · Kinetic sculptor · Planetarium presenter · The Apprentice |
 | [2026-12-04](days/2026-12-04/) | <a href="days/2026-12-04/"><img src="days/2026-12-04/cover.png" alt="Tape Map" width="160"></a> | Tape Map | Precision machinist · Escape room designer · Kite maker · Velvet beetle |
 | [2026-12-03](days/2026-12-03/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Lens grinder · Voice interface designer · Science demonstrator · Porcelain hare |
 | [2026-12-02](days/2026-12-02/) | <a href="days/2026-12-02/"><img src="days/2026-12-02/cover.png" alt="Shift or Scale" width="160"></a> | Shift or Scale | Puppet maker · Flight deck designer · Medical illustrator · Pocket octopus |
-| [2026-11-30](days/2026-11-30/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Technical writer · Architectural model maker · Control room operator · Glass moth |
 
-[All 64 days](ARCHIVE.md)
+[All 65 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

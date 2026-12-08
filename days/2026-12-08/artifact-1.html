@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossing Check</title>
+<style>
+:root{
+  --paper:#fbfaf6;--ink:#1b1b1b;--soft:#5b5a55;--rule:#d9d6cc;
+  --cross:#1f4fd6;--unknown:#b3261e;--value:#7f5200;--valueLine:#c98a00;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.45 var(--sans);overflow-x:hidden}
+main{max-width:1120px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:0}
+header p{margin:2px 0 14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  grid-template-areas:"props" "ex" "bar" "marks"}
+.props-area{grid-area:props;min-width:0}
+.ex-area{grid-area:ex;min-width:0}
+.bar{grid-area:bar;min-width:0}
+.marks-area{grid-area:marks;min-width:0}
+.lab{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+label{font-weight:600;font-size:.95rem}
+.demo{font-size:.75rem;border:1px solid var(--soft);color:var(--soft);border-radius:3px;padding:0 5px}
+.demo[hidden]{display:none}
+.clues{display:flex;border:1px solid var(--ink);background:#fff;border-radius:4px;overflow:hidden}
+.clues:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+#gutter{flex:0 0 auto;width:34px;padding:8px 0;overflow:hidden;background:#f1efe8;border-right:1px solid var(--rule);
+  font:14px/22px var(--mono);color:var(--soft);text-align:right;user-select:none}
+#gutter div{height:22px;padding-right:7px}
+#gutter .hit{color:#fff;background:var(--cross);font-weight:700}
+#gutter .off{color:var(--value);background:#f6e7c4;font-weight:700}
+#gutter .bad{color:#fff;background:var(--unknown);font-weight:700}
+textarea{display:block;width:100%;font:14px/22px var(--mono);color:var(--ink);background:#fff;resize:vertical;margin:0}
+#solution-props{border:0;padding:8px 10px;min-height:120px;white-space:pre;overflow-x:auto;outline:none}
+#solution-examples{border:1px solid var(--ink);border-radius:4px;padding:8px 10px;min-height:100px;overflow-wrap:anywhere}
+#solution-examples:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button{font:600 1rem var(--sans);min-height:44px;border-radius:4px;cursor:pointer;padding:0 16px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#solution-check{display:block;width:100%;background:var(--ink);color:var(--paper);border:2px solid var(--ink)}
+#solution-copy{background:var(--paper);color:var(--ink);border:2px solid var(--ink);flex:0 0 auto}
+.bar{background:var(--paper);padding:8px 0}
+.count{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+#solution-result{flex:1 1 12em;margin:0;font-weight:700;font-size:1.05rem;min-height:1.5em;overflow-wrap:anywhere}
+#solution-error{margin:8px 0 0;color:var(--unknown);font-weight:600;overflow-wrap:anywhere}
+#solution-error:empty{display:none}
+#copy-status{display:block;font-size:.85rem;color:var(--soft);min-height:1.2em}
+#solution-marks{border-top:2px solid var(--ink);padding-top:6px}
+#solution-marks pre{margin:0;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.attr{display:inline-flex;flex-direction:column;vertical-align:baseline;max-width:100%;margin:0 1px}
+.attr .code{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.attr .tag{font:600 12px/1.3 var(--sans);white-space:normal;overflow-wrap:anywhere;margin-top:2px}
+.cross .code{text-decoration-color:var(--cross);text-decoration-style:solid}
+.cross .tag{color:var(--cross)}
+.unknown .code{text-decoration-color:var(--unknown);text-decoration-style:dashed;color:var(--unknown)}
+.unknown .tag{color:var(--unknown)}
+.value .code{text-decoration-color:var(--valueLine);text-decoration-style:dotted;text-decoration-thickness:3px}
+.value .tag{color:var(--value)}
+details{margin-top:20px;border-top:1px solid var(--rule);padding-top:8px;font-size:.92rem}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details p,details li{overflow-wrap:anywhere}
+a{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:759px){
+  .bar{position:sticky;top:0;bottom:0;z-index:2;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0 4px}
+}
+@media (min-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:24px;
+    grid-template-areas:"props marks" "ex marks" "bar marks";align-items:start}
+  .marks-area{grid-row:1 / span 3}
+  #solution-marks pre{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Crossing Check</h1>
+  <p>Check doc examples against their props.</p>
+</header>
+
+<div class="grid">
+  <section class="props-area">
+    <div class="lab"><label for="solution-props">Props</label><span id="demo" class="demo">Demo</span></div>
+    <div class="clues">
+      <div id="gutter" aria-hidden="true"></div>
+      <textarea id="solution-props" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="solution-error"></textarea>
+    </div>
+  </section>
+
+  <section class="ex-area">
+    <div class="lab"><label for="solution-examples">Examples</label></div>
+    <textarea id="solution-examples" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  </section>
+
+  <div class="bar">
+    <button type="button" id="solution-check">Check</button>
+    <div class="count">
+      <p id="solution-result" role="status" aria-live="polite"></p>
+      <button type="button" id="solution-copy">Copy report</button>
+    </div>
+    <p id="solution-error" role="alert"></p>
+    <span id="copy-status" aria-live="polite"></span>
+  </div>
+
+  <section class="marks-area" aria-label="Marked examples">
+    <div id="solution-marks"></div>
+  </section>
+</div>
+
+<details>
+  <summary>Help</summary>
+  <p>One <code>name: type</code> per props line. Ctrl+Enter checks.</p>
+  <p>Blue: crosses its props row. Red: unknown name. Amber: value not allowed.</p>
+  <p>Props are kept in this browser only. Demo data is local.</p>
+</details>
+
+<details>
+  <summary>Credits</summary>
+  <ul>
+    <li>Instrument tuner (lead): TypeScript-tolerant props parser; code leads on desktop, count leads on phone.</li>
+    <li>Braille transcriber: three-run test set (demo, widened size union, unknown name); marks carry words as well as color.</li>
+    <li>Puzzle setter: the crossing rule; each attribute shows the props row it matched.</li>
+    <li>Captain Nemo: props persist in localStorage; re-pasting the same props leaves every mark unchanged.</li>
+  </ul>
+  <p>Source: <a href="https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/" rel="noopener noreferrer">How To Make Your Design System Documentation AI-Ready</a></p>
+</details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var propsEl = $("solution-props"), exEl = $("solution-examples"),
+      checkBtn = $("solution-check"), resultEl = $("solution-result"),
+      errorEl = $("solution-error"), marksEl = $("solution-marks"),
+      copyBtn = $("solution-copy"), copyStatus = $("copy-status"),
+      gutter = $("gutter"), demoTag = $("demo");
+
+  var DEMO_P = 'variant: "primary" | "secondary"\nsize: "sm" | "md"\ndisabled: boolean';
+  var DEMO_E = '<Button variant="primary" size="lg">Save</Button>\n<Button disabled>Cancel</Button>';
+  var KEY = "crossing-check-props";
+
+  var gutterState = {};
+  var lastReport = "";
+
+  /* ---------- props parser ---------- */
+  function splitUnion(t){
+    var parts = [], cur = "", q = null, depth = 0;
+    for (var i = 0; i < t.length; i++){
+      var ch = t[i];
+      if (q){ cur += ch; if (ch === q) q = null; continue; }
+      if (ch === '"' || ch === "'" || ch === "`"){ q = ch; cur += ch; continue; }
+      if ("(<[{".indexOf(ch) >= 0) depth++;
+      else if (ch === ">" && t[i-1] === "=") { /* arrow */ }
+      else if (")>]}".indexOf(ch) >= 0) depth = Math.max(0, depth - 1);
+      if (ch === "|" && depth === 0){ parts.push(cur); cur = ""; continue; }
+      cur += ch;
+    }
+    parts.push(cur);
+    return parts.map(function(p){ return p.trim(); }).filter(function(p){ return p && p !== "undefined"; });
+  }
+
+  function classify(p){
+    var m = /^(["'])([\s\S]*)\1$/.exec(p);
+    if (m) return {k:"lit", v:m[2]};
+    if (p === "boolean") return {k:"bool"};
+    if (p === "true" || p === "false") return {k:"blit", v:p === "true"};
+    if (p === "number") return {k:"num"};
+    if (/^-?\d+(\.\d+)?$/.test(p)) return {k:"nlit", v:Number(p)};
+    if (p === "string") return {k:"str"};
+    if (p === "null") return null;
+    return {k:"any"};
+  }
+
+  function parseProps(text){
+    var lines = text.split(/\r?\n/), props = new Map();
+    for (var i = 0; i < lines.length; i++){
+      var row = i + 1, t = lines[i].trim();
+      if (!t) continue;
+      if (/^(\/\/|\/\*|\*)/.test(t)) continue;
+      if (/^[{}()\[\];,]+$/.test(t)) continue;
+      if (/^(export\s+)?(default\s+)?(interface|type)\s+[A-Za-z_$]/.test(t)) continue;
+      var bad = {line:row, msg:"Props line " + row + " has no name: type."};
+      var c = t.indexOf(":");
+      if (c < 1) return {error:bad};
+      var name = t.slice(0, c).trim().replace(/^readonly\s+/, "").replace(/\?$/, "").trim().replace(/^(["'])(.*)\1$/, "$2");
+      if (!/^[A-Za-z_$][\w$.:-]*$/.test(name)) return {error:bad};
+      var type = t.slice(c + 1).replace(/\s\/\/.*$/, "").trim().replace(/[;,]+$/, "").trim();
+      type = type.replace(/\|\s*undefined\b/g, "").replace(/\bundefined\s*\|/g, "").trim().replace(/^\|/, "").trim();
+      if (!type) return {error:bad};
+      var parts = splitUnion(type);
+      var specs = parts.map(classify).filter(Boolean);
+      if (!specs.length) specs = [{k:"any"}];
+      if (!props.has(name)) props.set(name, {row:row, specs:specs, typeText:parts.join(" | ")});
+    }
+    if (props.size === 0) return {error:{line:0, msg:"Props are empty. Add one name: type line."}};
+    return {props:props};
+  }
+
+  /* ---------- examples scanner ---------- */
+  function skipBraces(text, k){
+    var depth = 0, n = text.length;
+    for (var p = k; p < n; p++){
+      var c = text[p];
+      if (c === '"' || c === "'" || c === "`"){
+        var e = text.indexOf(c, p + 1);
+        p = e < 0 ? n : e; continue;
+      }
+      if (c === "{") depth++;
+      else if (c === "}"){ depth--; if (depth === 0) return p + 1; }
+    }
+    return n;
+  }
+
+  function classifyExpr(inner){
+    if (inner === "true" || inner === "false") return {vt:"bool", v:inner === "true"};
+    if (/^-?\d+(\.\d+)?$/.test(inner)) return {vt:"num", v:Number(inner)};
+    var m = /^(["'])([\s\S]*)\1$/.exec(inner);
+    if (m) return {vt:"str", v:m[2]};
+    return {vt:"dyn", v:inner};
+  }
+
+  function parseExamples(text){
+    var attrs = [], tags = 0, n = text.length, i = 0;
+    while (i < n){
+      if (text[i] === "<" && /[A-Za-z]/.test(text[i+1] || "")){
+        tags++;
+        var j = i + 1;
+        while (j < n && /[\w.:-]/.test(text[j])) j++;
+        while (j < n){
+          while (j < n && /\s/.test(text[j])) j++;
+          if (j >= n) break;
+          var ch = text[j];
+          if (ch === ">"){ j++; break; }
+          if (ch === "/" && text[j+1] === ">"){ j += 2; break; }
+          if (ch === "<") break;
+          if (ch === "{"){ j = skipBraces(text, j); continue; }
+          if (/[A-Za-z_$]/.test(ch)){
+            var s = j;
+            while (j < n && /[\w$.:-]/.test(text[j])) j++;
+            var name = text.slice(s, j), k = j, val;
+            while (k < n && /[ \t]/.test(text[k])) k++;
+            if (text[k] === "="){
+              k++;
+              while (k < n && /[ \t]/.test(text[k])) k++;
+              var q = text[k];
+              if (q === '"' || q === "'"){
+                var e = text.indexOf(q, k + 1); if (e < 0) e = n - 1;
+                val = {vt:"str", v:text.slice(k + 1, e)}; j = e + 1;
+              } else if (q === "{"){
+                var e2 = skipBraces(text, k);
+                val = classifyExpr(text.slice(k + 1, e2 - 1).trim()); j = e2;
+              } else {
+                var e3 = k;
+                while (e3 < n && !/[\s>]/.test(text[e3])) e3++;
+                val = {vt:"str", v:text.slice(k, e3)}; j = e3;
+              }
+            } else {
+              val = {vt:"bool", v:true};
+            }
+            attrs.push({start:s, end:j, name:name, vt:val.vt, v:val.v});
+            continue;
+          }
+          j++;
+        }
+        i = j; continue;
+      }
+      i++;
+    }
+    return {attrs:attrs, tags:tags};
+  }
+
+  function allowed(a, prop){
+    if (a.vt === "dyn") return true;
+    return prop.specs.some(function(s){
+      switch (s.k){
+        case "any": return true;
+        case "bool": return a.vt === "bool";
+        case "blit": return a.vt === "bool" && a.v === s.v;
+        case "num": return a.vt === "num";
+        case "nlit": return a.vt === "num" && a.v === s.v;
+        case "str": return a.vt === "str";
+        case "lit": return a.vt === "str" && a.v === s.v;
+      }
+      return false;
+    });
+  }
+
+  /* ---------- gutter (down clues) ---------- */
+  var gutterCount = -1;
+  function drawGutter(force){
+    var n = propsEl.value.split("\n").length;
+    if (n !== gutterCount || force){
+      gutter.textContent = "";
+      for (var r = 1; r <= n; r++){
+        var d = document.createElement("div");
+        d.textContent = String(r);
+        if (gutterState[r]) d.className = gutterState[r];
+        gutter.appendChild(d);
+      }
+      gutterCount = n;
+    }
+    gutter.scrollTop = propsEl.scrollTop;
+  }
+
+  /* ---------- run ---------- */
+  function lineOf(text, pos){
+    var c = 1;
+    for (var i = 0; i < pos; i++) if (text.charCodeAt(i) === 10) c++;
+    return c;
+  }
+
+  function fail(msg, row){
+    errorEl.textContent = msg;
+    resultEl.textContent = "";
+    marksEl.textContent = "";
+    lastReport = "";
+    gutterState = {};
+    if (row) gutterState[row] = "bad";
+    drawGutter(true);
+  }
+
+  function run(){
+    copyStatus.textContent = "";
+    var P = parseProps(propsEl.value);
+    if (P.error){
+      propsEl.setAttribute("aria-invalid", "true");
+      fail(P.error.msg, P.error.line);
+      return;
+    }
+    propsEl.removeAttribute("aria-invalid");
+    try { localStorage.setItem(KEY, propsEl.value); } catch(e){}
+
+    var text = exEl.value, E = parseExamples(text);
+    if (!E.attrs.length){
+      fail(E.tags ? "Examples have no attributes." : "Examples have no <Tag> lines.", 0);
+      return;
+    }
+    errorEl.textContent = "";
+    gutterState = {};
+    var crosses = 0, report = [];
+    E.attrs.forEach(function(a){
+      var prop = P.props.get(a.name);
+      a.raw = text.slice(a.start, a.end);
+      a.line = lineOf(text, a.start);
+      if (!prop){
+        a.state = "unknown"; a.label = "unknown name";
+        report.push("Line " + a.line + ": " + a.raw + " unknown name");
+      } else if (allowed(a, prop)){
+        a.state = "cross"; a.label = "row " + prop.row; crosses++;
+        if (!gutterState[prop.row]) gutterState[prop.row] = "hit";
+      } else {
+        a.state = "value"; a.label = "row " + prop.row + ", not in " + prop.typeText;
+        gutterState[prop.row] = "off";
+        report.push("Line " + a.line + ": " + a.raw + " not in " + prop.typeText + " (props row " + prop.row + ")");
+      }
+    });
+    drawGutter(true);
+
+    var pre = document.createElement("pre"), pos = 0;
+    E.attrs.forEach(function(a){
+      if (a.start > pos) pre.appendChild(document.createTextNode(text.slice(pos, a.start)));
+      var wrap = document.createElement("span");
+      wrap.className = "attr " + a.state;
+      var code = document.createElement("span");
+      code.className = "code"; code.textContent = a.raw;
+      var tag = document.createElement("span");
+      tag.className = "tag"; tag.textContent = a.label;
+      wrap.appendChild(code); wrap.appendChild(tag);
+      pre.appendChild(wrap);
+      pos = a.end;
+    });
+    if (pos < text.length) pre.appendChild(document.createTextNode(text.slice(pos)));
+    marksEl.textContent = "";
+    marksEl.appendChild(pre);
+
+    var total = E.attrs.length, count = total + " of " + total + "";
+    count = crosses + " of " + total + " attributes cross. " + (total - crosses) + " to fix.";
+    resultEl.textContent = count;
+    lastReport = count + "\n" + (report.length ? report.join("\n") : "All attributes cross.");
+  }
+
+  /* ---------- copy ---------- */
+  function fallbackCopy(t){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", "");
+    ta.className = "sr"; document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyReport(){
+    if (!lastReport){ copyStatus.textContent = "Nothing to copy. Press Check."; return; }
+    var done = function(){ copyStatus.textContent = "Copied."; };
+    var failed = function(){ copyStatus.textContent = fallbackCopy(lastReport) ? "Copied." : "Copy blocked. Select the marks."; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastReport).then(done, failed);
+      } else failed();
+    } catch(e){ failed(); }
+  }
+
+  function updateDemo(){
+    demoTag.hidden = !(propsEl.value === DEMO_P && exEl.value === DEMO_E);
+  }
+
+  /* ---------- events ---------- */
+  checkBtn.addEventListener("click", run);
+  copyBtn.addEventListener("click", copyReport);
+  propsEl.addEventListener("input", function(){ gutterState = {}; drawGutter(true); updateDemo(); });
+  propsEl.addEventListener("scroll", function(){ gutter.scrollTop = propsEl.scrollTop; });
+  exEl.addEventListener("input", updateDemo);
+  [propsEl, exEl].forEach(function(el){
+    el.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); run(); }
+    });
+  });
+
+  /* ---------- start ---------- */
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch(e){}
+  propsEl.value = stored && stored.trim() ? stored : DEMO_P;
+  exEl.value = DEMO_E;
+  updateDemo();
+  drawGutter(true);
+  run();
+})();
+</script>
+</body>
+</html>
