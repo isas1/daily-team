@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settled Deal</title>
+<style>
+:root{
+  --bg:#f4f2ec;--ink:#1b1b1b;--muted:#55534d;--line:#9d998f;--panel:#ffffff;
+  --accent:#1a5fd0;--err:#a3201a;
+  --face:#fbfaf6;--edge:#8f8b81;--back:#6b7079;--red:#b3261e;--black:#1b1b1b;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16181b;--ink:#e7e5df;--muted:#b2afa8;--line:#62656b;--panel:#23262a;
+        --accent:#8ab4ff;--err:#ff9b92;--edge:#cfcac0}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.frame{width:320px;max-width:100%;margin:0 auto;padding:8px 8px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:650}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
+.tag[hidden]{display:none}
+.lede{margin:2px 0 8px;font-size:14px;color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dealrow{display:flex;align-items:flex-end;gap:6px}
+.field{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}
+.ctl{min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 8px}
+#solution-deal-number{width:88px;font-size:16px}
+#solution-draw-mode{width:92px;font-size:15px}
+#solution-deal{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 14px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#solution-error{display:block;min-height:20px;margin:4px 0 6px;font-size:13px;color:var(--err)}
+.toprow,.tableau{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
+.toprow{height:56px}
+.slot{position:relative;width:40px;height:56px;border:1px dashed var(--line);border-radius:4px}
+.slot .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--line)}
+#waste{grid-column:2 / span 2;position:relative;height:56px}
+#waste.none::before{content:"";position:absolute;left:0;top:0;width:40px;height:56px;border:1px dashed var(--line);border-radius:4px}
+.stock{width:40px;height:56px;border-radius:4px;border:1px solid #4f535a;background:var(--back);color:#fff;font-size:11px;padding:0;cursor:pointer;
+  box-shadow:inset 0 0 0 3px #7c818a}
+.stock.empty{background:transparent;color:var(--ink);border:1px dashed var(--line);box-shadow:none}
+.tableau{margin-top:10px}
+.col{position:relative;height:56px}
+.col.empty::before{content:"";position:absolute;left:0;top:0;width:40px;height:56px;border:1px dashed var(--line);border-radius:4px}
+.card{position:absolute;left:0;top:0;width:40px;height:56px;border-radius:4px;padding:0;margin:0}
+.card.down{background:var(--back);border:1px solid #4f535a;box-shadow:inset 0 0 0 3px #7c818a}
+.card.up{background:var(--face);border:1px solid var(--edge);color:var(--black);text-align:left;cursor:pointer}
+.card.up.red{color:var(--red)}
+.card .ix{position:absolute;top:2px;left:3px;font-size:13px;line-height:1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;letter-spacing:-.5px}
+button.card:focus-visible{z-index:60;outline-offset:1px}
+.settle{animation:settle 120ms ease-out}
+@keyframes settle{from{transform:translateY(-6px);opacity:.45}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.settle{animation:none}}
+.bar{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 0;background:var(--bg);border-top:1px solid var(--line)}
+#solution-status{flex:1;min-width:0;font-size:13px}
+#solution-undo{min-width:64px}
+#solution-undo[aria-disabled="true"]{opacity:.55;cursor:default}
+details{margin:8px 0 24px;font-size:13px;color:var(--muted)}
+summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:6px 0}
+details a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="frame">
+  <header>
+    <h1>Settled Deal</h1>
+    <span id="tag" class="tag">Demo</span>
+  </header>
+  <p class="lede">Offline Klondike solitaire. Tap a card to play it.</p>
+
+  <form id="deal-form" class="dealrow" novalidate autocomplete="off">
+    <label class="field">Deal number
+      <input id="solution-deal-number" class="ctl mono" type="text" inputmode="numeric" value="7">
+    </label>
+    <label class="field"><span class="sr">Draw mode</span>
+      <select id="solution-draw-mode" class="ctl">
+        <option value="Draw 1" selected>Draw 1</option>
+        <option value="Draw 3">Draw 3</option>
+      </select>
+    </label>
+    <button id="solution-deal" class="ctl" type="submit">Deal</button>
+  </form>
+  <output id="solution-error" role="alert" for="solution-deal-number"></output>
+
+  <section id="board" aria-label="Table">
+    <div class="toprow">
+      <button id="solution-stock" class="stock" type="button">Stock</button>
+      <div id="waste" class="none" role="group" aria-label="Waste"></div>
+      <div class="slot found" role="img"></div>
+      <div class="slot found" role="img"></div>
+      <div class="slot found" role="img"></div>
+      <div class="slot found" role="img"></div>
+    </div>
+    <div id="tableau" class="tableau"></div>
+  </section>
+
+  <div class="bar">
+    <output id="solution-status" class="mono" aria-live="polite"></output>
+    <button id="solution-undo" class="ctl" type="button">Undo</button>
+  </div>
+
+  <details>
+    <summary>Credits</summary>
+    <p>Tap or press Enter on a face-up card. It goes to the first place it fits: foundation, then columns left to right. After each move the board settles. Deals run on this page only, with no network.</p>
+    <ul>
+      <li>Camera operator (lead): keyboard path. Every face-up card, the stock and each control is a native button or input. Tab follows columns. Enter plays. Accent only on focus.</li>
+      <li>Game interface designer: numbered deals 1 to 32000 with a seeded shuffle, a status line of deal, moves and stock, and the standard Klondike layout.</li>
+      <li>Air traffic controller: the safe-autoplay limit, Undo as one step per move and settle, suits checked in light and dark.</li>
+      <li>Stone swallow (guest): the resting frame after every move, the plain labels Deal, Draw, Stock and Undo, no timer and no score.</li>
+    </ul>
+    <p>Source: <a href="https://www.windowslatest.com/2026/12/09/solitaire-was-free-from-windows-3-0-to-windows-7-now-it-shows-mattress-ads-on-windows-11-and-wants-19-99-a-year-to-go-ad-free-on-one-pc-and-some-paying-players-say-ads-came-back/" rel="noopener noreferrer">Solitaire shows ads on Windows 11, charges $19.99 a year to remove them</a></p>
+  </details>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const dealIn = $('solution-deal-number'), drawSel = $('solution-draw-mode');
+  const stockBtn = $('solution-stock'), undoBtn = $('solution-undo');
+  const statusOut = $('solution-status'), errOut = $('solution-error');
+  const form = $('deal-form'), wasteEl = $('waste'), tabEl = $('tableau'), tagEl = $('tag'), board = $('board');
+  const foundEls = Array.from(document.querySelectorAll('.found'));
+
+  const SUIT = ['\u2660', '\u2665', '\u2666', '\u2663'];
+  const SNAME = ['spades', 'hearts', 'diamonds', 'clubs'];
+  const RANK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const RNAME = ['', 'ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
+  const KEY = 'settled-deal-v1';
+
+  const suitOf = c => Math.floor(c / 13);
+  const rankOf = c => c % 13 + 1;
+  const isRed = s => s === 1 || s === 2;
+  const short = c => RANK[rankOf(c)] + SUIT[suitOf(c)];
+  const longName = c => RNAME[rankOf(c)] + ' of ' + SNAME[suitOf(c)];
+
+  let st = null, hist = [], demo = true, fresh = new Set();
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function newState(n, draw) {
+    const rand = mulberry32(n);
+    const d = [];
+    for (let i = 0; i < 52; i++) d.push(i);
+    for (let i = 51; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    const cols = [[], [], [], [], [], [], []];
+    let k = 0;
+    for (let row = 0; row < 7; row++)
+      for (let c = row; c < 7; c++) cols[c].push({ c: d[k++], u: false });
+    cols.forEach(col => { col[col.length - 1].u = true; });
+    return { deal: n, draw: draw, moves: 0, stock: d.slice(28), waste: [], found: [0, 0, 0, 0], cols: cols };
+  }
+
+  const canFound = (s, c) => s.found[suitOf(c)] === rankOf(c) - 1;
+  function canStack(col, c) {
+    if (!col.length) return rankOf(c) === 13;
+    const t = col[col.length - 1];
+    return t.u && isRed(suitOf(t.c)) !== isRed(suitOf(c)) && rankOf(t.c) === rankOf(c) + 1;
+  }
+  // Resting-frame rule: aces and twos go up; other cards only when at most
+  // one rank above both opposite-color foundation tops.
+  function safe(s, c) {
+    if (!canFound(s, c)) return false;
+    const r = rankOf(c);
+    if (r <= 2) return true;
+    const o = isRed(suitOf(c)) ? [0, 3] : [1, 2];
+    return r <= Math.min(s.found[o[0]], s.found[o[1]]) + 1;
+  }
+  function flip(s) {
+    for (const col of s.cols) {
+      const t = col[col.length - 1];
+      if (t && !t.u) { t.u = true; fresh.add(t.c); }
+    }
+  }
+  function settle(s) {
+    let moved = true;
+    while (moved) {
+      flip(s);
+      moved = false;
+      const w = s.waste[s.waste.length - 1];
+      if (w !== undefined && safe(s, w)) {
+        s.waste.pop(); s.found[suitOf(w)]++; fresh.add(w); moved = true; continue;
+      }
+      for (const col of s.cols) {
+        const t = col[col.length - 1];
+        if (t && t.u && safe(s, t.c)) {
+          col.pop(); s.found[suitOf(t.c)]++; fresh.add(t.c); moved = true; break;
+        }
+      }
+    }
+  }
+
+  function commit(after, doSettle) {
+    st.moves++;
+    if (doSettle) settle(st);
+    hist.push(JSON.stringify(st));
+    if (hist.length > 300) hist.splice(0, hist.length - 300);
+    errOut.textContent = '';
+    save();
+    render(after ? after() : null);
+  }
+
+  function noPlace(c) {
+    errOut.textContent = 'No place for ' + short(c) + '.';
+  }
+
+  function playCol(ci, idx) {
+    const col = st.cols[ci];
+    if (!col[idx] || !col[idx].u) return;
+    const c = col[idx].c;
+    const focusNext = () => {
+      const t = st.cols[ci][st.cols[ci].length - 1];
+      return t && t.u ? 'c' + t.c : 'c' + c;
+    };
+    if (idx === col.length - 1 && canFound(st, c)) {
+      fresh = new Set([c]);
+      col.pop(); st.found[suitOf(c)]++;
+      return commit(focusNext, true);
+    }
+    for (let t = 0; t < 7; t++) {
+      if (t === ci) continue;
+      const tc = st.cols[t];
+      if (!tc.length && idx === 0) continue;
+      if (canStack(tc, c)) {
+        const seq = col.splice(idx);
+        fresh = new Set(seq.map(x => x.c));
+        st.cols[t] = tc.concat(seq);
+        return commit(focusNext, true);
+      }
+    }
+    noPlace(c);
+  }
+
+  function playWaste() {
+    const c = st.waste[st.waste.length - 1];
+    if (c === undefined) return;
+    const focusNext = () => {
+      const w = st.waste[st.waste.length - 1];
+      return w !== undefined ? 'c' + w : 'c' + c;
+    };
+    if (canFound(st, c)) {
+      fresh = new Set([c]);
+      st.waste.pop(); st.found[suitOf(c)]++;
+      return commit(focusNext, true);
+    }
+    for (let t = 0; t < 7; t++) {
+      if (canStack(st.cols[t], c)) {
+        fresh = new Set([c]);
+        st.waste.pop(); st.cols[t].push({ c: c, u: true });
+        return commit(focusNext, true);
+      }
+    }
+    noPlace(c);
+  }
+
+  function drawStock() {
+    if (!st.stock.length) {
+      if (!st.waste.length) { errOut.textContent = 'Stock is empty.'; return; }
+      st.stock = st.waste.slice().reverse();
+      st.waste = [];
+      fresh = new Set();
+    } else {
+      const n = Math.min(st.draw, st.stock.length);
+      fresh = new Set();
+      for (let i = 0; i < n; i++) { const c = st.stock.pop(); st.waste.push(c); fresh.add(c); }
+    }
+    commit(null, false);
+  }
+
+  function start(n, draw) {
+    st = newState(n, draw);
+    fresh = new Set();
+    hist = [JSON.stringify(st)];
+    errOut.textContent = '';
+  }
+
+  function faceUp(c, animate) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card up' + (isRed(suitOf(c)) ? ' red' : '') + (animate ? ' settle' : '');
+    b.dataset.key = 'c' + c;
+    const s = document.createElement('span');
+    s.className = 'ix'; s.textContent = short(c); s.setAttribute('aria-hidden', 'true');
+    b.appendChild(s);
+    return b;
+  }
+  function faceUpStatic(c, animate) {
+    const d = document.createElement('div');
+    d.className = 'card up' + (isRed(suitOf(c)) ? ' red' : '') + (animate ? ' settle' : '');
+    d.setAttribute('aria-hidden', 'true');
+    const s = document.createElement('span');
+    s.className = 'ix'; s.textContent = short(c);
+    d.appendChild(s);
+    return d;
+  }
+  function faceDown() {
+    const d = document.createElement('div');
+    d.className = 'card down';
+    d.setAttribute('aria-hidden', 'true');
+    return d;
+  }
+
+  function render(fk) {
+    const anim = !document.hidden;
+    statusOut.textContent = 'Deal ' + st.deal + ', Moves ' + st.moves + ', Stock ' + st.stock.length;
+
+    const sn = st.stock.length;
+    stockBtn.classList.toggle('empty', sn === 0);
+    stockBtn.setAttribute('aria-label', sn ? 'Stock, ' + sn + ' cards' : (st.waste.length ? 'Stock, empty, reuse waste' : 'Stock, empty'));
+
+    const show = st.waste.slice(-(st.draw === 3 ? 3 : 1));
+    const wkids = show.map((c, i) => {
+      const top = i === show.length - 1;
+      const el = top ? faceUp(c, anim && fresh.has(c)) : faceUpStatic(c, anim && fresh.has(c));
+      el.style.left = (i * 12) + 'px';
+      if (top) { el.dataset.src = 'w'; el.setAttribute('aria-label', 'Waste, ' + longName(c)); }
+      return el;
+    });
+    wasteEl.replaceChildren(...wkids);
+    wasteEl.classList.toggle('none', show.length === 0);
+
+    foundEls.forEach((el, s) => {
+      const n = st.found[s];
+      if (n) {
+        const c = s * 13 + n - 1;
+        el.replaceChildren(faceUpStatic(c, anim && fresh.has(c)));
+        el.setAttribute('aria-label', 'Foundation ' + SNAME[s] + ', ' + RNAME[n]);
+      } else {
+        const p = document.createElement('span');
+        p.className = 'pip'; p.textContent = SUIT[s]; p.setAttribute('aria-hidden', 'true');
+        el.replaceChildren(p);
+        el.setAttribute('aria-label', 'Foundation ' + SNAME[s] + ', empty');
+      }
+    });
+
+    let maxH = 56;
+    const cols = st.cols.map((col, ci) => {
+      const ce = document.createElement('div');
+      ce.className = 'col' + (col.length ? '' : ' empty');
+      ce.setAttribute('role', 'group');
+      ce.setAttribute('aria-label', 'Column ' + (ci + 1) + (col.length ? '' : ', empty'));
+      let y = 0, last = 0;
+      col.forEach((cd, idx) => {
+        let el;
+        if (cd.u) {
+          el = faceUp(cd.c, anim && fresh.has(cd.c));
+          el.dataset.src = 't:' + ci + ':' + idx;
+          const below = col.length - 1 - idx;
+          el.setAttribute('aria-label', longName(cd.c) + (below ? ', with ' + below + ' below' : ''));
+        } else {
+          el = faceDown();
+        }
+        el.style.top = y + 'px';
+        last = y;
+        y += cd.u ? 20 : 6;
+        ce.appendChild(el);
+      });
+      const h = col.length ? last + 56 : 56;
+      ce.style.height = h + 'px';
+      if (h > maxH) maxH = h;
+      return ce;
+    });
+    tabEl.replaceChildren(...cols);
+    tabEl.style.minHeight = maxH + 'px';
+
+    undoBtn.setAttribute('aria-disabled', hist.length < 2 ? 'true' : 'false');
+
+    const solved = st.found.every(n => n === 13);
+    if (solved) { tagEl.textContent = 'Solved'; tagEl.hidden = false; }
+    else if (demo) { tagEl.textContent = 'Demo'; tagEl.hidden = false; }
+    else tagEl.hidden = true;
+
+    if (fk) {
+      const el = document.querySelector('[data-key="' + fk + '"]') ||
+                 document.querySelector('#board button[data-src]') || stockBtn;
+      el.focus();
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, h: hist.slice(-100), demo: demo })); } catch (e) {}
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.v === 1 && Array.isArray(o.h) && o.h.length) {
+        const s = JSON.parse(o.h[o.h.length - 1]);
+        if (s && Array.isArray(s.cols) && s.cols.length === 7 && Array.isArray(s.stock) &&
+            Array.isArray(s.waste) && Array.isArray(s.found) && s.found.length === 4 &&
+            Number.isInteger(s.deal) && s.deal >= 1 && s.deal <= 32000) {
+          hist = o.h; st = s; demo = !!o.demo;
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = dealIn.value.trim();
+    const n = /^\d{1,5}$/.test(v) ? parseInt(v, 10) : NaN;
+    if (!(n >= 1 && n <= 32000)) {
+      errOut.textContent = 'Deal number must be 1 to 32000.';
+      dealIn.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    dealIn.removeAttribute('aria-invalid');
+    dealIn.value = String(n);
+    demo = false;
+    start(n, /3$/.test(drawSel.value) ? 3 : 1);
+    save();
+    render(null);
+  });
+
+  dealIn.addEventListener('input', () => { dealIn.removeAttribute('aria-invalid'); });
+
+  stockBtn.addEventListener('click', drawStock);
+
+  undoBtn.addEventListener('click', () => {
+    if (hist.length < 2) return;
+    hist.pop();
+    st = JSON.parse(hist[hist.length - 1]);
+    fresh = new Set();
+    errOut.textContent = '';
+    save();
+    render(null);
+  });
+
+  board.addEventListener('click', e => {
+    const b = e.target.closest('button[data-src]');
+    if (!b) return;
+    const src = b.dataset.src;
+    if (src === 'w') playWaste();
+    else {
+      const p = src.split(':');
+      playCol(Number(p[1]), Number(p[2]));
+    }
+  });
+
+  if (load()) {
+    dealIn.value = String(st.deal);
+    drawSel.value = st.draw === 3 ? 'Draw 3' : 'Draw 1';
+  } else {
+    demo = true;
+    start(7, 1);
+    dealIn.value = '7';
+    drawSel.value = 'Draw 1';
+  }
+  render(null);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-09",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-09\nSeason: 2026-11-09\n\n1. Camera operator\n   Method: Check the quiet parts before adding another accent.\n   Stance: Defends the material.\n   Temperament: Insists on trying it with keys only.\n2. Game interface designer\n   Method: Name the useful result before naming the concept.\n   Stance: Pushes toward the strange.\n   Temperament: Defends a familiar pattern when it helps.\n3. Air traffic controller\n   Method: Compare light and dark with the same content.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Looks for the hidden cost in a simple idea.\n4. Stone swallow (creature; invented) [guest]\n   Method: Return to a steady resting frame after every move.\n   Stance: Cuts until only the core is left.\n   Temperament: Prefers a clear label to a clever one.\n\nConstraint: The component fits a narrow phone frame.\nTask: Log viewer: a panel for a developer tool that filters sample events by severity and opens the chosen event details.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "31e6add242f81d32a40aeb85f2f0ac5268fda98ea36467ae2f800f0a516a6307",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "b50da4020daf45d1dbe05bb1"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "You type a deal number and play Klondike by tapping cards; each card goes where it fits.",
+  "concept": "Settled Deal",
+  "plan": "# Settled Deal\n\n## Source\n\nSaved feed item `b50da4020daf45d1dbe05bb1`, Hacker News, 2026-12-09: \"Solitaire shows ads on Windows 11, charges $19.99 a year to remove them.\"\n\nThe problem is in the saved title. A person who wants a game of Klondike gets ads, and the documented workaround is a $19.99 yearly payment. The summary field holds only \"Comments\", so no user reports are saved. The URL slug mentions paying players seeing ads return. That claim is unverified and not used as proof.\n\nThe other leads were set aside:\n- The HashiCorp notice gives no details a tool could act on.\n- The France bill, the quantum ECC paper and the AISI post describe no task a page can complete.\n- The trending repositories and the Smashing book show releases, with no problem stated.\n\nRecent projects include no game. The name, problem and mechanism do not repeat.\n\n## Directions\n\n**1. Settled Deal (tap).** For someone with a break who opens Solitaire and gets an ad.\n- First action: type a deal number, press Deal, then tap or press Enter on a face-up card.\n- Result: the card moves to its first legal place and the board settles.\n- After settling, a status line reads deal, moves and stock count.\n- The same number always gives the same deal, so a hard deal can be replayed.\n\n**2. Deal Sheet (print).** For someone who wants away from screens with a physical deck.\n- First action: type a deal number and press Print.\n- Result: a page lists the card order for a fixed shuffle.\n- Rejected: the person still needs a deck and has to arrange 52 cards by hand. The page does not complete the game.\n\n**3. Drag Table (drag).** The usual approach: drag-and-drop Klondike with timer and score.\n- First action: drag a card.\n- Result: a timer and a score.\n- Rejected: dragging fails with keys only. Seven columns are hard to drag in a 320px frame. A timer adds pressure the person did not ask for.\n\n## Pitch\n\n**Camera operator:** Seven columns, a stock, four foundations. That's the shot. I want to play the whole thing with Tab and Enter before anyone adds a glow.\n\n**Game interface designer:** The result first: a free game that never asks for money. Then the odd part. Number the deals. Deal 7 is deal 7 forever, so you can retry the one that beat you.\n\n**Air traffic controller:** Autoplay sounds simple. The hidden cost is that it can take a card you still needed. If cards fly up, it has to be the ones that can never matter again.\n\n**Stone swallow:** Move. Settle. Rest. Then the next move. No score. No clock. Label the button Deal.\n\n## Clash\n\n**Camera operator:** Trying it. Deal 7, Draw 3, press Stock once. Status reads Deal 7, Moves 1, Stock 21. Tab lands on the waste card, Enter plays it.\n\n**Stone swallow:** After that Enter, the board rests. One frame. Nothing moves while you look.\n\n**Air traffic controller:** Here is the slip. Mid-game, I select the deal box to check the number, type 0, press Deal. Does my game vanish?\n\n**Game interface designer:** It shouldn't. Bad input keeps the board and says why: \"Deal number must be 1 to 32000.\" Moves and Stock stay put.\n\n**Air traffic controller:** Then autoplay. A red 3 goes up while a black 2 sits in a column. Now I can't place that 2 anywhere useful.\n\n**Stone swallow:** So the rest is stricter. A card goes up alone only if both opposite-color foundations are within one rank. That red 3 waits.\n\n**Camera operator:** And Undo takes back the move and its settle together. One press. No half frames.\n\n**Game interface designer:** Familiar layout, keep it. The strange part stays in the numbers.\n\n## Decision\n\nYou type a deal number and play Klondike by tapping cards; each card goes where it fits.\n\nConcept: Settled Deal\n\nContributions:\n- **Camera operator:** the keyboard path. Every face-up card, the stock and every control is a native button or input. Tab follows columns left to right. Enter plays a card. The empty table stays quiet, with no accent color except focus.\n- **Game interface designer:** numbered deals from 1 to 32000 with a seeded shuffle, so any deal can be replayed. A status line states the useful result: deal, moves and stock count. The standard Klondike layout stays.\n- **Air traffic controller:** the safe-autoplay limit that protects cards the player may still need. Undo reverts a move and its settle as one step. The same deal is checked in light and dark so red and black suits read the same.\n- **Stone swallow:** the resting-frame rule. After every move the board settles, then waits for input. The plain labels Deal, Draw, Stock and Undo. No timer and no score.\n\n## Build notes\n\n1. Create one offline HTML page with these controls:\n   - `solution-deal-number`: text input, inputmode numeric.\n   - `solution-draw-mode`: select with option values and labels \"Draw 1\" and \"Draw 3\". Default is \"Draw 1\".\n   - `solution-deal`: button.\n   - `solution-stock`: button.\n   - `solution-undo`: button.\n   - `solution-status`: output.\n   - `solution-error`: output, role=alert.\n\n   Shuffle a 52-card deck with Fisher-Yates driven by mulberry32 seeded with the deal number. Deal 28 cards to seven columns with the top card face up. Keep 24 in stock.\n\n2. Card behavior:\n   - Each face-up card is a button.\n   - Activating a card moves it, with any cards below it, to the first legal place: foundation first, then tableau columns left to right.\n   - Stock draws 1 or 3 cards. When the stock is empty, Stock recycles the waste.\n   - Each player action adds 1 to Moves. Autoplay does not.\n   - After each move, flip any exposed column top. Then autoplay to foundations until rest. A card goes up only if it is an ace, a two, or at most one rank above both opposite-color foundation tops.\n   - Push the whole settled frame to an undo stack.\n   - Status format: \"Deal N, Moves M, Stock S\". After the first case (type 7 in `solution-deal-number`, press `solution-deal`), it reads \"Deal 7, Moves 0, Stock 24\".\n\n3. Deal button and layout:\n   - Deal validates a whole number from 1 to 32000. Otherwise, write an error to `solution-error` and leave the board, status and storage unchanged.\n   - A valid Deal clears the error and starts the game.\n   - Save the game state to localStorage after every rest. Restore it on load.\n   - Layout: 320px frame with 40px cards and 4px gaps. Deal row, then stock, waste and foundations, then the tableau. Status and Undo are pinned at the bottom.\n   - Mono type for rank and suit, sans for labels. Red suits, blue 2px focus ring, gray card backs.\n   - One 120ms settle transition, skipped under prefers-reduced-motion.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Settled Deal\",\"audience\":\"People who want a quick game of Klondike solitaire on a phone or PC without ads or a subscription\",\"problem\":\"Windows 11 Solitaire shows ads and asks $19.99 a year to remove them, so a short game comes with an ad or a recurring fee\",\"interaction\":\"Type a deal number, choose Draw 1 or Draw 3, press Deal, then tap or press Enter on face-up cards and press Stock to draw; Undo reverses one settled move\",\"outcome\":\"A complete offline Klondike game with no ads and no network use, a status line of deal, moves and stock, numbered deals that replay exactly, and saved progress across reloads\",\"recovery\":\"An invalid deal number shows an error and leaves the current board, moves and stock untouched; Undo reverts a move and its autoplay together\",\"mechanism\":\"Seeded shuffle per deal number 1 to 32000; tap moves a card to its first legal place; after each move the board settles by flipping exposed cards and autoplaying only safe cards to foundations; each rest is one undo step and is saved to localStorage\",\"difference\":\"Baseline is the Windows 11 Solitaire app with ads or a $19.99 yearly removal fee. This page plays the same game with zero ads, no fee and no network, and adds replay by deal number and keys-only play\",\"whyNow\":\"A Hacker News item saved 2026-12-09 reports the ads and the yearly fee. No comments or user counts are saved, and the slug's claim that ads return for paying players is unverified\",\"sourceIds\":[\"b50da4020daf45d1dbe05bb1\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Pay $19.99 a year to remove the ads, as stated in the saved title\",\"gap\":\"The free Windows 11 game shows ads; removal is a recurring per-year charge rather than a one-time state\",\"improvement\":\"A reviewer can load the page offline, play a full deal and see no ads, no payment prompt and no network requests; the same deal number gives the same layout on reload\",\"signal\":\"charges $19.99 a year to remove them\"},\"craft\":{\"rule\":\"Stone swallow, resting frame: after every move the board settles before input returns. Aces, twos and any card at most one rank above both opposite-color foundation tops go up; others wait. Undo restores the prior rest as one step\",\"design\":\"Surface: 7-column tableau, 40px cards, 4px gaps in a 320px frame. Phone: Deal row, stock, waste and 4 foundations, tableau, then status and Undo pinned. Mono rank and figures, sans labels. Ink on paper, red suits, blue 2px focus, gray backs, checked light and dark. Sparse. One 120ms settle\",\"trial\":{\"start\":\"Fresh page, Draw mode Draw 1, Deal number empty, no saved game\",\"action\":\"Type 7 in Deal number, select Draw 3, press Deal, then press Stock once\",\"result\":\"Status reads Deal 7, Moves 1, Stock 21. Seven columns hold 28 cards with 7 face up. Waste top card is a focusable button\",\"mistake\":\"Mid-game the player types 0 in Deal number and presses Deal, expecting a new game\",\"recovery\":\"Error reads Deal number must be 1 to 32000. Board and Deal 7, Moves 1, Stock 21 stay. Typing 7 and pressing Deal restarts deal 7 at Moves 0, Stock 24 with the same 7 face-up cards\"}},\"alternatives\":[{\"name\":\"Settled Deal\",\"need\":\"Play a full Klondike game free of ads and fees, offline, by touch or keys\",\"mechanism\":\"Seeded deals, tap-to-place, safe autoplay settle after each move, one-step undo, saved state\",\"action\":\"Type a deal number, press Deal, tap a face-up card\",\"result\":\"Card moves to its first legal place, safe cards settle up, status shows deal, moves and stock\",\"rejection\":\"Selected: completes the real task on one page with fewer steps than drag and no fee\"},{\"name\":\"Deal Sheet\",\"need\":\"Play away from screens with a physical deck\",\"mechanism\":\"Seeded shuffle printed as a card order and layout guide\",\"action\":\"Type a deal number and press Print\",\"result\":\"A printed list of 52 cards in dealing order\",\"rejection\":\"Needs a deck and manual sorting of 52 cards; the page does not let the person play\"},{\"name\":\"Drag Table\",\"need\":\"Familiar drag-and-drop Klondike with scoring\",\"mechanism\":\"Pointer drag between piles with a timer and score\",\"action\":\"Drag a card onto a column\",\"result\":\"Card lands if legal; timer and score update\",\"rejection\":\"Fails keys-only play, is unreliable across 7 columns at 320px, and the timer adds pressure nobody asked for\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-deal-number\",\"value\":\"7\"},{\"action\":\"click\",\"target\":\"solution-deal\"}],\"expect\":{\"target\":\"solution-status\",\"text\":\"Deal 7, Moves 0, Stock 24\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-deal-number\",\"value\":\"42\"},{\"action\":\"select\",\"target\":\"solution-draw-mode\",\"value\":\"Draw 3\"},{\"action\":\"click\",\"target\":\"solution-deal\"},{\"action\":\"click\",\"target\":\"solution-stock\"}],\"expect\":{\"target\":\"solution-status\",\"text\":\"Deal 42, Moves 1, Stock 21\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-deal-number\",\"value\":\"0\"},{\"action\":\"click\",\"target\":\"solution-deal\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Deal number must be 1 to 32000.\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-deal-number\",\"value\":\"12\"},{\"action\":\"click\",\"target\":\"solution-deal\"}],\"expect\":{\"target\":\"solution-status\",\"text\":\"Deal 12, Moves 0, Stock 24\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "ba8265f3bafbc407b7a75a3ab5f8b811d5d74106fca4400a7cbb0b566a3142f2",
+      "solutionCheck": {
+        "artifactHash": "ba8265f3bafbc407b7a75a3ab5f8b811d5d74106fca4400a7cbb0b566a3142f2",
+        "casesHash": "b1a45ecf63abfa98a328b046ea2f1e067810e0a24eb01a269bc59cda35b1cc51",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Settled Deal",
+    "audience": "People who want a quick game of Klondike solitaire on a phone or PC without ads or a subscription",
+    "problem": "Windows 11 Solitaire shows ads and asks $19.99 a year to remove them, so a short game comes with an ad or a recurring fee",
+    "interaction": "Type a deal number, choose Draw 1 or Draw 3, press Deal, then tap or press Enter on face-up cards and press Stock to draw; Undo reverses one settled move",
+    "outcome": "A complete offline Klondike game with no ads and no network use, a status line of deal, moves and stock, numbered deals that replay exactly, and saved progress across reloads",
+    "recovery": "An invalid deal number shows an error and leaves the current board, moves and stock untouched; Undo reverts a move and its autoplay together",
+    "mechanism": "Seeded shuffle per deal number 1 to 32000; tap moves a card to its first legal place; after each move the board settles by flipping exposed cards and autoplaying only safe cards to foundations; each rest is one undo step and is saved to localStorage",
+    "difference": "Baseline is the Windows 11 Solitaire app with ads or a $19.99 yearly removal fee. This page plays the same game with zero ads, no fee and no network, and adds replay by deal number and keys-only play",
+    "whyNow": "A Hacker News item saved 2026-12-09 reports the ads and the yearly fee. No comments or user counts are saved, and the slug's claim that ads return for paying players is unverified",
+    "sourceIds": [
+      "b50da4020daf45d1dbe05bb1"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Pay $19.99 a year to remove the ads, as stated in the saved title",
+      "gap": "The free Windows 11 game shows ads; removal is a recurring per-year charge rather than a one-time state",
+      "improvement": "A reviewer can load the page offline, play a full deal and see no ads, no payment prompt and no network requests; the same deal number gives the same layout on reload",
+      "signal": "charges $19.99 a year to remove them"
+    },
+    "craft": {
+      "rule": "Stone swallow, resting frame: after every move the board settles before input returns. Aces, twos and any card at most one rank above both opposite-color foundation tops go up; others wait. Undo restores the prior rest as one step",
+      "design": "Surface: 7-column tableau, 40px cards, 4px gaps in a 320px frame. Phone: Deal row, stock, waste and 4 foundations, tableau, then status and Undo pinned. Mono rank and figures, sans labels. Ink on paper, red suits, blue 2px focus, gray backs, checked light and dark. Sparse. One 120ms settle",
+      "trial": {
+        "start": "Fresh page, Draw mode Draw 1, Deal number empty, no saved game",
+        "action": "Type 7 in Deal number, select Draw 3, press Deal, then press Stock once",
+        "result": "Status reads Deal 7, Moves 1, Stock 21. Seven columns hold 28 cards with 7 face up. Waste top card is a focusable button",
+        "mistake": "Mid-game the player types 0 in Deal number and presses Deal, expecting a new game",
+        "recovery": "Error reads Deal number must be 1 to 32000. Board and Deal 7, Moves 1, Stock 21 stay. Typing 7 and pressing Deal restarts deal 7 at Moves 0, Stock 24 with the same 7 face-up cards"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Settled Deal",
+        "need": "Play a full Klondike game free of ads and fees, offline, by touch or keys",
+        "mechanism": "Seeded deals, tap-to-place, safe autoplay settle after each move, one-step undo, saved state",
+        "action": "Type a deal number, press Deal, tap a face-up card",
+        "result": "Card moves to its first legal place, safe cards settle up, status shows deal, moves and stock",
+        "rejection": "Selected: completes the real task on one page with fewer steps than drag and no fee"
+      },
+      {
+        "name": "Deal Sheet",
+        "need": "Play away from screens with a physical deck",
+        "mechanism": "Seeded shuffle printed as a card order and layout guide",
+        "action": "Type a deal number and press Print",
+        "result": "A printed list of 52 cards in dealing order",
+        "rejection": "Needs a deck and manual sorting of 52 cards; the page does not let the person play"
+      },
+      {
+        "name": "Drag Table",
+        "need": "Familiar drag-and-drop Klondike with scoring",
+        "mechanism": "Pointer drag between piles with a timer and score",
+        "action": "Drag a card onto a column",
+        "result": "Card lands if legal; timer and score update",
+        "rejection": "Fails keys-only play, is unreliable across 7 columns at 320px, and the timer adds pressure nobody asked for"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-deal-number",
+            "value": "7"
+          },
+          {
+            "action": "click",
+            "target": "solution-deal"
+          }
+        ],
+        "expect": {
+          "target": "solution-status",
+          "text": "Deal 7, Moves 0, Stock 24"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-deal-number",
+            "value": "42"
+          },
+          {
+            "action": "select",
+            "target": "solution-draw-mode",
+            "value": "Draw 3"
+          },
+          {
+            "action": "click",
+            "target": "solution-deal"
+          },
+          {
+            "action": "click",
+            "target": "solution-stock"
+          }
+        ],
+        "expect": {
+          "target": "solution-status",
+          "text": "Deal 42, Moves 1, Stock 21"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-deal-number",
+            "value": "0"
+          },
+          {
+            "action": "click",
+            "target": "solution-deal"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Deal number must be 1 to 32000."
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-deal-number",
+            "value": "12"
+          },
+          {
+            "action": "click",
+            "target": "solution-deal"
+          }
+        ],
+        "expect": {
+          "target": "solution-status",
+          "text": "Deal 12, Moves 0, Stock 24"
+        }
+      }
+    ]
+  },
+  "completed": true
+}
