@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-10\nSeason: 2026-11-09\n\n1. Technical writer\n   Method: Count the steps between intent and result, then remove one.\n   Stance: Breaks the frame.\n   Temperament: Wants to see the resting frame first.\n2. Cartographic designer\n   Method: Find one familiar pattern and improve its weakest state.\n   Stance: Speaks for the one who finds it.\n   Temperament: Offers two small options before backing one.\n3. Wayfinding designer\n   Method: Use one quiet surface to make the important edge clear.\n   Stance: Insists it must be beautiful.\n   Temperament: Keeps asking which action matters most.\n4. Coral reef cartographer (future; invented) [guest] [new]\n   Method: Record each change so the slow ones become visible.\n   Stance: Wants it to last.\n   Temperament: Tests the longest label in the room.\n\nConstraint: Focus stays visible on both light and dark surfaces.\nTask: Data table: a compact table for a project tool that sorts rows, selects an item and shows a useful empty state.",
+  "provider": "claude",
+  "model": null,
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "57f5c34450db3a3029418d287c195505d1a6b32ae0ce72d00694b4d2d86d6df9",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": []
+  },
+  "status": "failed",
+  "error": "No saved lead shows a concrete problem the team can solve.",
+  "decision": "",
+  "concept": "",
+  "plan": "",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": []
+}

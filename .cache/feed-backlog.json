@@ -1,6 +1,367 @@
 {
   "items": [
     {
+      "id": "3be785b181ab3a6fdcd2ebc3",
+      "title": "Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco",
+      "url": "https://www.ycombinator.com/companies/multifactor/jobs/JR7YPJD-senior-software-engineer-agent-infrastructure",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T21:16:05.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4f484713cddec7f8c5bb95ca",
+      "title": "Benjamin Netanyahu Ousted As Gadi Eisenkot Becomes Prime Minister Of Israel",
+      "url": "https://deadline.com/2026/12/gadi-eisenkot-israel-prime-minister-netanyahu-ousted-1237246527/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:38:34.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "71b135d99987d40efc3b55e4",
+      "title": "Visualizing Code Helps a Lot",
+      "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:24:57.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "657c09a744f4c458fa569e1a",
+      "title": "GitLab Pushes a Prompt Injection to Every Instance",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:13:06.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "14f8c37b8be76e6c12235d4f",
+      "title": "MyTcl Is a Tcl/Tk IDE",
+      "url": "https://wiki.tcl-lang.org/page/MyTcl+2",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:06:35.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "b970dce6060c2aebf18fb578",
+      "title": "German restaurant serves up the full grandma experience",
+      "url": "https://apnews.com/article/germany-restaurant-grandma-kitchen-1054ef17ad8dcc039f136046e5ed72c9",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:05:21.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0bc835283dd7bf6f8203800e",
+      "title": "Attention (Really) Is All You Need",
+      "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T20:01:47.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "a309a395bd795daf936ed4fd",
+      "title": "Art is best seen in person",
+      "url": "https://tourreilles.com/en/notebook/pourquoi-un-site-web-d-artiste/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T19:40:09.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "78fa5e1c8ba022ca1bdce9c7",
+      "title": "ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding",
+      "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T19:39:30.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "3026c97b0e6ba32bd654aaa5",
+      "title": "Grafana introduces open-weight models for Observability",
+      "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T19:37:37.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "5324fadc3be8d02d380e3ad3",
+      "title": "The Vulnerability Flood Is 40 Years of Technical Debt by Gene Spafford [pdf]",
+      "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T19:17:07.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "f89bb08cab69c1e8bb35757b",
+      "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
+      "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T19:11:45.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2c601a354d70f8e49820a822",
+      "title": "CSS Wrapped 2026",
+      "url": "https://developer.chrome.com/blog/css-wrapped-2026",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T18:42:38.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "cb97825bf01ead3857b74187",
+      "title": "Gemini Transcribe 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T17:17:34.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "454c1a6080b4d980ec7bd0ea",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T14:04:16.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "5085980f99ddc5d7ba29bceb",
+      "title": "Qwen-SVG",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T12:50:21.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "aff4ebb8d94566566a4d2d96",
+      "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T12:11:35.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "70da61836f2ccaecde42cb55",
+      "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+      "url": "https://maccus.fr/en/theta-danish-social-network/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T11:14:54.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "372ed3155ea723c852f18dec",
+      "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-10T10:10:33.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "9647b08a450e2820321356b1",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "The Open Standard for Generative UI"
+    },
+    {
+      "id": "0241e600b90d751edb67d0e4",
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
+    },
+    {
+      "id": "9808a458e52f9d0badb2ace3",
+      "title": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Local inference engine optimized for NVIDIA Blackwell"
+    },
+    {
+      "id": "b120ebd626696256ad76c7d1",
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": ""
+    },
+    {
+      "id": "f9df08c201fdc4c723f480f6",
+      "title": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
+    },
+    {
+      "id": "89be4e220d9f6acb170fc63b",
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
+    },
+    {
+      "id": "7b21ca671ae9b2cb822f3dae",
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Bitcoin Core integration/staging tree"
+    },
+    {
+      "id": "0a8884baa5f55aa6602b2f44",
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+    },
+    {
+      "id": "0bcb55082c56199e9008b963",
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar"
+    },
+    {
+      "id": "5ee6f9a3bff2abff2a0a02ea",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
+    },
+    {
+      "id": "27da3e4bf04baa562cc9336b",
+      "title": "laravel/rust",
+      "url": "https://github.com/laravel/rust",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Laravel Rust is a full-stack web framework for ambitious applications."
+    },
+    {
+      "id": "e5c7717dcb0457d189bc1c5e",
+      "title": "laravel/rust-framework",
+      "url": "https://github.com/laravel/rust-framework",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Laravel is a web application framework for building ambitious applications. This is the framework implementation in Rust."
+    },
+    {
+      "id": "286776df0b9d8615cb98e524",
+      "title": "ArnasDon/wacrm",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it."
+    },
+    {
+      "id": "3aa32745f514d339e8cbe0d1",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Autonomous Hacking Agent for Red Team"
+    },
+    {
+      "id": "a50d216def4cada3ac1d6bd9",
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Cursor plugin specification and official plugins"
+    },
+    {
+      "id": "1970f2aab6a882fb2b18d8e3",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
+    },
+    {
+      "id": "26de699d3e5c651e05d363a4",
+      "title": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more."
+    },
+    {
+      "id": "4a806a43d64a4f84bc932437",
+      "title": "figma/mcp-server-guide",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "A guide on how to use the Figma MCP server"
+    },
+    {
+      "id": "a44c7aa65560264887f0616e",
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-10T00:00:00.000Z",
+      "observed": true,
+      "summary": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
+    },
+    {
       "id": "9f86fc52524b41673c5b75f5",
       "title": "France bill would jail Monero and crypto-mixer users for five years",
       "url": "https://www.msn.com/en-us/money/general/france-bill-would-jail-monero-and-crypto-mixer-users-for-five-years/ar-AA2jdC1s",
@@ -127,106 +488,6 @@
       "summary": "Comments"
     },
     {
-      "id": "9647b08a450e2820321356b1",
-      "title": "thesysdev/openui",
-      "url": "https://github.com/thesysdev/openui",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "The Open Standard for Generative UI"
-    },
-    {
-      "id": "f9df08c201fdc4c723f480f6",
-      "title": "VoltAgent/awesome-design-md",
-      "url": "https://github.com/VoltAgent/awesome-design-md",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
-    },
-    {
-      "id": "0241e600b90d751edb67d0e4",
-      "title": "magnitudedev/magnitude",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
-    },
-    {
-      "id": "9808a458e52f9d0badb2ace3",
-      "title": "jesdga95/basalt",
-      "url": "https://github.com/jesdga95/basalt",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Local inference engine optimized for NVIDIA Blackwell"
-    },
-    {
-      "id": "b120ebd626696256ad76c7d1",
-      "title": "andrewyng/openworker",
-      "url": "https://github.com/andrewyng/openworker",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": ""
-    },
-    {
-      "id": "89be4e220d9f6acb170fc63b",
-      "title": "Niko1221/Strata",
-      "url": "https://github.com/Niko1221/Strata",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
-    },
-    {
-      "id": "0a8884baa5f55aa6602b2f44",
-      "title": "stablyai/orca",
-      "url": "https://github.com/stablyai/orca",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
-    },
-    {
-      "id": "0bcb55082c56199e9008b963",
-      "title": "jundot/omlx",
-      "url": "https://github.com/jundot/omlx",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar"
-    },
-    {
-      "id": "7b21ca671ae9b2cb822f3dae",
-      "title": "bitcoin/bitcoin",
-      "url": "https://github.com/bitcoin/bitcoin",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Bitcoin Core integration/staging tree"
-    },
-    {
-      "id": "5ee6f9a3bff2abff2a0a02ea",
-      "title": "Infisical/infisical",
-      "url": "https://github.com/Infisical/infisical",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
-    },
-    {
       "id": "b1d2de33ab4ec7572ef0967b",
       "title": "anthropics/formal-math",
       "url": "https://github.com/anthropics/formal-math",
@@ -237,36 +498,6 @@
       "summary": ""
     },
     {
-      "id": "a50d216def4cada3ac1d6bd9",
-      "title": "cursor/plugins",
-      "url": "https://github.com/cursor/plugins",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Cursor plugin specification and official plugins"
-    },
-    {
-      "id": "286776df0b9d8615cb98e524",
-      "title": "ArnasDon/wacrm",
-      "url": "https://github.com/ArnasDon/wacrm",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it."
-    },
-    {
-      "id": "26de699d3e5c651e05d363a4",
-      "title": "tt-a1i/archify",
-      "url": "https://github.com/tt-a1i/archify",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more."
-    },
-    {
       "id": "b88590c43555a909e1ff4309",
       "title": "mvanhorn/last30days-skill",
       "url": "https://github.com/mvanhorn/last30days-skill",
@@ -275,16 +506,6 @@
       "published": "2026-12-09T00:00:00.000Z",
       "observed": true,
       "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
-    },
-    {
-      "id": "4a806a43d64a4f84bc932437",
-      "title": "figma/mcp-server-guide",
-      "url": "https://github.com/figma/mcp-server-guide",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-09T00:00:00.000Z",
-      "observed": true,
-      "summary": "A guide on how to use the Figma MCP server"
     },
     {
       "id": "b3a86eabb5b1d17b61c57e1b",
@@ -517,6 +738,15 @@
       "summary": "Comments"
     },
     {
+      "id": "3a08a2350950ebacd1be9098",
+      "title": "Raspberry Pi 5 sees suspend to RAM support",
+      "url": "https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-07T17:43:00.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "d355d91fa1d4f88c2025a077",
       "title": "Converge (YC S23) is hiring a product engineer (NYC)",
       "url": "https://www.runconverge.com/careers/product-engineer",
@@ -697,239 +927,12 @@
       "published": "2026-12-07T00:00:00.000Z",
       "observed": true,
       "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
-    },
-    {
-      "id": "8c6014a36ca90e3fbda99713",
-      "title": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-07T00:00:00.000Z",
-      "observed": true,
-      "summary": "An agentic skills framework & software development methodology that works."
-    },
-    {
-      "id": "a09a0c3761f0afb5678bfb90",
-      "title": "Moon Bounce Elint: The monitoring of Soviet radars by way of the moon [pdf]",
-      "url": "https://www.cia.gov/resources/csi/static/Moon-Bounce-Elint.pdf",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T13:36:30.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a433a1cb678b1666646b4c95",
-      "title": "LLM UI Smells and How to Avoid Them",
-      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T13:36:11.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fa35f42c0d18d90a1d4e61dd",
-      "title": "An Antikythera Field Trip",
-      "url": "https://analogue.press/p/an-antikythera-field-trip",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T12:57:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "619778b05e1ce62fa7585a8c",
-      "title": "Local models are good enough now",
-      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T12:32:50.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2b62da49872c716e41cca3c8",
-      "title": "Intel confirms Hyper-Threading flaw in several CPUs",
-      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T07:53:47.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2b02c0a5b70fda38f0c177ea",
-      "title": "Minisign 2 Is Here",
-      "url": "https://00f.net/2026/12/04/minisign2/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T06:49:14.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "8716eaf93dc3ca3a33cc3771",
-      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
-      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T05:37:18.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "6f962f2646f30c06776e8593",
-      "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
-      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T04:03:56.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "12451b772be60a4bc115919a",
-      "title": "The 10 Levels of Shader Math",
-      "url": "https://fragcoord.xyz/t/tf1bv2g5",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T03:20:29.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "0125f82617943e2fb7ca804d",
-      "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T02:14:12.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "9d0b38f8973162846bfd2e57",
-      "title": "The bitter lesson for agent memory",
-      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-06T00:06:28.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "872178780cb4ed91da4b8b0c",
-      "title": "yc-software/qm",
-      "url": "https://github.com/yc-software/qm",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-06T00:00:00.000Z",
-      "observed": true,
-      "summary": "Multiplayer agent harness for teams"
-    },
-    {
-      "id": "f14a0ea640bf6348865c7576",
-      "title": "Repurposing dark fiber for high-resolution surveillance of urban wildlife",
-      "url": "https://www.nature.com/articles/s43247-025-02904-y",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T23:57:52.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "dcdb472b1120b10887668745",
-      "title": "I gave Claude a $100 drone and some instructions",
-      "url": "https://oleksgorpynich.com/blog/claude-drone",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T23:13:03.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "693902e89ac71d1986e6d9e0",
-      "title": "OpenBridge, a modern standard for industrial UIs",
-      "url": "https://www.openbridge.no/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T21:31:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e78807b5697078d3659dd894",
-      "title": "The need for at least a third mobile OS option",
-      "url": "https://blog.ovalerio.net/archives/3359",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T19:30:07.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "4dc1b7a8c0508de0bbdad860",
-      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T17:22:31.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "ed584aa4d737a276165b6079",
-      "title": "Understanding the VP ≠ VNP Proof",
-      "url": "https://www.daniellowengrub.com/blog/2026/11/29/vnp",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T15:42:57.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2f7b88194f0cb46065953aa2",
-      "title": "Website where an animated cat generates your password",
-      "url": "https://www.catpassword.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T13:49:49.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "f35cca35fb99f9a77965832c",
-      "title": "Why not rewrite ESLint in Rust?",
-      "url": "https://github.com/eslint/eslint/discussions/21626",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T13:19:55.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "31a5d4a34c0336ace536f7d3",
-      "title": "OpenAI mcpfs: MCP Filesystem Tools",
-      "url": "https://github.com/openai/mcpfs",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T13:06:08.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "21bf824d5c4dd378496cf586",
-      "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
-      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T12:51:07.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "9f8e15b1de489ad99442c3ef",
-      "title": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
-      "url": "https://github.com/microtun/microtun-boot",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T12:50:49.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "08897543409bb26104e4a7a4",
-      "title": "OpenEMR Electronic Health Record Platform Under Siege",
-      "url": "https://www.vulncheck.com/blog/openemr-under-siege",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-05T12:37:21.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-09",
-    "hacker-news": "2026-12-09",
-    "github-trending": "2026-12-09",
+    "smashing": "2026-12-10",
+    "hacker-news": "2026-12-10",
+    "github-trending": "2026-12-10",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
