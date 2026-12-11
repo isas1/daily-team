@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 67 days recorded.
+Every daily team and the asset it made, newest first. 68 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-11](days/2026-12-11/) | Flat Check | no asset |
 | [2026-12-10](days/2026-12-10/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |
 | [2026-12-09](days/2026-12-09/) | Settled Deal | <a href="days/2026-12-09/"><img src="days/2026-12-09/cover.png" alt="Settled Deal" width="160"></a> [asset](days/2026-12-09/artifact-1.html) |
 | [2026-12-08](days/2026-12-08/) | Crossing Check | <a href="days/2026-12-08/"><img src="days/2026-12-08/cover.png" alt="Crossing Check" width="160"></a> [asset](days/2026-12-08/artifact-1.html) |

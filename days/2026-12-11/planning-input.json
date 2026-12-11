@@ -1,0 +1,2196 @@
+{
+  "schemaVersion": 1,
+  "craftVersion": 1,
+  "mode": "project",
+  "date": "2026-12-11",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "request": null,
+  "sources": [
+    {
+      "source": "github-trending",
+      "status": "fetched",
+      "count": 18
+    },
+    {
+      "source": "smashing",
+      "status": "fetched",
+      "count": 15
+    },
+    {
+      "source": "hacker-news",
+      "status": "fetched",
+      "count": 20
+    }
+  ],
+  "custom": false,
+  "solutionVersion": 1,
+  "qualityVersion": 1,
+  "candidates": [
+    {
+      "id": "162f43b70ec5f1e1c47ccec6",
+      "title": "Detecting unreported random number generation in scientific papers",
+      "url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T21:40:53.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "d88bd9437df01b36341b9bf9",
+      "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+      "source": "Smashing Magazine",
+      "sourceId": "smashing",
+      "published": "2026-12-11T08:00:00.000Z",
+      "summary": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where different styles work best and how to combine their strengths to make interfaces more engaging and accessible.",
+      "kind": "feed"
+    },
+    {
+      "id": "0241e600b90d751edb67d0e4",
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "kind": "feed"
+    },
+    {
+      "id": "a1048bf6a9daf86215fbd01c",
+      "title": "Portable Markdown – A PDF Alternative",
+      "url": "https://portablemarkdown.com/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T21:32:56.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "9d9f549a4f8e415b6a73037f",
+      "title": "Meet Maturing Design Systems, A Brand-New Smashing Book",
+      "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
+      "source": "Smashing Magazine",
+      "sourceId": "smashing",
+      "published": "2026-12-09T11:00:00.000Z",
+      "summary": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the print edition or get the eBook right away.",
+      "kind": "feed"
+    },
+    {
+      "id": "9808a458e52f9d0badb2ace3",
+      "title": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "Local inference engine optimized for NVIDIA Blackwell",
+      "kind": "feed"
+    },
+    {
+      "id": "49f59cf45b79c94943e21fbb",
+      "title": "A Kind Thing More People Should Do",
+      "url": "https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T21:23:24.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "9647b08a450e2820321356b1",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "The Open Standard for Generative UI",
+      "kind": "feed"
+    },
+    {
+      "id": "a784a5303c5054c8a91f1024",
+      "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost/Task",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T21:12:51.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "89be4e220d9f6acb170fc63b",
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "kind": "feed"
+    },
+    {
+      "id": "c5a12b9f8163b90c6532c9e4",
+      "title": "IBM banning communications about HashiCorp incident",
+      "url": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T20:17:24.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "b120ebd626696256ad76c7d1",
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "",
+      "kind": "feed"
+    },
+    {
+      "id": "e6cb888d4491035e26fb9657",
+      "title": "Designing fault-tolerant industrial networks: Lessons learned the hard way",
+      "url": "https://iiotjob.com/blog/designing-fault-tolerant-industrial-networks-lessons-only-senior-engineers-learn",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T19:56:12.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "f9df08c201fdc4c723f480f6",
+      "title": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "kind": "feed"
+    },
+    {
+      "id": "1a6b30badb691c99ca779e38",
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T18:57:48.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "3aa32745f514d339e8cbe0d1",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "Autonomous Hacking Agent for Red Team",
+      "kind": "feed"
+    },
+    {
+      "id": "afd6cada5b26de8cbfbca05e",
+      "title": "Jank is being renamed to ClojureNative",
+      "url": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T18:53:40.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "0bcb55082c56199e9008b963",
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "kind": "feed"
+    },
+    {
+      "id": "54f7d19715ecf6fa63fbc5c1",
+      "title": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
+      "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-11T18:23:01.000Z",
+      "summary": "Comments",
+      "kind": "feed"
+    },
+    {
+      "id": "5ee6f9a3bff2abff2a0a02ea",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-11T00:00:00.000Z",
+      "observed": true,
+      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "kind": "feed"
+    },
+    {
+      "id": "daily-task",
+      "kind": "task",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem."
+    }
+  ],
+  "recent": [
+    {
+      "date": "2026-11-13",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Cut on Save",
+        "audience": "Writers and developers saving files in an editor",
+        "problem": "A Saved tick never shows which edits are still at risk",
+        "interaction": "Type, press Save or Ctrl+S, toggle a failure, Retry",
+        "outcome": "Stored words turn from pencil to carved; newer edits stay pencil",
+        "recovery": "Failure keeps edits in pencil with guarded Retry; Reset sample",
+        "mechanism": "Snapshot-scoped save carves only ranges sent; later typing stays pending",
+        "difference": "Editors show a file-level dot; this marks unsaved words in place",
+        "whyNow": "Zed trending observed, summary names a multiplayer editor. Title and summary only, no demand data",
+        "sourceIds": [
+          "b6bd2783a916c52eefcb6ee6"
+        ],
+        "evidenceStatus": "sourced",
+        "alternatives": [
+          {
+            "name": "Cut on Save",
+            "need": "See which words a save stored",
+            "mechanism": "Pencil-to-carved ranges scoped to save snapshot",
+            "rejection": "Selected: cross-domain, offline, new to recent dates"
+          },
+          {
+            "name": "Tumbler Lock Save",
+            "need": "Count edits a save covers",
+            "mechanism": "Button lock with one tumbler per edit",
+            "rejection": "Moves the answer off the text"
+          },
+          {
+            "name": "Save Limit Gauge",
+            "need": "Know time since last stored version",
+            "mechanism": "Arc fills toward an autosave limit",
+            "rejection": "Timer nags and hides which edits are at risk"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "b6bd2783a916c52eefcb6ee6"
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Checked Countdown",
+        "audience": "Visitors to a product launch page",
+        "problem": "Device clock skew and unnamed zones make countdowns wrong",
+        "interaction": "Watch countdown, press Notify or Buy, shift demo clock",
+        "outcome": "Local launch time, clock offset, Buy opens at true zero",
+        "recovery": "Skewed press stays shut with offset note beside it; Reset",
+        "mechanism": "Station clock check: offset stored, count runs on corrected time",
+        "difference": "Timers trust device clock and omit zone; this shows both",
+        "whyNow": "Smashing audit asks what users need to verify output. Title and summary only, no demand data",
+        "sourceIds": [
+          "9f663437118e879c3e8168d2"
+        ],
+        "evidenceStatus": "sourced",
+        "alternatives": [
+          {
+            "name": "Checked Countdown",
+            "need": "Trust when a launch opens locally",
+            "mechanism": "Clock offset check with note beside the button",
+            "rejection": "Selected: cross-domain, offline; differs from 11-03 rehearsal"
+          },
+          {
+            "name": "Arrival Rings",
+            "need": "See launch reach each time zone",
+            "mechanism": "Wavefront rings light zones on a world map",
+            "rejection": "Hides the visitor's own zone; slow on phones"
+          },
+          {
+            "name": "Launch Queue Slip",
+            "need": "Know your place once sales open",
+            "mechanism": "Numbered slip issued at zero",
+            "rejection": "Needs a real server to be honest"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "9f663437118e879c3e8168d2"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Gapless Rank",
+        "audience": "Team leads reprioritizing a planning board",
+        "problem": "After a reorder, nobody can tell which tasks shifted",
+        "interaction": "Select a task, press a number or Alt+arrow, or drag",
+        "outcome": "Gapless 1..n renumber; shifted rows show old number struck",
+        "recovery": "Undo restores order and marks; Reset restores sample",
+        "mechanism": "Ledger correction: last move's old positions kept struck",
+        "difference": "Drag lists reorder with no trace; this shows what shifted",
+        "whyNow": "HN Rust post on gapless sequences. Title only, no demand data",
+        "sourceIds": [
+          "ddd34cc7886c3c3654c885f3"
+        ],
+        "evidenceStatus": "sourced",
+        "alternatives": [
+          {
+            "name": "Gapless Rank",
+            "need": "See what a reorder shifted",
+            "mechanism": "Gapless renumber with struck old positions",
+            "rejection": "Selected: cross-domain, offline, new to recent dates"
+          },
+          {
+            "name": "Swap Ledger",
+            "need": "Reorder by trading two tasks",
+            "mechanism": "Pair-swap only, each swap logged",
+            "rejection": "Long moves take many swaps"
+          },
+          {
+            "name": "Earcon Order",
+            "need": "Hear position while reordering",
+            "mechanism": "Pitch rises with rank on each step",
+            "rejection": "Needs audio; hidden cost for shared rooms"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "ddd34cc7886c3c3654c885f3"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Clay Mend",
+        "audience": "Indie game devs blocking out clay terrain",
+        "problem": "Undo restores silently; random brushes redo differently",
+        "interaction": "Press or Scatter clay, then Undo or Redo",
+        "outcome": "Gold seam outlines restored clay; status names tool, count, seed",
+        "recovery": "Redo replays from seed; Reset restores sample and seed 7031",
+        "mechanism": "Masked history; undo traces mask edge in gold, folds to crease",
+        "difference": "History panels name steps off-canvas; this marks the region and repeats random edits",
+        "whyNow": "SideProject post on a game world made of clay. Title only, no demand data",
+        "sourceIds": [
+          "5c9f3a4ba90c3c4b005240dc"
+        ],
+        "evidenceStatus": "sourced",
+        "alternatives": [
+          {
+            "name": "Clay Mend",
+            "need": "See what an undo brought back",
+            "mechanism": "Gold seam on restored mask with visible seed",
+            "rejection": "Selected: cross-domain, offline; differs from 10-29 layer list"
+          },
+          {
+            "name": "Before/After Swipe",
+            "need": "Compare canvas states",
+            "mechanism": "Drag a divider between pre and post undo",
+            "rejection": "Extra step; eye leaves the work"
+          },
+          {
+            "name": "Step Film Strip",
+            "need": "Jump many steps back",
+            "mechanism": "Thumbnail strip of every history entry",
+            "rejection": "A history panel; echoes 10-20 rewind"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "5c9f3a4ba90c3c4b005240dc"
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Shelf Peek",
+        "audience": "People creating accounts on signup forms",
+        "problem": "Reveal toggles shift layout, lose caret, hide lookalike chars",
+        "interaction": "Type, press Show or Alt+F8, Escape hides, Create account",
+        "outcome": "Fixed cells show each char with class mark; caret kept",
+        "recovery": "Escape or blur hides; failed submit keeps input, Retry; Reset",
+        "mechanism": "Babel page: one char per reserved cell, shelf line of length and alphabet",
+        "difference": "Eye toggles swap type and jump width; this keeps size and marks lookalikes",
+        "whyNow": "Library of Babel post: any string sits on a page. Title only, no demand data",
+        "sourceIds": [
+          "5145194c97dcbf48afca4167"
+        ],
+        "evidenceStatus": "sourced",
+        "alternatives": [
+          {
+            "name": "Shelf Peek",
+            "need": "Check a password for typos before signup",
+            "mechanism": "Reserved cell page with class marks, caret kept",
+            "rejection": "Selected: cross-domain, offline, new to recent dates"
+          },
+          {
+            "name": "Space Walk",
+            "need": "See why length beats symbols",
+            "mechanism": "Walk rooms of search space as you type",
+            "rejection": "Strength meter in disguise; ignores breach lists"
+          },
+          {
+            "name": "Hold Peek",
+            "need": "Reveal briefly on a crowded train",
+            "mechanism": "Press and hold to show, release hides",
+            "rejection": "Fails keys-only use and needs steady hold"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "5145194c97dcbf48afca4167"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "task": "Create one original, useful interactive project from current signals. Choose a real audience and need; turn cross-domain ideas into a working offline prototype.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Countermand",
+        "audience": "Developers reviewing a coding agent's plan before and during its run",
+        "problem": "After feedback is sent, reversing one choice deletes the note locally, and the agent never learns the step is back",
+        "interaction": "Select a plan step, press Keep or Cut, press Send; later reverse a sent mark and Send again",
+        "outcome": "Outbox lists numbered lines; reversing a sent Cut produces 'Restore 3 · reverses #1', and Send shows the unsent count",
+        "recovery": "Reversing an unsent mark removes its pending line; a wrong sent cut is fixed by Keep plus Cut on the right step, then Send",
+        "mechanism": "Each step holds sent and wanted states; any mismatch emits a line, and Restore cites the send number that set the old state",
+        "difference": "Usual review tools edit or delete notes in place, so a reversal sends nothing; here a reversal after send becomes an explicit numbered countermand",
+        "whyNow": "Saved trending item plannotator describes sending all plan feedback to agents in one click; that suggests the after-send case matters, with no demand data",
+        "sourceIds": [
+          "e6357f1e7e944cc84f059f59"
+        ],
+        "evidenceStatus": "sourced",
+        "craft": {
+          "rule": "Lunar archivist: every saved choice easy to find and reverse. A sent mark can't be erased; a mismatch between sent and wanted emits a Restore line citing the send number, so undo after send creates output",
+          "design": "Surface: five fixed plan rows, 28px ring+fill mark slot. Phone: rows, Keep/Cut bar, sticky Send+outbox. Mono for numbers, sans for steps. Ink on paper, red Cut, blue Restore. Sparse. 120ms fill slide; loop stops at rest",
+          "trial": {
+            "start": "Plan 'Add CSV export': 1 Read schema, 2 Add route, 3 Write migration, 4 Add tests, 5 Update docs. All Keep, ledger empty",
+            "action": "Select 3, press Cut, press Send (#1 Cut 3). Then select 3, press Keep",
+            "result": "Row 3 ring red, fill ink; outbox 'Restore 3 · reverses #1'; button 'Send 1'; title dot on. No loop frames after 120ms",
+            "mistake": "User meant to cut step 4, pressed Keep on 3, and walked away without pressing Send, so the agent still holds #1",
+            "recovery": "Send 1 and title dot stay visible; Cut 4 adds a line, Send makes #2 with Restore 3 and Cut 4; rings match fills, Send greys"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Countermand",
+            "need": "Reverse a sent plan choice so the agent hears it",
+            "mechanism": "Sent vs wanted states per step; mismatch emits numbered Cut or Restore lines",
+            "action": "Cut a step, Send, then press Keep on it",
+            "result": "Outbox shows 'Restore 3 · reverses #1' and Send 1",
+            "rejection": "Selected: clear gain over in-place note deletion, and the rule changes output state"
+          },
+          {
+            "name": "Hold Points",
+            "need": "Decide where an unattended agent must stop and wait",
+            "mechanism": "Steps marked Go or Hold; dependents of a Hold inherit it; a reach line marks the last unattended step",
+            "action": "Toggle Hold on a plan step",
+            "result": "Reach line moves up; dependent steps grey as blocked",
+            "rejection": "Rejected: Hold-moves-the-line repeats Zero Hour Rehearsal, and dependency entry is too heavy for one screen"
+          },
+          {
+            "name": "Note Weigher",
+            "need": "Catch contradictory review notes before one-click send",
+            "mechanism": "Groups notes by step and flags pairs that both cut and edit the same step",
+            "action": "Type two notes on the same step",
+            "result": "Conflict pair shown with Keep one prompt",
+            "rejection": "Rejected: needs text heuristics that misfire offline; conflicts are rarer than reversals"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "e6357f1e7e944cc84f059f59"
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Chained Scale",
+        "audience": "Home sewers printing PDF patterns on a home printer",
+        "problem": "A test square printed at an adjusted scale still measures wrong, and the next scale must be calculated from the current one, not from 100%",
+        "interaction": "Type printed scale, intended square size and unit, measured width and height, press Calculate, then open and print the calibration page",
+        "outcome": "Exact next scale to one decimal place, per-axis warning, whole-number box error over 1 m, and a printable calibration page",
+        "recovery": "A measurement outside 0.8 to 1.25 of the intended size blocks the result and names the field, value and unit; correcting it and pressing Calculate clears the error",
+        "mechanism": "Each axis scale is printed times intended divided by measured; axes within 0.5 points are averaged, otherwise both are shown; the result stays empty until every field is valid",
+        "difference": "Baseline is adjust, reprint and remeasure by guess. Here one calculation from the current scale gives the next setting, and the calibration page is printed in place of the pattern",
+        "whyNow": "The reviewed brief dated 2026-11-19 states the workaround and the gap; live feeds held no concrete problem; no demand figures are claimed",
+        "sourceIds": [
+          "reddit-1wn8svu"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Print at actual size, check the test square with a ruler, then adjust printer scale and print again if needed.",
+          "gap": "When the measured square is still off, calculate the exact scale from the measured and intended lengths, and give a single calibration page to print before risking the whole pattern.",
+          "improvement": "Calculating from 97% gives 94.2% where calculating from 100% gives 97.1%; the tool removes that wrong-base error and replaces guessed reprints with one calculated setting plus one test-page print"
+        },
+        "craft": {
+          "rule": "Architectural model maker: chained scale ratios. The new scale multiplies the scale already used, per axis, instead of restarting at 100%. A 97% print measuring 103 of 100 mm yields 94.2%, not 97.1%",
+          "design": "Work surface is one equation line: printed % times intended over measured equals next %. Phone: inputs stacked, result and Print pinned below. Mono tabular figures, sans labels, ink on paper, one blue focus ring, red error text. Sparse, about 30 words. No motion",
+          "trial": {
+            "start": "Fresh page, unit mm, all fields empty, result blank",
+            "action": "Printed 97, intended 100, across 103, down 103, press Calculate",
+            "result": "Result reads Print at 94.2%; detail shows whole-number 94% and the 1 m error",
+            "mistake": "User types a centimetre reading, 10.3, into across and down while the unit is mm",
+            "recovery": "Error names Across 10.3 mm; user types 103 in both, presses Calculate; error clears and Print at 94.2% returns"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Chained Scale",
+            "need": "Next printer scale after a test print measured wrong",
+            "mechanism": "Per-axis ratio chained from the current scale, with a units check",
+            "action": "Type printed scale, intended size and measured across and down, press Calculate",
+            "result": "Exact next scale, whole-number error over 1 m, printable calibration page",
+            "rejection": "Selected: it produces the printer setting the brief asks for and stops the wrong-base and wrong-unit errors"
+          },
+          {
+            "name": "Card Window",
+            "need": "Check paper size without a ruler",
+            "mechanism": "User matches a box to a bank card to set screen pixels per mm, then shows a true-size square",
+            "action": "Drag box edges to match a card held against the screen",
+            "result": "True-size square on screen to lay paper against",
+            "rejection": "Rejected: screen calibration drifts between devices and still yields no printer scale"
+          },
+          {
+            "name": "Seam Count",
+            "need": "Find which tile slipped in a taped pattern",
+            "mechanism": "Cumulative drift computed from the gap typed at each seam",
+            "action": "Type measured gap at each seam of assembled tiles",
+            "result": "Tile that is off and its offset in mm",
+            "rejection": "Rejected: it needs the whole pattern printed first, which wastes the paper the brief aims to save"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-printed",
+                "value": "97"
+              },
+              {
+                "action": "fill",
+                "target": "solution-intended",
+                "value": "100"
+              },
+              {
+                "action": "fill",
+                "target": "solution-width",
+                "value": "103"
+              },
+              {
+                "action": "fill",
+                "target": "solution-height",
+                "value": "103"
+              },
+              {
+                "action": "click",
+                "target": "solution-calc"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Print at 94.2%"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "select",
+                "target": "solution-unit",
+                "value": "in"
+              },
+              {
+                "action": "fill",
+                "target": "solution-printed",
+                "value": "100"
+              },
+              {
+                "action": "fill",
+                "target": "solution-intended",
+                "value": "4"
+              },
+              {
+                "action": "fill",
+                "target": "solution-width",
+                "value": "4.125"
+              },
+              {
+                "action": "fill",
+                "target": "solution-height",
+                "value": "4.125"
+              },
+              {
+                "action": "click",
+                "target": "solution-calc"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Print at 97.0%"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-printed",
+                "value": "97"
+              },
+              {
+                "action": "fill",
+                "target": "solution-intended",
+                "value": "100"
+              },
+              {
+                "action": "fill",
+                "target": "solution-width",
+                "value": "10.3"
+              },
+              {
+                "action": "fill",
+                "target": "solution-height",
+                "value": "10.3"
+              },
+              {
+                "action": "click",
+                "target": "solution-calc"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Across 10.3 mm is far from 100 mm. Check units."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-width",
+                "value": "103"
+              },
+              {
+                "action": "fill",
+                "target": "solution-height",
+                "value": "103"
+              },
+              {
+                "action": "click",
+                "target": "solution-calc"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Print at 94.2%"
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1wn8svu"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Held Merge",
+        "audience": "A spreadsheet beginner who merges recurring imports of hundreds of rows into one master list",
+        "problem": "Near-duplicate rows must be reviewed before they reach the master list, and same-name records with different IDs must not be fused without a decision",
+        "interaction": "Paste master and import CSV text, press Compare, press Merge or Keep both on each held pair, press Download CSV",
+        "outcome": "A status line with row, new, skipped and held counts, a queue of held pairs, and a downloadable merged CSV with a Review column",
+        "recovery": "A missing ID or Name header shows an error naming the list and columns; the pasted text stays, the user adds the header and presses Compare again",
+        "mechanism": "Same ID is skipped, same normalized name with empty or different ID is held, the rest is new; held rows are counted, shown on Download and written with Review=held until decided",
+        "difference": "Baseline is a workbook macro or Power Query plus manual review. Here the user pastes two lists and presses Compare with no query to build, and a different-ID same-name row is never merged without a click",
+        "whyNow": "The reviewed brief dated 2026-11-19 describes the task, workaround and gap. Today's cached live leads hold no concrete user problem. No demand size is claimed",
+        "sourceIds": [
+          "reddit-1xxlhji"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Maintain a workbook macro or set up Power Query, then review potential matches before writing them to the master list",
+          "gap": "No reusable offline review step that takes pasted rows, queues near matches, keeps IDs and same-name records distinct until the user decides, and downloads the merged result",
+          "improvement": "Paste, Compare, decide, Download: no macro or query to build, and a same-name row with a different ID always waits for a Merge or Keep both click instead of matching automatically"
+        },
+        "craft": {
+          "rule": "Deep space dispatcher: show pending work honestly. Lookalike rows enter a held state that counts toward N, shows on the Download label and is written with Review=held. Only Merge (held to skipped) or Keep both (held to new) changes that state",
+          "design": "Left-to-right sequence: Master and Import feed one result ledger; held pairs are two mono rows joined by a 2px amber bracket. Phone: inputs, Compare, result, queue, pinned Download. Mono rows, sans labels, ink on paper, amber held, gray strike skipped, blue focus. Sparse. 120ms collapse only",
+          "trial": {
+            "start": "Fresh page. Master: 101 Ana Ruiz, 102 Ben Okafor, with ID,Name,Email header",
+            "action": "Paste an import with header and rows 102 Ben Okafor, blank-ID ana ruiz, 103 Cy Lam, then press Compare",
+            "result": "Status reads Merged 4 rows. New 1, skipped 1, held 1. The queue shows ana ruiz bracketed to 101 Ana Ruiz, and Download reads Download CSV (1 held)",
+            "mistake": "The user pastes import rows without the ID,Name,Email header line and presses Compare",
+            "recovery": "The error names Import and the missing ID and Name columns while the pasted rows stay. The user adds the header, presses Compare, and the counts and queue return"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Held Merge",
+            "need": "Merge an import into a master list without fusing lookalike records unseen",
+            "mechanism": "ID and normalized-name classification with a held state that stays counted and is exported until decided",
+            "action": "Paste master and import CSV text, press Compare",
+            "result": "Counts of new, skipped and held, a bracketed held-pair queue, and a CSV download with a Review column",
+            "rejection": "Selected: it completes the merge offline, and held pairs keep same-name different-ID records apart until a click"
+          },
+          {
+            "name": "Predict Count",
+            "need": "Catch an unexpected number of new rows before it reaches the master list",
+            "mechanism": "The user enters an expected new-row count before the reveal; a mismatch highlights the surplus rows",
+            "action": "Type the expected number of new rows, then paste the import and press Reveal",
+            "result": "Predicted versus actual count, with surplus rows marked",
+            "rejection": "Rejected: the guess adds a step and still produces no merged list or review decisions"
+          },
+          {
+            "name": "Formula Card",
+            "need": "Flag duplicates inside the user's own Excel workbook",
+            "mechanism": "Generates an XLOOKUP and COUNTIF formula from the pasted header names",
+            "action": "Paste both header rows and press Make formula",
+            "result": "A copyable formula that marks matching rows in Excel",
+            "rejection": "Rejected: it matches on name alone, so 211 Ana Ruiz would be flagged as 101, and the review still happens by hand"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-master",
+                "value": "ID,Name,Email\n101,Ana Ruiz,ana@x.org\n102,Ben Okafor,ben@x.org"
+              },
+              {
+                "action": "fill",
+                "target": "solution-import",
+                "value": "ID,Name,Email\n102,Ben Okafor,ben@x.org\n,ana ruiz,ana@x.org\n103,Cy Lam,cy@x.org"
+              },
+              {
+                "action": "click",
+                "target": "solution-compare"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Merged 4 rows. New 1, skipped 1, held 1."
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-master",
+                "value": "ID,Name,Email\n101,Ana Ruiz,ana@x.org\n102,Ben Okafor,ben@x.org"
+              },
+              {
+                "action": "fill",
+                "target": "solution-import",
+                "value": "ID,Name,Email\n104,Dee Park,dee@x.org\n105,Eli Moss,eli@x.org"
+              },
+              {
+                "action": "click",
+                "target": "solution-compare"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Merged 4 rows. New 2, skipped 0, held 0."
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-master",
+                "value": "ID,Name,Email\n101,Ana Ruiz,ana@x.org\n102,Ben Okafor,ben@x.org"
+              },
+              {
+                "action": "fill",
+                "target": "solution-import",
+                "value": "103,Cy Lam,cy@x.org\n211,Ana Ruiz,ana.r@x.org"
+              },
+              {
+                "action": "click",
+                "target": "solution-compare"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Import needs a header row with ID and Name."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-import",
+                "value": "ID,Name,Email\n103,Cy Lam,cy@x.org\n211,Ana Ruiz,ana.r@x.org"
+              },
+              {
+                "action": "click",
+                "target": "solution-compare"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Merged 4 rows. New 1, skipped 0, held 1."
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1xxlhji"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Copy Gap",
+        "audience": "Audiobook buyers with a purchase list and a folder of downloaded files",
+        "problem": "Purchased audiobooks may lose their download option, and the owner cannot quickly see which titles have no complete local copy",
+        "interaction": "Paste library titles and file names, press Check or Ctrl+Enter, then press Copy",
+        "outcome": "A count line and ledger naming held, missing and partial titles, with partial parts shown as k of m, copyable as a list",
+        "recovery": "Empty library shows an error, clears the old result and focuses Library; filling it and pressing Check restores the result",
+        "mechanism": "One normalization applied to both lists; files grouped by title key; Part k of m counts owed parts so a half-downloaded title is partial, not held; inputs persist in localStorage",
+        "difference": "Usual approach: read the library page and search the disk title by title. Copy Gap does it in one Check and flags a 1 of 2 title as partial where a name search would call it held",
+        "whyNow": "A saved Hacker News title reports Audible removing the download option for purchased audiobooks. Its summary is only 'Comments', so no workaround, scale or dates are saved",
+        "sourceIds": [
+          "9664a77cd54aa3989ae49777"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Usual approach, not taken from the source: compare the library page against the file folder by hand",
+          "gap": "No offline check that counts multi-part files against each purchased title and lists the incomplete ones",
+          "improvement": "One Check replaces one search per title; a title with Part 1 of 2 only is reported Partial (1 of 2) instead of held",
+          "signal": "Audible removes download option for purchased audiobooks"
+        },
+        "craft": {
+          "rule": "Color grading specialist: the same rule for every selected item. One normalization cuts library and file lines alike, and Part k of m sets owed parts, so held requires all m parts. Without it, Dune with one part reads held",
+          "design": "Work surface: Library and Files side by side feeding one ledger below, rows title then part count. Phone: Library, Files, Check, result pinned with Copy. Mono file names and counts, sans labels. Ink on paper, amber Partial, blue focus. Under 40 words. No motion",
+          "trial": {
+            "start": "Fresh page. Library: Dune, Project Hail Mary, Piranesi. Files: Dune Part 1 of 2.m4b, Dune Part 2 of 2.m4b, Piranesi.m4b",
+            "action": "Press Check",
+            "result": "Held 2. Missing 1: Project Hail Mary. Partial 0.",
+            "mistake": "Library left empty with files pasted, then Check pressed, which could read as nothing missing",
+            "recovery": "Error shown, result cleared, focus on Library; paste titles and press Check to get the count line"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Copy Gap",
+            "need": "Know which purchased titles lack a complete local copy",
+            "mechanism": "Shared normalization with part counting across two pasted lists",
+            "action": "Paste titles and file names, press Check",
+            "result": "Count line and ledger of held, missing and partial titles, copyable",
+            "rejection": "Selected: it checks the owner's own files, and the partial count catches a mistake a name search misses"
+          },
+          {
+            "name": "Rescue Queue",
+            "need": "Decide which titles to download first while the app still allows it",
+            "mechanism": "Manual ranking with drag or number keys, saved locally",
+            "action": "Paste titles and rank them",
+            "result": "An ordered download list",
+            "rejection": "Rejected: it never checks what is already on disk, so it repeats work"
+          },
+          {
+            "name": "Ownership Record",
+            "need": "Keep proof of what was bought",
+            "mechanism": "Parse pasted order history into title, date and order number rows",
+            "action": "Paste order history, press Build",
+            "result": "A printable purchase record",
+            "rejection": "Rejected: useful, but it does not tell the owner which copies they lack"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-library",
+                "value": "Dune\nProject Hail Mary\nPiranesi"
+              },
+              {
+                "action": "fill",
+                "target": "solution-files",
+                "value": "Dune Part 1 of 2.m4b\nDune Part 2 of 2.m4b\nPiranesi.m4b"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Held 2. Missing 1: Project Hail Mary. Partial 0."
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-library",
+                "value": "Dune\nPiranesi"
+              },
+              {
+                "action": "fill",
+                "target": "solution-files",
+                "value": "Dune Part 1 of 2.m4b\nPiranesi.mp3"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Held 1. Missing 0. Partial 1: Dune (1 of 2)."
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-library",
+                "value": ""
+              },
+              {
+                "action": "fill",
+                "target": "solution-files",
+                "value": "Circe.m4b"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Paste library titles first."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-library",
+                "value": "Circe\nThe Hobbit"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Held 1. Missing 1: The Hobbit. Partial 0."
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "9664a77cd54aa3989ae49777"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Quota Ratio",
+        "audience": "Developers using Antigravity CLI agent modes who suspect one mode drains quota faster",
+        "problem": "A user reports custom-agent mode uses 4x quota per token; others need to check their own usage and get a defensible multiplier",
+        "interaction": "Paste lines of mode, tokens, quota change; optionally type a baseline mode; press Measure",
+        "outcome": "One line per mode showing quota per token as a multiple of the baseline, e.g. custom-agent: 4.00x default",
+        "recovery": "Rows with quota change under 2 are named in an error line and no ratio shows; editing or replacing them and pressing Measure restores the result",
+        "mechanism": "Rows summed per mode; rows below the 2-unit meter floor are excluded before division; ratio is quota per 1k tokens of each mode over the baseline mode",
+        "difference": "Usual approach: divide quota by tokens in a spreadsheet. Quota Ratio gives the multiplier in one paste and refuses rows too small for the meter, which a spreadsheet would divide into a false 20x",
+        "whyNow": "One saved Hacker News link to a GitHub issue titled with a 4x quota claim. Only the title is saved; no body, repro or confirmation, so the tool lets people check rather than assume",
+        "sourceIds": [
+          "5e3b6c9f20fc1150cd860081"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "None documented in saved material; baseline is manual division of quota readings by token counts",
+          "gap": "Manual division gives no warning when a quota change of 1 is mostly rounding, so short runs produce inflated multipliers",
+          "improvement": "One paste and one press gives the multiplier; rows with quota change under 2 are refused and named instead of producing a false ratio",
+          "signal": "consumes 4x quota per token"
+        },
+        "craft": {
+          "rule": "Cloud city inspector, check the weakest edge before adding another layer: rows whose quota change is under 2 are excluded and named before any ratio is computed, so a 5000-token run that ticked the meter once yields an error, not 20x",
+          "design": "Work surface: Usage rows textarea feeding one result line. Phone: rows, Baseline, Measure, then result and error pinned below. Mono tabular figures, sans labels, ink on paper, blue focus, struck rows with text reason. Sparse, about 25 words. No motion; hidden page stops any",
+          "trial": {
+            "start": "Fresh page, empty Usage rows, empty Baseline",
+            "action": "Paste default, 200000, 2 and custom-agent, 200000, 8 on two lines; press Measure",
+            "result": "Result line reads custom-agent: 4.00x default",
+            "mistake": "Pasting custom-agent, 5000, 1 as the custom row, which manual division would report as 20x",
+            "recovery": "Error names custom-agent as too small to measure; replace with a row of quota change 2 or more, press Measure, the ratio line returns and Baseline is kept"
+          }
+        },
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-rows",
+                "value": "default, 200000, 2\ncustom-agent, 200000, 8"
+              },
+              {
+                "action": "click",
+                "target": "solution-measure"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "custom-agent: 4.00x default"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-rows",
+                "value": "default, 100000, 4\ncustom-agent, 100000, 6"
+              },
+              {
+                "action": "click",
+                "target": "solution-measure"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "custom-agent: 1.50x default"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-rows",
+                "value": "default, 200000, 2\ncustom-agent, 5000, 1"
+              },
+              {
+                "action": "click",
+                "target": "solution-measure"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "custom-agent: quota change under 2, too small to measure"
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-rows",
+                "value": "default, 200000, 2\ncustom-agent, 100000, 4"
+              },
+              {
+                "action": "click",
+                "target": "solution-measure"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "custom-agent: 4.00x default"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "Quota Ratio",
+            "need": "Check whether one agent mode costs more quota per token than another",
+            "mechanism": "Per-mode sums, 2-unit meter floor excludes noisy rows, ratio against baseline mode",
+            "action": "Paste mode, tokens, quota change rows and press Measure",
+            "result": "Per-mode multiplier line such as custom-agent: 4.00x default, or a named too-small row",
+            "rejection": "Selected: it produces the number the report claims and blocks the most likely false reading"
+          },
+          {
+            "name": "Issue Packet",
+            "need": "File a clear reproduction on the issue tracker",
+            "mechanism": "Form of mode, tokens, quota before and after rendered as a markdown table",
+            "action": "Fill one form row per run and press Copy",
+            "result": "Copyable markdown table for the issue comment",
+            "rejection": "Rejected: formats data but does not tell the person whether the multiplier exists"
+          },
+          {
+            "name": "Budget Forecast",
+            "need": "Know how much work remains before quota runs out",
+            "mechanism": "Remaining quota divided by per-token cost times a chosen multiplier",
+            "action": "Type remaining quota and pick a mode",
+            "result": "Tokens left per mode",
+            "rejection": "Rejected: it assumes the 4x multiplier is known and correct, which the saved evidence does not confirm"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "5e3b6c9f20fc1150cd860081"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Shift or Scale",
+        "audience": "People whose subtitles drift in another player after an Aegisub Shift Times did not fix them",
+        "problem": "Subtitles are out of sync and the fix depends on whether the mismatch is constant or grows; one trial shift does not tell them which",
+        "interaction": "Type subtitle and heard times for an early and a late line, press Check; Swap reverses columns, Reset empties, Copy copies",
+        "outcome": "One instruction line: Shift all lines by N s, Scale by a named fps factor, or drift per minute with a variable frame rate pointer, plus span in minutes",
+        "recovery": "A zero or negative span or bad timecode shows a red reason and empties the result; fix the field and press Check again",
+        "mechanism": "Offsets within 0.100 s give a mean shift; otherwise the slope is matched within 0.05% to 23.976/24/25 fps ratios to give Scale, else Investigate",
+        "difference": "Baseline is Aegisub Shift Times then rewatching a late scene; here two typed anchors give the shift, a named scale factor, or a VFR pointer before any retiming",
+        "whyNow": "Reviewed brief reddit-1wa2lug dated 2026-12-01; live feeds held no concrete problem. No demand or frequency is claimed",
+        "sourceIds": [
+          "reddit-1wa2lug"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Use Shift Times for a constant offset; check for variable frame rate and consider transcoding or retiming when drift grows",
+          "gap": "Compare two time anchors and show whether to shift or investigate drift, with no media upload",
+          "improvement": "One Check on two typed anchors gives the shift value or a named fps scale factor, replacing a trial Shift Times plus rewatching a late scene to see if it held"
+        },
+        "craft": {
+          "rule": "Flight deck designer: name the useful result before the concept. Result state is chosen as Shift, then Scale with a matched fps pair within 0.05%, else Investigate; without it the tool only says drift",
+          "design": "Work surface: two anchor rows over a time rail with 1.5px offset bars, equal for shift, wedged for scale. Phone: Early, Late, Check, result+Copy pinned. Mono tabular timecodes, sans labels, ink on paper, blue shift, amber scale, red error. About 25 words. No motion",
+          "trial": {
+            "start": "Fresh page, four empty time fields, empty result",
+            "action": "Early 0:01:00.000 heard 0:00:57.542; late 0:40:00.000 heard 0:38:21.696; press Check",
+            "result": "Offset bars wedge; result reads Scale all lines by 0.95904 (23.976 to 25 fps) with span 39.0 min",
+            "mistake": "Late line typed as the same subtitle time as the early line, 0:01:00.000, giving zero span",
+            "recovery": "Red reason appears and result empties; retype the late line at a later subtitle time and press Check; a shift or scale line returns"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Shift or Scale",
+            "need": "Know whether to shift, scale, or investigate",
+            "mechanism": "Two anchors, 0.100 s tolerance, slope matched to fps ratio table",
+            "action": "Type two subtitle and heard time pairs, press Check",
+            "result": "One copyable instruction line with span in minutes",
+            "rejection": "Selected: answers the brief's open question and names PAL-type speed changes"
+          },
+          {
+            "name": "Retimed Copy",
+            "need": "Apply a known offset to an .srt without Aegisub",
+            "mechanism": "Parse pasted .srt, add offset to every cue, keep Undo shift",
+            "action": "Paste .srt text and type an offset",
+            "result": "Downloadable shifted .srt",
+            "rejection": "Duplicates Shift Times and never diagnoses constant versus growing mismatch"
+          },
+          {
+            "name": "Sync Tap",
+            "need": "Measure sync without reading exact times",
+            "mechanism": "Keypress timestamps against cue times fitted to a line",
+            "action": "Tap a key as each line is spoken",
+            "result": "Drift plot over the episode",
+            "rejection": "Tap lag of roughly 200-300 ms exceeds the 100 ms tolerance, so it reports false drift"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-sub1",
+                "value": "0:01:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard1",
+                "value": "0:01:02.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-sub2",
+                "value": "0:40:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard2",
+                "value": "0:40:02.000"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Shift all lines +2.000 s"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-sub1",
+                "value": "0:01:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard1",
+                "value": "0:00:57.542"
+              },
+              {
+                "action": "fill",
+                "target": "solution-sub2",
+                "value": "0:40:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard2",
+                "value": "0:38:21.696"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Scale all lines by 0.95904 (23.976 to 25 fps)"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-sub1",
+                "value": "0:01:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard1",
+                "value": "0:01:02.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-sub2",
+                "value": "0:01:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard2",
+                "value": "0:01:02.000"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Late line must come after the early line."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-sub2",
+                "value": "0:30:00.000"
+              },
+              {
+                "action": "fill",
+                "target": "solution-heard2",
+                "value": "0:30:02.050"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Shift all lines +2.025 s"
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1wa2lug"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Tape Map",
+        "audience": "Home sewers assembling tiled PDF patterns at home-printer size",
+        "problem": "In a large tiled pattern it is slow to choose which pages to print for the chosen pieces and to find which printed tiles join",
+        "interaction": "Type grid columns, total pages and one line of pages per piece, press Plan, copy the print range, tick joins while taping",
+        "outcome": "A copyable printer page range, a count of pages, joins and separate patches, a map of needed tiles, and an ordered checklist of joins",
+        "recovery": "Out-of-range or backward pages show an error naming the first bad page; the last good plan and ticked joins stay until the input is fixed and Plan is pressed again",
+        "mechanism": "Joins come from grid row and column, never page order; right joins stop at row ends, below joins use p+columns; union-find counts patches; ticks persist in localStorage and survive re-Plan",
+        "difference": "Baseline: print only needed pages and line up marks by hand. Tape Map lists the exact range to print and every join to tape, and flags consecutive pages that wrap rows so they are not taped together",
+        "whyNow": "One reviewed brief dated 2026-12-01 describes a 76-page tiled pattern and time lost choosing and aligning pages; it shows one person's report, not measured demand",
+        "sourceIds": [
+          "reddit-1ctnio0"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Print only pages needed for the chosen version, then line up the marks by hand, or use a print shop",
+          "gap": "No step turns a page grid and chosen piece ranges into an ordered print and tape checklist that skips unused tiles",
+          "improvement": "The page range for the print dialog and the full join list are produced from typed input instead of read off the layout by hand; joins across a row wrap are excluded and counted as separate patches"
+        },
+        "craft": {
+          "rule": "Kite maker: start from the surprising observation that consecutive page numbers at a row end do not touch. Joins are computed from grid position, so a range that wraps a row produces no join and raises the patch count",
+          "design": "Work surface: tile map, 28px tiles, 4px gap, blue 2px tape bars between needed neighbors. Phone: Columns+Pages, Pieces, Plan, summary+Copy pinned, map, tape list. Mono figures, sans labels, ink on paper, red error. Under 40 words. One 120ms tick fill",
+          "trial": {
+            "start": "Fresh page; Columns 5, Pages 60",
+            "action": "Fill Pieces with Yoke 3-7 and press Plan",
+            "result": "Summary reads Print 3-7. 5 of 60 pages, 3 joins, 2 patches. Map shows a break after page 5; list shows 3 → 4, 4 → 5, 6 → 7",
+            "mistake": "Replace Pieces with Sleeve 58-61 copied from another size view and press Plan",
+            "recovery": "Error reads Page 61 is past page 60. Fix to Sleeve 57-60, press Plan; summary reads Print 57-60. 4 of 60 pages, 3 joins, 1 patch. Earlier ticks for joins that still exist remain checked"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Tape Map",
+            "need": "Decide what to print and in which order to tape tiles before starting",
+            "mechanism": "Grid-position joins, patch count, compact print range, persistent tick list",
+            "action": "Type columns, page total and piece page lines, then press Plan",
+            "result": "Copyable print range, summary of pages, joins and patches, tile map, and an ordered tape checklist",
+            "rejection": "Selected: one input pass yields both the print step and the full taping order, and exposes row wraps the hand method misses"
+          },
+          {
+            "name": "Neighbor Lookup",
+            "need": "Find which pages surround the loose page in hand",
+            "mechanism": "Grid math returns the four neighboring page numbers for one page",
+            "action": "Type a single page number",
+            "result": "Up, down, left and right page numbers for that page",
+            "rejection": "Works one page at a time, saves no printing, and gives no order or record of finished joins"
+          },
+          {
+            "name": "Size Cull",
+            "need": "Trace a chosen size on the layout to pick pages",
+            "mechanism": "Clickable blank grid marks tiles and prints a map sheet",
+            "action": "Click tiles on a blank grid to outline a piece",
+            "result": "A printable sheet showing marked tiles",
+            "rejection": "Redraws what the pattern already lists as page ranges; tracing on a large grid takes more clicks and invites misclicks"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-columns",
+                "value": "4"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pages",
+                "value": "76"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pieces",
+                "value": "Front 9-11, 13-15"
+              },
+              {
+                "action": "click",
+                "target": "solution-plan"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "Print 9-11,13-15. 6 of 76 pages, 7 joins, 1 patch."
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-columns",
+                "value": "4"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pages",
+                "value": "76"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pieces",
+                "value": "Back 3-6"
+              },
+              {
+                "action": "click",
+                "target": "solution-plan"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "Print 3-6. 4 of 76 pages, 2 joins, 2 patches."
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-columns",
+                "value": "4"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pages",
+                "value": "76"
+              },
+              {
+                "action": "fill",
+                "target": "solution-pieces",
+                "value": "Sleeve 75-78"
+              },
+              {
+                "action": "click",
+                "target": "solution-plan"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Page 77 is past page 76."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-pieces",
+                "value": "Sleeve 73-76"
+              },
+              {
+                "action": "click",
+                "target": "solution-plan"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "Print 73-76. 4 of 76 pages, 3 joins, 1 patch."
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1ctnio0"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Spool Bracket",
+        "audience": "3D-printing makers with partial filament spools of unknown brand or history",
+        "problem": "Empty spool weights vary, so subtracting one guessed spool weight can say a print fits when a heavier spool means it runs out",
+        "interaction": "Type spool+filament grams, empty-spool min and max, slicer job grams and reserve %, press Check",
+        "outcome": "Fits, Short or Uncertain, with spare grams at worst or the percent of job grams where the print stops, on a gram bracket; Copy copies the line",
+        "recovery": "Errors name the field (total below lightest empty spool, min over max, job not positive); values stay, focus returns to the field, next valid Check clears the error",
+        "mechanism": "Remaining is an interval: total minus max to total minus min. Fits if worst covers job plus reserve; Short if best is under job; else Uncertain. Stop point = floor(remaining/job*100). Range and reserve persist in localStorage",
+        "difference": "Usual approach: total minus one guessed spool weight, compared with slicer grams. With 412 g, 150-250 g spools, 180 g job and 10% reserve, a 200 g guess says fits; Spool Bracket shows Uncertain and a worst-case stop at 90%, which is one fewer failed print to discover mid-job",
+        "whyNow": "Reviewed Reddit brief dated 2026-12-01 describes the weighing workaround and spool weight variance; no demand data or user research beyond that brief",
+        "sourceIds": [
+          "reddit-1fjmj6e"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Subtract the estimated empty spool weight from the measured total, then compare the result with slicer grams.",
+          "gap": "Use a range of empty spool weights and a stated reserve to classify the job as fits, short, or uncertain.",
+          "improvement": "One Check replaces repeating the subtraction per guessed spool weight, and it flags the case where a midpoint guess says fits but the heaviest spool stops the print at a stated percent of job grams."
+        },
+        "craft": {
+          "rule": "Kinetic sculptor, 'ask for the exact moment the motion should stop': every verdict carries a stop point. Uncertain and Short report floor(remaining/job*100) at worst (and best for Short); Fits reports spare grams at worst. The verdict becomes a place to act, such as a filament change before 90%",
+          "design": "Work surface: one gram axis with a 6px remaining bracket and 2px job and dashed reserve ticks. Phone: Total, Job, Check, result+Copy pinned, then range, reserve, bracket. Mono tabular grams, sans labels, ink on paper, blue fits, red short, amber uncertain. About 35 words. No motion",
+          "trial": {
+            "start": "Fresh page; Spool + filament 412 g, empty spool 150 to 250 g, job 180 g, reserve 10%",
+            "action": "Fill the five fields with those values and press Check",
+            "result": "Uncertain: worst case stops at 90% of job; amber bracket 162-262 g straddles the dashed 198 g reserve tick",
+            "mistake": "Scale app already removed the spool, so the user types a net weight of 140 g as Spool + filament and presses Check",
+            "recovery": "Error says the total is below the lightest empty spool; other fields keep values; user types the true spool+filament total, presses Check, the error clears and a verdict returns"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Spool Bracket",
+            "need": "Know if a weighed partial spool of unknown brand can finish a job",
+            "mechanism": "Remaining grams as a min-max interval against job plus reserve, with a worst-case stop percent",
+            "action": "Type spool+filament weight, empty-spool range, job grams and reserve, press Check",
+            "result": "Fits, Short or Uncertain with spare grams or the percent of job where printing stops",
+            "rejection": "Selected: directly fills the brief's gap and turns a hidden guess into a stated range with an actionable stop point"
+          },
+          {
+            "name": "Spool Ledger",
+            "need": "Track remaining filament without a scale",
+            "mechanism": "Each logged print subtracts slicer grams from a spool's starting net weight",
+            "action": "Log a finished print's grams against a named spool",
+            "result": "Running remaining weight per spool",
+            "rejection": "Rejected: the brief's spools have unknown history, and slicer estimate errors add up across prints"
+          },
+          {
+            "name": "Swap Plan",
+            "need": "Finish a job on a spool known to be short",
+            "mechanism": "Splits job grams across two spools and computes the gram count for a filament change",
+            "action": "Type known remaining grams and job grams",
+            "result": "Gram point at which to insert a filament change",
+            "rejection": "Rejected: assumes the remaining weight is known, which is the uncertain quantity the brief describes"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-total",
+                "value": "412"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-min",
+                "value": "150"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-max",
+                "value": "250"
+              },
+              {
+                "action": "fill",
+                "target": "solution-job",
+                "value": "180"
+              },
+              {
+                "action": "fill",
+                "target": "solution-reserve",
+                "value": "10"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Uncertain: worst case stops at 90% of job"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-total",
+                "value": "520"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-min",
+                "value": "150"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-max",
+                "value": "250"
+              },
+              {
+                "action": "fill",
+                "target": "solution-job",
+                "value": "180"
+              },
+              {
+                "action": "fill",
+                "target": "solution-reserve",
+                "value": "10"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Fits: 90 g spare at worst"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-total",
+                "value": "140"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-min",
+                "value": "150"
+              },
+              {
+                "action": "fill",
+                "target": "solution-empty-max",
+                "value": "250"
+              },
+              {
+                "action": "fill",
+                "target": "solution-job",
+                "value": "180"
+              },
+              {
+                "action": "fill",
+                "target": "solution-reserve",
+                "value": "10"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Total is below the lightest empty spool."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-total",
+                "value": "300"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "Short: stops between 27% and 83%"
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1fjmj6e"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Link Ladder",
+        "audience": "Obsidian users who renamed many notes and still see unresolved links",
+        "problem": "After renaming about 100 notes with automatic link updates on, some links stay unresolved, and the only known fixes are undoing renames, restoring a backup or find-and-replace one link at a time",
+        "interaction": "Paste unresolved links and the current note list, press Match, review rows, press Copy fixes",
+        "outcome": "Every link is listed as fix with its one target, check with a note count, or none; Copy fixes gives old -> new lines for the safe ones only",
+        "recovery": "A Links line without [[...]] shows a line-numbered error, keeps both inputs, and clears on the next Match after correction",
+        "mechanism": "Four-rung ladder (exact, case, fold, within) that stops at the first rung with any match; one match proposes, two or more hold as check, none reports none; the rung is shown per row",
+        "difference": "Find-and-replace needs one search per link and a manual target choice, and cannot tell which of two same-named notes is meant; the ladder lists all links in one pass and never replaces an ambiguous one",
+        "whyNow": "One reviewed Reddit brief dated 2026-12-01 describes the failure and workaround; this is a single report, not measured demand",
+        "sourceIds": [
+          "reddit-1t4kb2v"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Undo the renames, restore a backup, or find and replace old links",
+          "gap": "No step compares the unresolved links with the current note inventory and separates unambiguous replacements from ambiguous ones",
+          "improvement": "One Match lists every pasted link with its result; ambiguous links are marked check with a note count, where find-and-replace would need one search per link and a manual choice"
+        },
+        "craft": {
+          "rule": "Hypatia: show the working and cut to the core. The match stops at the first rung with any hit and shows that rung, so a looser rung cannot turn a clean case match into an ambiguous within match",
+          "design": "Work surface: ledger, four rung columns left to right; each row stops at its rung, result in words. Phone: Links, Notes, Match, summary+Copy pinned, ledger. Mono links, sans labels, ink on paper, blue fix, amber check, gray none, red error. Under 30 words. No motion",
+          "trial": {
+            "start": "Fresh page. Notes: Budget 2025, Weekly Review, two Meeting Notes in different folders, weekly-review-template",
+            "action": "Links [[weekly review]], [[Budget]], [[Meeting Notes]], [[Roadmap]]; press Match",
+            "result": "weekly review fixed at case, Budget fixed at within, Meeting Notes check with 2 notes at exact, Roadmap none; summary 2 fix, 1 check, 1 none",
+            "mistake": "Pasting note paths with no [[ ]] into the Links box",
+            "recovery": "Line-numbered error appears and inputs stay; replace the line with a bracketed link, press Match, and the summary and ledger return"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Link Ladder",
+            "need": "Repair unresolved links using only the current note list",
+            "mechanism": "Ordered match rungs that stop at the first hit, with ambiguous results held",
+            "action": "Paste unresolved links and the note list, press Match",
+            "result": "Per-link fix, check with count, or none, plus copyable old -> new lines",
+            "rejection": "Selected: works without a backup and never auto-picks between two notes"
+          },
+          {
+            "name": "Rename Replay",
+            "need": "See the full rename map from before and after listings",
+            "mechanism": "Diff two file inventories to infer which old name became which new name",
+            "action": "Paste the pre-rename and post-rename file lists, press Diff",
+            "result": "A table of inferred renames with unmatched files on each side",
+            "rejection": "Needs a pre-rename list the user may not have, and maps files, not the broken links"
+          },
+          {
+            "name": "Note Patcher",
+            "need": "Fix links inside one note's text",
+            "mechanism": "Rewrite [[links]] inline against the note list and output the corrected markdown",
+            "action": "Paste one note's markdown and the note list, press Patch",
+            "result": "The same note text with links rewritten, ready to paste back",
+            "rejection": "About 100 renamed notes means many pastes, and inline edits hide which links were guesses"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-links",
+                "value": "[[weekly review]]\n[[Budget]]\n[[Meeting Notes]]\n[[Roadmap]]"
+              },
+              {
+                "action": "fill",
+                "target": "solution-notes",
+                "value": "Projects/Budget 2025.md\nAreas/Weekly Review.md\nDaily/Meeting Notes.md\nArchive/Meeting Notes.md\nAreas/weekly-review-template.md"
+              },
+              {
+                "action": "click",
+                "target": "solution-match"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "2 fix · 1 check · 1 none"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-links",
+                "value": "[[Budget]]"
+              },
+              {
+                "action": "fill",
+                "target": "solution-notes",
+                "value": "Projects/Budget 2025.md\nProjects/Budget 2026.md"
+              },
+              {
+                "action": "click",
+                "target": "solution-match"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "0 fix · 1 check · 0 none"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-links",
+                "value": "Projects/Budget 2025.md"
+              },
+              {
+                "action": "fill",
+                "target": "solution-notes",
+                "value": "Projects/Budget 2025.md"
+              },
+              {
+                "action": "click",
+                "target": "solution-match"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Line 1 has no [[link]]. Paste links like [[Old name]]."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-links",
+                "value": "[[budget 2025]]"
+              },
+              {
+                "action": "click",
+                "target": "solution-match"
+              }
+            ],
+            "expect": {
+              "target": "solution-summary",
+              "text": "1 fix · 0 check · 0 none"
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "reddit-1t4kb2v"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Crossing Check",
+        "audience": "Design system maintainers publishing component pages that coding agents read",
+        "problem": "A doc example can use a prop name or value its own props list does not allow, and an agent copying the example copies the contradiction",
+        "interaction": "Paste the props list and the examples, press Check, read the marks, press Copy report",
+        "outcome": "Each example attribute is marked in place with its crossing props row or a red unknown or amber not-allowed flag, plus a count line and a copyable fix list",
+        "recovery": "Unparseable or empty props show a line-numbered error; fix the line and press Check again, and marks and count are rebuilt",
+        "mechanism": "Props lines parse to allowed sets: literal unions, boolean, number, string; TypeScript ? ; and | undefined are stripped. Each attribute must match a name and a value to cross. Props persist in localStorage",
+        "difference": "Usual approach: comparing each example attribute to the table by eye. One Check press flags every attribute that is not in the table, with the row it should match",
+        "whyNow": "The saved summary reports about 1,000 agent runs showing where agents fall over on docs and that page changes help. It does not name specific failures; this tool checks one assumed case only",
+        "sourceIds": [
+          "3c7201042042c42ba09f51e2"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Change the documentation page by hand, as the saved summary describes",
+          "gap": "Saved material offers no way to check a page's examples against its own props list before agents read it",
+          "improvement": "One Check press marks every attribute and counts fixes, replacing a by-eye comparison of each attribute against each table row",
+          "signal": "where they fall over, and what you can change on the page"
+        },
+        "craft": {
+          "rule": "Puzzle setter, crossword crossing: an attribute passes only where the across answer (example name and value) agrees with the down clue (props row). This changes the per-attribute state from present to crosses, unknown or not allowed, and shows the row number",
+          "design": "Surface: props rows as numbered down clues left, marked code right, 2px underlines with row numbers. Phone: Props, Examples, Check, count+Copy pinned, marks. Mono code, sans labels, ink on paper, blue cross, red unknown, amber value, words under flags. Under 40 words. No motion",
+          "trial": {
+            "start": "Button props: variant primary|secondary, size sm|md, disabled boolean. Examples: variant=primary size=lg Save; disabled Cancel",
+            "action": "Press Check",
+            "result": "Count reads 2 of 3 attributes cross. 1 to fix. size=\"lg\" has an amber underline and the note not in \"sm\" | \"md\"; variant shows row 1 and disabled shows row 3",
+            "mistake": "User pastes the examples into the Props box as well, so props line 1 has no name: type",
+            "recovery": "Error reads Props line 1 has no name: type. User re-pastes the props list and presses Check; marks and count return as in the trial result"
+          }
+        },
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-props",
+                "value": "variant: \"primary\" | \"secondary\"\nsize: \"sm\" | \"md\"\ndisabled: boolean"
+              },
+              {
+                "action": "fill",
+                "target": "solution-examples",
+                "value": "<Button variant=\"primary\" size=\"lg\">Save</Button>\n<Button disabled>Cancel</Button>"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "2 of 3 attributes cross. 1 to fix."
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-props",
+                "value": "variant?: \"primary\" | \"secondary\";\nsize?: \"sm\" | \"md\";"
+              },
+              {
+                "action": "fill",
+                "target": "solution-examples",
+                "value": "<Button variant=\"secondary\" size=\"sm\">Back</Button>"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "2 of 2 attributes cross. 0 to fix."
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-props",
+                "value": ""
+              },
+              {
+                "action": "fill",
+                "target": "solution-examples",
+                "value": "<Button tone=\"primary\">Save</Button>"
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Add at least one prop line, like size: \"sm\" | \"md\"."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-props",
+                "value": "variant: \"primary\" | \"secondary\""
+              },
+              {
+                "action": "click",
+                "target": "solution-check"
+              }
+            ],
+            "expect": {
+              "target": "solution-result",
+              "text": "0 of 1 attributes cross. 1 to fix."
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "Crossing Check",
+            "need": "Find example attributes that contradict the page's own props list",
+            "mechanism": "Parse props into allowed sets, match each example attribute by name and value, mark in place with row numbers",
+            "action": "Paste props and examples, press Check",
+            "result": "Marked code with blue, red and amber underlines, a count line and a copyable fix list",
+            "rejection": "Selected: it finds existing contradictions in one press and shows each one where it sits in the code"
+          },
+          {
+            "name": "Value Spread",
+            "need": "Cover every allowed prop value with an example",
+            "mechanism": "Generate one example line per literal value in the props list",
+            "action": "Paste the props list, press Generate",
+            "result": "A block of generated example lines to copy into the page",
+            "rejection": "Adds examples but never detects the wrong ones already published"
+          },
+          {
+            "name": "Page Order Lint",
+            "need": "Catch page structure an agent may misread",
+            "mechanism": "Scan markdown for images without alt text and tables placed after code blocks",
+            "action": "Paste the whole markdown page, press Lint",
+            "result": "A list of structure warnings with line numbers",
+            "rejection": "Its ordering rules are assumptions that the saved summary does not support"
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "3c7201042042c42ba09f51e2"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+      "project": {
+        "schemaVersion": 1,
+        "name": "Settled Deal",
+        "audience": "People who want a quick game of Klondike solitaire on a phone or PC without ads or a subscription",
+        "problem": "Windows 11 Solitaire shows ads and asks $19.99 a year to remove them, so a short game comes with an ad or a recurring fee",
+        "interaction": "Type a deal number, choose Draw 1 or Draw 3, press Deal, then tap or press Enter on face-up cards and press Stock to draw; Undo reverses one settled move",
+        "outcome": "A complete offline Klondike game with no ads and no network use, a status line of deal, moves and stock, numbered deals that replay exactly, and saved progress across reloads",
+        "recovery": "An invalid deal number shows an error and leaves the current board, moves and stock untouched; Undo reverts a move and its autoplay together",
+        "mechanism": "Seeded shuffle per deal number 1 to 32000; tap moves a card to its first legal place; after each move the board settles by flipping exposed cards and autoplaying only safe cards to foundations; each rest is one undo step and is saved to localStorage",
+        "difference": "Baseline is the Windows 11 Solitaire app with ads or a $19.99 yearly removal fee. This page plays the same game with zero ads, no fee and no network, and adds replay by deal number and keys-only play",
+        "whyNow": "A Hacker News item saved 2026-12-09 reports the ads and the yearly fee. No comments or user counts are saved, and the slug's claim that ads return for paying players is unverified",
+        "sourceIds": [
+          "b50da4020daf45d1dbe05bb1"
+        ],
+        "evidenceStatus": "sourced",
+        "proof": {
+          "workaround": "Pay $19.99 a year to remove the ads, as stated in the saved title",
+          "gap": "The free Windows 11 game shows ads; removal is a recurring per-year charge rather than a one-time state",
+          "improvement": "A reviewer can load the page offline, play a full deal and see no ads, no payment prompt and no network requests; the same deal number gives the same layout on reload",
+          "signal": "charges $19.99 a year to remove them"
+        },
+        "craft": {
+          "rule": "Stone swallow, resting frame: after every move the board settles before input returns. Aces, twos and any card at most one rank above both opposite-color foundation tops go up; others wait. Undo restores the prior rest as one step",
+          "design": "Surface: 7-column tableau, 40px cards, 4px gaps in a 320px frame. Phone: Deal row, stock, waste and 4 foundations, tableau, then status and Undo pinned. Mono rank and figures, sans labels. Ink on paper, red suits, blue 2px focus, gray backs, checked light and dark. Sparse. One 120ms settle",
+          "trial": {
+            "start": "Fresh page, Draw mode Draw 1, Deal number empty, no saved game",
+            "action": "Type 7 in Deal number, select Draw 3, press Deal, then press Stock once",
+            "result": "Status reads Deal 7, Moves 1, Stock 21. Seven columns hold 28 cards with 7 face up. Waste top card is a focusable button",
+            "mistake": "Mid-game the player types 0 in Deal number and presses Deal, expecting a new game",
+            "recovery": "Error reads Deal number must be 1 to 32000. Board and Deal 7, Moves 1, Stock 21 stay. Typing 7 and pressing Deal restarts deal 7 at Moves 0, Stock 24 with the same 7 face-up cards"
+          }
+        },
+        "alternatives": [
+          {
+            "name": "Settled Deal",
+            "need": "Play a full Klondike game free of ads and fees, offline, by touch or keys",
+            "mechanism": "Seeded deals, tap-to-place, safe autoplay settle after each move, one-step undo, saved state",
+            "action": "Type a deal number, press Deal, tap a face-up card",
+            "result": "Card moves to its first legal place, safe cards settle up, status shows deal, moves and stock",
+            "rejection": "Selected: completes the real task on one page with fewer steps than drag and no fee"
+          },
+          {
+            "name": "Deal Sheet",
+            "need": "Play away from screens with a physical deck",
+            "mechanism": "Seeded shuffle printed as a card order and layout guide",
+            "action": "Type a deal number and press Print",
+            "result": "A printed list of 52 cards in dealing order",
+            "rejection": "Needs a deck and manual sorting of 52 cards; the page does not let the person play"
+          },
+          {
+            "name": "Drag Table",
+            "need": "Familiar drag-and-drop Klondike with scoring",
+            "mechanism": "Pointer drag between piles with a timer and score",
+            "action": "Drag a card onto a column",
+            "result": "Card lands if legal; timer and score update",
+            "rejection": "Fails keys-only play, is unreliable across 7 columns at 320px, and the timer adds pressure nobody asked for"
+          }
+        ],
+        "cases": [
+          {
+            "phase": "primary",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-deal-number",
+                "value": "7"
+              },
+              {
+                "action": "click",
+                "target": "solution-deal"
+              }
+            ],
+            "expect": {
+              "target": "solution-status",
+              "text": "Deal 7, Moves 0, Stock 24"
+            }
+          },
+          {
+            "phase": "alternate",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-deal-number",
+                "value": "42"
+              },
+              {
+                "action": "select",
+                "target": "solution-draw-mode",
+                "value": "Draw 3"
+              },
+              {
+                "action": "click",
+                "target": "solution-deal"
+              },
+              {
+                "action": "click",
+                "target": "solution-stock"
+              }
+            ],
+            "expect": {
+              "target": "solution-status",
+              "text": "Deal 42, Moves 1, Stock 21"
+            }
+          },
+          {
+            "phase": "mistake",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-deal-number",
+                "value": "0"
+              },
+              {
+                "action": "click",
+                "target": "solution-deal"
+              }
+            ],
+            "expect": {
+              "target": "solution-error",
+              "text": "Deal number must be 1 to 32000."
+            }
+          },
+          {
+            "phase": "recovery",
+            "steps": [
+              {
+                "action": "fill",
+                "target": "solution-deal-number",
+                "value": "12"
+              },
+              {
+                "action": "click",
+                "target": "solution-deal"
+              }
+            ],
+            "expect": {
+              "target": "solution-status",
+              "text": "Deal 12, Moves 0, Stock 24"
+            }
+          }
+        ]
+      },
+      "components": [],
+      "usedSources": [
+        "b50da4020daf45d1dbe05bb1"
+      ]
+    }
+  ],
+  "inventory": null
+}
