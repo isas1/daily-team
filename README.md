@@ -13,17 +13,15 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-11: Flat Check
+### 2026-12-12: Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-<a href="days/2026-12-11/"><img src="days/2026-12-11/team.png" alt="Team for 2026-12-11: Watch restorer · Color grading specialist · Furniture designer · Satellite repair apprentice" width="100%"></a>
+<a href="days/2026-12-12/"><img src="days/2026-12-12/team.png" alt="Team for 2026-12-12: Ergonomist · Control room operator · Foley artist · Floating market clerk" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Paste a column of numbers from a paper and see whether they spread flat like random draws.
+No asset today. No saved lead shows a concrete problem the team can solve.
 
-No asset today. browser alternate failed: solution-result did not show the expected visible result after the saved steps
-
-[Open the day](days/2026-12-11/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-12/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +41,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-12](days/2026-12-12/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Ergonomist · Control room operator · Foley artist · Floating market clerk |
 | [2026-12-11](days/2026-12-11/) | No asset | Flat Check | Watch restorer · Color grading specialist · Furniture designer · Satellite repair apprentice |
 | [2026-12-10](days/2026-12-10/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Technical writer · Cartographic designer · Wayfinding designer · Coral reef cartographer |
 | [2026-12-09](days/2026-12-09/) | <a href="days/2026-12-09/"><img src="days/2026-12-09/cover.png" alt="Settled Deal" width="160"></a> | Settled Deal | Camera operator · Game interface designer · Air traffic controller · Stone swallow |
 | [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/cover.png" alt="Crossing Check" width="160"></a> | Crossing Check | Instrument tuner · Braille transcriber · Puzzle setter · Captain Nemo |
 | [2026-12-07](days/2026-12-07/) | <a href="days/2026-12-07/"><img src="days/2026-12-07/cover.png" alt="Link Ladder" width="160"></a> | Link Ladder | Weather forecaster · Hydrologist · Silversmith · Hypatia |
 | [2026-12-06](days/2026-12-06/) | No asset | Claim Thread | Captioning editor · Cognitive psychologist · Paper engineer · Thread lizard |
-| [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/cover.png" alt="Spool Bracket" width="160"></a> | Spool Bracket | Optical technician · Kinetic sculptor · Planetarium presenter · The Apprentice |
 
-[All 68 days](ARCHIVE.md)
+[All 69 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
