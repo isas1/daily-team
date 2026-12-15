@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-15",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-15\nSeason: 2026-11-09\n\n1. Escape room designer [new]\n   Method: Make two versions with different hierarchy and compare them.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Offers two small options before backing one.\n2. Planetarium presenter [new]\n   Method: Play the project as a game with one extra rule, then remove the rule. [new]\n   Stance: Pushes toward the strange.\n   Temperament: Asks for the exact moment the motion should stop.\n3. Precision machinist\n   Method: Separate the sample state from the rendered view.\n   Stance: Defends the material.\n   Temperament: Looks for the hidden cost in a simple idea.\n4. Tidal library custodian (future; invented) [guest]\n   Method: Let detail appear and recede without moving the main label.\n   Stance: Cuts until only the core is left.\n   Temperament: Wants to see the resting frame first.\n\nConstraint: Use one consistent spacing scale.\nTask: Result pages: pagination for a content library that moves through results and marks the current page.",
+  "provider": "claude",
+  "model": null,
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "f91548e89edfcce656b3c5deb6b39869c8f3883fea02b86ffbfd616779fcdafd",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": []
+  },
+  "status": "failed",
+  "error": "No saved lead shows a concrete problem the team can solve.",
+  "decision": "",
+  "concept": "",
+  "plan": "",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": []
+}
