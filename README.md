@@ -13,15 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-15: Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
+### 2026-12-16: Clean Split
 
-<a href="days/2026-12-15/"><img src="days/2026-12-15/team.png" alt="Team for 2026-12-15: Escape room designer · Planetarium presenter · Precision machinist · Tidal library custodian" width="100%"></a>
+<a href="days/2026-12-16/"><img src="days/2026-12-16/team.png" alt="Team for 2026-12-16: Paper engineer · Braille transcriber · Silversmith · Icarus" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-No asset today. No saved lead shows a concrete problem the team can solve.
+**Decision:** Paste your test runs, press Find cause, and see which device, OS or network matches the failures.
 
-[Open the day](days/2026-12-15/) · [Archive](ARCHIVE.md)
+<a href="days/2026-12-16/"><img src="days/2026-12-16/cover.png" alt="Designed cover for Clean Split" width="100%"></a>
+
+[Open the day](days/2026-12-16/) · [Use it](https://isas1.github.io/daily-team/2026-12-16/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -41,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-16](days/2026-12-16/) | <a href="days/2026-12-16/"><img src="days/2026-12-16/cover.png" alt="Clean Split" width="160"></a> | Clean Split | Paper engineer · Braille transcriber · Silversmith · Icarus |
 | [2026-12-15](days/2026-12-15/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Escape room designer · Planetarium presenter · Precision machinist · Tidal library custodian |
 | [2026-12-13](days/2026-12-13/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Cabinet maker · Scientific illustrator · Flight deck designer · Amber crab |
 | [2026-12-12](days/2026-12-12/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Ergonomist · Control room operator · Foley artist · Floating market clerk |
 | [2026-12-11](days/2026-12-11/) | No asset | Flat Check | Watch restorer · Color grading specialist · Furniture designer · Satellite repair apprentice |
 | [2026-12-10](days/2026-12-10/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Technical writer · Cartographic designer · Wayfinding designer · Coral reef cartographer |
 | [2026-12-09](days/2026-12-09/) | <a href="days/2026-12-09/"><img src="days/2026-12-09/cover.png" alt="Settled Deal" width="160"></a> | Settled Deal | Camera operator · Game interface designer · Air traffic controller · Stone swallow |
-| [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/cover.png" alt="Crossing Check" width="160"></a> | Crossing Check | Instrument tuner · Braille transcriber · Puzzle setter · Captain Nemo |
 
-[All 71 days](ARCHIVE.md)
+[All 72 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

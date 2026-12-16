@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "841e4e6fde2d2362d3d4d9b86850566d297bb0b509d62ddfc4b5997d459ace4d",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n- **Paper engineer:** The factor order runs top to bottom as Device, OS, Network, the same order as the placeholder. The cover reads in the same order as a run sheet.\n- **Braille transcriber:** The hidden calculation is drawn as three beams. Fail chips sit on the left and pass chips on the right. The answer is the one level beam, so the cover needs no legend.\n- **Silversmith:** The cover uses three beams and nothing else. The OS beam and its pivot are the only blue elements, and the beam is drawn at 8px. The other two beams lean in ink at 6px.\n- **Icarus (recorded method):** \"Mark the limit clearly before anyone flies close to it.\" Each row has a dashed amber level line through its pivot. The lean of each beam is measured against that marked limit.\n\n**Lead's composition.** The title sits in a left column. Three balance rows fill the right 600px. The Device beam is rotated -7°. The OS beam sits level on its dashed limit line. The Network beam is rotated +6°. Each beam carries 4 chips: red for fail, ink for pass.\n\n**Palette.** Paper #F4EFE6, ink navy #0E2A47, fail red #BE4D4D, cause blue #2A5BC9, limit amber #C98A1B.\n\n**Type.** The title is Cover Headline at 150px, set on two lines as \"Clean\" over \"Split\" so it reads at thumbnail size. The descriptor is Cover Text at 26px. The date is Cover Text at 22px with 0.12em tracking, set below a 64px red rule.",
+  "width": 1200,
+  "height": 630
+}

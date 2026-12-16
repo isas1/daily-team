@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failing setting finder</title>
+<style>
+  :root {
+    --paper: #f7f4ec;
+    --ink: #1b1b1b;
+    --muted: #55524b;
+    --line: #c9c4b6;
+    --fail: #a3221b;
+    --fail-bg: #fbeceb;
+    --cause: #1f4fbf;
+    --tied-bg: #f4d58d;
+    --tied-ink: #4a3300;
+    --tied-line: #8a5a00;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.4 var(--sans); overflow-x: hidden; }
+  main {
+    max-width: 980px; margin: 0 auto; padding: 16px;
+    display: grid; gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "in" "bar" "beams" "about";
+  }
+  h1 { grid-area: head; font-size: 1.3rem; margin: 0; }
+  .in { grid-area: in; min-width: 0; }
+  .bar { grid-area: bar; min-width: 0; }
+  #solution-beams { grid-area: beams; min-width: 0; }
+  details { grid-area: about; }
+  @media (min-width: 760px) {
+    main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-areas: "head head" "in beams" "bar beams" "about about";
+      align-items: start; column-gap: 28px;
+    }
+  }
+  .lab-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  label { font-weight: 600; }
+  .demo {
+    font-size: .75rem; padding: 1px 6px; border: 1px solid var(--muted);
+    border-radius: 3px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+  }
+  .demo[hidden] { display: none; }
+  textarea {
+    width: 100%; min-height: 7.5em; resize: vertical;
+    font: 15px/1.5 var(--mono); color: var(--ink); background: #fffdf7;
+    border: 1px solid var(--ink); border-radius: 4px; padding: 8px;
+  }
+  textarea[aria-invalid="true"] { border-color: var(--fail); border-width: 2px; }
+  .err { margin: 4px 0 0; color: var(--fail); font-weight: 600; min-height: 0; }
+  .err:empty { display: none; }
+  .bar {
+    position: sticky; top: 0; z-index: 2; background: var(--paper);
+    padding: 8px 0; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  @media (min-width: 760px) { .bar { position: static; border-bottom: 0; } }
+  button {
+    font: 600 15px var(--sans); min-height: 44px; padding: 0 16px;
+    border-radius: 4px; border: 1px solid var(--ink); cursor: pointer;
+  }
+  #solution-find { background: var(--ink); color: var(--paper); }
+  #solution-copy { background: transparent; color: var(--ink); margin-left: auto; }
+  #solution-copy:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--cause); outline-offset: 2px; }
+  textarea:focus-visible { outline-offset: 1px; }
+  #solution-result {
+    flex: 1 1 100%; order: 3; display: block; min-height: 1.5em;
+    font: 600 15px/1.45 var(--mono); overflow-wrap: anywhere;
+  }
+  #solution-result.cause { color: var(--cause); }
+  #solution-result.tied { color: var(--tied-ink); background: var(--tied-bg); padding: 4px 6px; border-left: 3px solid var(--tied-line); }
+  .stale #solution-result, .stale #solution-beams .row { opacity: .5; }
+
+  #solution-beams { display: grid; gap: 10px; }
+  .legend {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  }
+  .legend span:first-child { color: var(--fail); }
+  .row { border-top: 1px solid var(--line); padding-top: 6px; }
+  .rlab { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .row[data-state="cause"] .rlab { color: var(--cause); }
+  .row[data-state="tied"] .rlab { color: var(--tied-ink); }
+  .scale {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; padding-bottom: 22px;
+  }
+  .pan { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-end; min-height: 28px; min-width: 0; }
+  .pan.p { justify-content: flex-end; }
+  .chip {
+    font: 13px/1.3 var(--mono); padding: 3px 6px; border-radius: 3px;
+    border: 1px solid var(--line); background: #eceae3; color: var(--ink);
+    overflow-wrap: anywhere; max-width: 100%;
+  }
+  .pan.f .chip { border-color: var(--fail); background: var(--fail-bg); color: var(--fail); }
+  .row[data-state="cause"] .pan.f .chip { background: var(--cause); border-color: var(--cause); color: #fff; }
+  .row[data-state="tied"] .pan.f .chip { background: var(--tied-bg); border-color: var(--tied-line); color: var(--tied-ink); }
+  .beam {
+    position: absolute; left: 0; right: 0; bottom: 12px; height: 2px;
+    background: var(--muted); transform-origin: 50% 50%; transform: rotate(-2deg);
+  }
+  .pivot {
+    position: absolute; left: 50%; bottom: 2px; margin-left: -6px;
+    border-left: 6px solid transparent; border-right: 6px solid transparent;
+    border-bottom: 9px solid var(--muted);
+  }
+  .row[data-state="cause"] .beam { transform: none; background: var(--cause); }
+  .row[data-state="tied"] .beam { transform: none; background: var(--tied-line); }
+  .row[data-state="off"] .beam { transform: none; background: var(--line); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  details { border-top: 1px solid var(--line); padding-top: 8px; font-size: .9rem; color: var(--muted); }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; }
+  details ul { padding-left: 1.2em; }
+  details a { color: var(--cause); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Failing setting finder</h1>
+
+  <div class="in">
+    <div class="lab-row">
+      <label for="solution-runs">Runs</label>
+      <span id="demo" class="demo">Demo</span>
+    </div>
+    <textarea id="solution-runs" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder="Pixel 8, 15, wifi, fail" aria-describedby="solution-error"></textarea>
+    <p id="solution-error" class="err" role="alert"></p>
+  </div>
+
+  <div class="bar">
+    <button id="solution-find" type="button" aria-keyshortcuts="Control+Enter">Find cause</button>
+    <button id="solution-copy" type="button" disabled>Copy</button>
+    <output id="solution-result" for="solution-runs" aria-live="polite"></output>
+    <span id="copy-status" class="sr" aria-live="polite"></span>
+  </div>
+
+  <section id="solution-beams" aria-label="Split per setting">
+    <div class="legend" aria-hidden="true"><span>fail</span><span style="text-align:right">pass</span></div>
+  </section>
+
+  <details>
+    <summary>About</summary>
+    <p>One run per line: device, OS, network, pass or fail. Ctrl+Enter runs Find cause. A row's beam sits level when one value holds every failure and no pass. Sample runs are local demo data.</p>
+    <ul>
+      <li>Paper engineer (lead): fixed four-field order in the placeholder; accepts pass/passed and fail/failed in any case.</li>
+      <li>Braille transcriber: balance rows that show each split; Ctrl+Enter; native buttons and textarea only.</li>
+      <li>Silversmith: unknown-word check; a bad line gives a numbered error and clears the result.</li>
+      <li>Icarus: the Tied state and the next run that would separate two settings.</li>
+    </ul>
+    <p>Source: <a href="https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/" rel="noreferrer">Debugging Mobile Applications On Real Devices</a></p>
+  </details>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var SAMPLE = "Pixel 8, 14, wifi, pass\nPixel 8, 15, 3g, fail\nGalaxy S23, 15, wifi, fail\nGalaxy S23, 14, 3g, pass";
+  var FACTORS = ["Device", "OS", "Network"];
+
+  var app = document.getElementById("app");
+  var runsEl = document.getElementById("solution-runs");
+  var findBtn = document.getElementById("solution-find");
+  var copyBtn = document.getElementById("solution-copy");
+  var resultEl = document.getElementById("solution-result");
+  var errorEl = document.getElementById("solution-error");
+  var beamsEl = document.getElementById("solution-beams");
+  var demoEl = document.getElementById("demo");
+  var copyStatus = document.getElementById("copy-status");
+
+  var lastRunText = null;
+  var copyTimer = 0;
+
+  // Build the three balance rows once; later updates touch only their pans and state.
+  var rows = FACTORS.map(function (name) {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.setAttribute("data-state", "off");
+    var lab = document.createElement("div");
+    lab.className = "rlab";
+    var t = document.createElement("span");
+    t.textContent = name;
+    var sr = document.createElement("span");
+    sr.className = "sr";
+    lab.append(t, sr);
+    var scale = document.createElement("div");
+    scale.className = "scale";
+    var f = document.createElement("div");
+    f.className = "pan f";
+    f.setAttribute("role", "group");
+    f.setAttribute("aria-label", name + " values in failing runs");
+    var p = document.createElement("div");
+    p.className = "pan p";
+    p.setAttribute("role", "group");
+    p.setAttribute("aria-label", name + " values in passing runs");
+    var beam = document.createElement("div");
+    beam.className = "beam";
+    var pivot = document.createElement("div");
+    pivot.className = "pivot";
+    scale.append(f, p, beam, pivot);
+    row.append(lab, scale);
+    beamsEl.appendChild(row);
+    return { row: row, fail: f, pass: p, sr: sr };
+  });
+
+  function fold(s) { return s.replace(/\s+/g, " ").toLowerCase(); }
+
+  function parse(text) {
+    var lines = text.split(/\r?\n/);
+    var runs = [];
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i];
+      if (!raw.trim()) continue;
+      var f = raw.split(",").map(function (s) { return s.trim(); });
+      var n = i + 1;
+      if (f.length !== 4) return { error: "Line " + n + ": needs 4 fields, found " + f.length, line: i };
+      if (!f[0] || !f[1] || !f[2]) return { error: "Line " + n + ": a field is empty", line: i };
+      var r = f[3].toLowerCase();
+      var fail;
+      if (r === "pass" || r === "passed") fail = false;
+      else if (r === "fail" || r === "failed") fail = true;
+      else return { error: "Line " + n + ": result must be pass or fail", line: i };
+      runs.push({ vals: f.slice(0, 3), keys: f.slice(0, 3).map(fold), fail: fail });
+    }
+    return { runs: runs };
+  }
+
+  // Per factor: group runs by value; a value is clean when its runs are exactly the failing runs.
+  function analyze(runs) {
+    var nf = 0;
+    runs.forEach(function (r) { if (r.fail) nf++; });
+    var np = runs.length - nf;
+    var factors = FACTORS.map(function (name, k) {
+      var groups = new Map();
+      runs.forEach(function (r) {
+        var key = r.keys[k];
+        var g = groups.get(key);
+        if (!g) { g = { key: key, label: r.vals[k], fail: 0, pass: 0 }; groups.set(key, g); }
+        if (r.fail) g.fail++; else g.pass++;
+      });
+      var clean = null;
+      if (nf > 0 && np > 0) {
+        var failKeys = [];
+        groups.forEach(function (g) { if (g.fail > 0) failKeys.push(g); });
+        if (failKeys.length === 1 && failKeys[0].pass === 0) clean = failKeys[0];
+      }
+      return { name: name, groups: Array.from(groups.values()), clean: clean };
+    });
+    return { nf: nf, np: np, total: runs.length, factors: factors };
+  }
+
+  function message(a) {
+    if (a.total === 0) return { text: "No runs yet.", kind: "" };
+    if (a.np === 0) return { text: "All runs fail. Nothing to split.", kind: "" };
+    if (a.nf === 0) return { text: "All runs pass. Nothing to split.", kind: "" };
+    var c = a.factors.filter(function (f) { return f.clean; });
+    if (c.length === 1) {
+      var g = c[0].clean;
+      var n = g.fail + g.pass;
+      var m = a.total - n;
+      return { text: "Cause: " + c[0].name + " " + g.label + " (" + g.fail + "/" + n + " fail, others 0/" + m + ")", kind: "cause" };
+    }
+    if (c.length >= 2) {
+      var A = c[0], B = c[1];
+      var other = null;
+      for (var i = 0; i < B.groups.length; i++) {
+        if (B.groups[i].key !== B.clean.key) { other = B.groups[i]; break; }
+      }
+      var tail = other ? ". Next run: " + A.name + " " + A.clean.label + " with " + B.name + " " + other.label : "";
+      return { text: "Tied: " + A.name + " " + A.clean.label + " and " + B.name + " " + B.clean.label + tail, kind: "tied" };
+    }
+    return { text: "No single value splits these runs.", kind: "" };
+  }
+
+  function chip(label, count) {
+    var s = document.createElement("span");
+    s.className = "chip";
+    s.textContent = count > 1 ? label + " \u00d7" + count : label;
+    return s;
+  }
+
+  function drawBeams(a, kind) {
+    rows.forEach(function (r, k) {
+      if (!a) {
+        r.fail.replaceChildren();
+        r.pass.replaceChildren();
+        r.row.setAttribute("data-state", "off");
+        r.sr.textContent = "";
+        return;
+      }
+      var f = a.factors[k];
+      var fc = [], pc = [];
+      f.groups.forEach(function (g) {
+        if (g.fail) fc.push(chip(g.label, g.fail));
+        if (g.pass) pc.push(chip(g.label, g.pass));
+      });
+      r.fail.replaceChildren.apply(r.fail, fc);
+      r.pass.replaceChildren.apply(r.pass, pc);
+      var state = "lean";
+      if (a.nf === 0 || a.np === 0) state = "off";
+      else if (f.clean) state = kind === "tied" ? "tied" : "cause";
+      r.row.setAttribute("data-state", state);
+      r.sr.textContent = state === "cause" || state === "tied" ? ", level: clean split" : state === "lean" ? ", leans: mixed" : "";
+    });
+  }
+
+  function setResult(text, kind) {
+    resultEl.textContent = text;
+    resultEl.className = kind || "";
+    copyBtn.disabled = !text;
+  }
+
+  function find() {
+    var text = runsEl.value;
+    lastRunText = text;
+    app.classList.remove("stale");
+    var p = parse(text);
+    if (p.error) {
+      errorEl.textContent = p.error;
+      runsEl.setAttribute("aria-invalid", "true");
+      setResult("", "");
+      drawBeams(null);
+      if (document.activeElement === runsEl) selectLine(p.line);
+      return;
+    }
+    errorEl.textContent = "";
+    runsEl.removeAttribute("aria-invalid");
+    var a = analyze(p.runs);
+    var msg = message(a);
+    setResult(msg.text, msg.kind);
+    drawBeams(a.total ? a : null, msg.kind);
+  }
+
+  function selectLine(idx) {
+    var lines = runsEl.value.split("\n");
+    var start = 0;
+    for (var i = 0; i < idx; i++) start += lines[i].length + 1;
+    try { runsEl.setSelectionRange(start, start + lines[idx].length); } catch (e) { /* ignore */ }
+  }
+
+  function copyResult() {
+    var text = resultEl.textContent;
+    if (!text) return;
+    var done = function () {
+      copyBtn.textContent = "Copied";
+      copyStatus.textContent = "Result copied";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.textContent = "Copy"; copyStatus.textContent = ""; }, 1500);
+    };
+    var fallback = function () {
+      try {
+        var t = document.createElement("textarea");
+        t.value = text;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        document.body.removeChild(t);
+        copyBtn.focus();
+        done();
+      } catch (e) { copyStatus.textContent = "Copy failed"; }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  findBtn.addEventListener("click", find);
+  copyBtn.addEventListener("click", copyResult);
+  runsEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); find(); }
+  });
+  runsEl.addEventListener("input", function () {
+    demoEl.hidden = runsEl.value !== SAMPLE;
+    app.classList.toggle("stale", lastRunText !== null && runsEl.value !== lastRunText);
+  });
+
+  runsEl.value = SAMPLE;
+  find();
+})();
+</script>
+</body>
+</html>
