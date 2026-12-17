@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "1769560ecb43b0070370be81f504d695d1450929c9ab5e84d29bee59e1b9cb37",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n- **Seismologist:** One action carries the cover. The names of the hosts below the line are its payload, so db3 and db1 are the only marks under the surface.\n- **Puzzle setter:** Use the smallest case: three hosts and one border. db2 at 1.26.2 sits on the line and stays dry, because equal counts as fixed. db3 at 1.9.0 sits deepest, which a text sort would get wrong.\n- **Hydrologist:** Draw the version as a water level. A red rule at 1.26.2 runs edge to edge. Below it the canvas floods navy. Hosts are placed by numeric version, so depth is the patch gap.\n- **Asteroid workshop tutor:** Recorded method: teach the action through its first useful result. The cover carries the title, one task line, the date and the three host labels. Every other word is cut.\n\n**Lead's choice**\n\n- **Composition:** A full-bleed waterline at y=400 on a 1200×630 canvas. The title sits on dry paper at upper left. Three host markers sit on the right. db2 rests on the surface, db1 sits just below it, and db3 sits deep. A depth gauge with ticks runs along the right edge. One idea fills the cover: the line splits the hosts.\n- **Palette:** Paper #F2EEE6. Navy #0E2A47 is the water and the title ink. Red #BE4D4D is the patch line and its label. Pale #C9D6E2 is used for labels in the water.\n- **Type:** `Cover Headline` at 148px for \"Patch Line\" in navy, readable at 160px wide. `Cover Text` at 30px for the task line, at 22px with wide tracking for the date, and at 22px for the host labels.",
+  "width": 1200,
+  "height": 630
+}

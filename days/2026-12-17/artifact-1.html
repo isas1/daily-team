@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Line</title>
+<style>
+:root{
+  --ink:#16181d;
+  --paper:#faf8f3;
+  --rule:#d6d0c2;
+  --muted:#4f5560;
+  --red:#a4231b;
+  --blue:#1a5fd0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.4 var(--sans);overflow-x:hidden}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 32px}
+h1{font-size:1.25rem;margin:4px 0 2px;letter-spacing:.01em}
+.lede{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+form{margin:0}
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  grid-template-areas:"in" "bar" "list"}
+.in{grid-area:in;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bar{grid-area:bar;position:sticky;top:0;z-index:2;background:var(--paper);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:10px 0;display:flex;gap:10px;align-items:center;min-width:0}
+.listwrap{grid-area:list;min-width:0}
+.lab{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:.9rem}
+.tag{font:600 .7rem/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;
+  border:1px solid var(--muted);color:var(--muted);padding:3px 5px;border-radius:3px}
+.tag[hidden]{display:none}
+textarea,input[type=text]{font:15px/1.45 var(--mono);color:var(--ink);background:#fff;
+  border:1px solid #8a8f98;border-radius:4px;padding:8px 10px;width:100%;max-width:100%}
+textarea{resize:vertical;min-height:7.5em}
+textarea[aria-invalid=true],input[aria-invalid=true]{border-color:var(--red);border-width:2px}
+.row2{display:flex;gap:10px;align-items:flex-end}
+.row2 .field{flex:0 1 11em;display:flex;flex-direction:column;gap:4px;min-width:0}
+button{font:600 15px/1 var(--sans);border-radius:4px;padding:10px 16px;min-height:42px;cursor:pointer}
+#solution-check{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+#solution-copy{background:#fff;color:var(--ink);border:1px solid var(--ink);flex:0 0 auto}
+#solution-copy:disabled{color:#6b7078;border-color:#a3a7ae;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea:focus-visible,input:focus-visible{outline-offset:0}
+#solution-result{flex:1 1 auto;min-width:0;font:600 15px/1.35 var(--mono);overflow-wrap:anywhere}
+#solution-result.err{color:var(--red)}
+#solution-line{list-style:none;margin:0;padding:0;font:15px/1.3 var(--mono)}
+#solution-line li.r{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;
+  border-bottom:1px solid var(--rule)}
+#solution-line li.r span{overflow-wrap:anywhere;min-width:0}
+#solution-line li.b{font-weight:700}
+#solution-line li.f{color:var(--muted)}
+#solution-line li.cut{display:flex;align-items:center;gap:8px;padding:6px 0 4px}
+#solution-line li.cut .v{font-weight:700;font-size:.8rem}
+#solution-line li.cut .ln{flex:1;height:2px;background:var(--ink)}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:.9rem;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1em}
+details a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:760px){
+  .work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;
+    grid-template-areas:"in list" "bar list";align-items:start}
+  .bar{position:static}
+  .listwrap{padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Patch Line</h1>
+  <p class="lede">Find PgBouncer hosts below the fixed version.</p>
+
+  <form id="f" class="work" novalidate>
+    <div class="in">
+      <div class="field">
+        <div class="lab"><label for="solution-hosts">Hosts</label><span class="tag" id="demo-tag">Demo</span></div>
+        <textarea id="solution-hosts" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"
+          aria-describedby="demo-tag" placeholder="db1 1.26.1"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="lab" for="solution-fixed">Fixed in</label>
+          <input type="text" id="solution-fixed" value="1.26.2" inputmode="decimal" spellcheck="false" autocomplete="off">
+        </div>
+        <button type="submit" id="solution-check">Check</button>
+      </div>
+    </div>
+
+    <div class="bar" role="group" aria-label="Result">
+      <output id="solution-result" for="solution-hosts solution-fixed" aria-live="polite"></output>
+      <button type="button" id="solution-copy" disabled>Copy</button>
+    </div>
+
+    <div class="listwrap">
+      <ul id="solution-line" aria-label="Hosts by version"></ul>
+    </div>
+  </form>
+  <span class="sr" id="copy-status" aria-live="polite"></span>
+
+  <details>
+    <summary>Credits</summary>
+    <p>Runs in this page only. No network. Demo rows are sample text. The source gives no affected range, so every version below Fixed in counts.</p>
+    <ul>
+      <li>Seismologist (lead): set the one action. Check gives the hosts below Fixed in; Copy copies exactly that list.</li>
+      <li>Puzzle setter: the border rule. Integer parts compared left to right, equal counts as fixed, Fixed in needs three parts.</li>
+      <li>Hydrologist: hosts sorted by version with one 2px line at Fixed in; raised the short-threshold case behind the check.</li>
+      <li>Asteroid workshop tutor: cut labels to Hosts, Fixed in, Check, Copy; wrote the empty and error lines.</li>
+    </ul>
+    <p>Source: <a href="https://www.pgbouncer.org/changelog.html" rel="noopener noreferrer">PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'</a></p>
+  </details>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DEMO = "db1 1.26.1\ndb2 1.26.2\ndb3 1.9.0";
+  var K_HOSTS = "patchline.hosts", K_FIXED = "patchline.fixed";
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("f"), hosts = $("solution-hosts"), fixed = $("solution-fixed");
+  var result = $("solution-result"), copyBtn = $("solution-copy"), list = $("solution-line");
+  var tag = $("demo-tag"), copyStatus = $("copy-status");
+  var belowHosts = [];
+  var copyTimer = 0;
+
+  function load(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+  function save(){
+    try {
+      window.localStorage.setItem(K_HOSTS, hosts.value);
+      window.localStorage.setItem(K_FIXED, fixed.value);
+    } catch(e){}
+  }
+
+  function parts(s){ return s.split(".").map(function(p){ return parseInt(p, 10); }); }
+  function cmp(a, b){
+    var n = Math.max(a.length, b.length);
+    for (var i = 0; i < n; i++){
+      var x = a[i] || 0, y = b[i] || 0;
+      if (x !== y) return x < y ? -1 : 1;
+    }
+    return 0;
+  }
+
+  function clearList(){ while (list.firstChild) list.removeChild(list.firstChild); }
+  function setResult(text, isErr){
+    result.textContent = text;
+    result.classList.toggle("err", !!isErr);
+  }
+  function updateTag(){ tag.hidden = hosts.value.trim() !== DEMO; }
+
+  function row(r, isBelow){
+    var li = document.createElement("li");
+    li.className = "r " + (isBelow ? "b" : "f");
+    var h = document.createElement("span"); h.textContent = r.host;
+    var v = document.createElement("span"); v.textContent = r.ver;
+    li.appendChild(h); li.appendChild(v);
+    return li;
+  }
+  function cut(fx){
+    var li = document.createElement("li");
+    li.className = "cut";
+    li.setAttribute("role", "separator");
+    li.setAttribute("aria-label", "Fixed in " + fx);
+    var v = document.createElement("span"); v.className = "v"; v.textContent = fx;
+    var ln = document.createElement("span"); ln.className = "ln";
+    li.appendChild(v); li.appendChild(ln);
+    return li;
+  }
+
+  function check(){
+    save();
+    clearList();
+    belowHosts = [];
+    copyBtn.disabled = true;
+    hosts.removeAttribute("aria-invalid");
+    fixed.removeAttribute("aria-invalid");
+
+    var fx = fixed.value.trim();
+    if (!/^\d+\.\d+\.\d+$/.test(fx)){
+      fixed.setAttribute("aria-invalid", "true");
+      setResult("Fixed in needs three numbers, like 1.26.2", true);
+      return;
+    }
+
+    var lines = hosts.value.split(/\r?\n/);
+    var rows = [];
+    for (var i = 0; i < lines.length; i++){
+      var t = lines[i].trim();
+      if (!t) continue;
+      var tok = t.split(/\s+/)[0];
+      var host = tok.replace(/[:,;=]+$/, "") || tok;
+      var m = t.slice(tok.length).match(/\d+(?:\.\d+)*/);
+      if (!m){
+        hosts.setAttribute("aria-invalid", "true");
+        setResult("Line " + (i + 1) + ": no version for " + host, true);
+        return;
+      }
+      rows.push({ host: host, ver: m[0], p: parts(m[0]), i: i });
+    }
+
+    if (!rows.length){
+      setResult("Paste one host and version per line.", false);
+      return;
+    }
+
+    rows.sort(function(a, b){ return cmp(a.p, b.p) || (a.i - b.i); });
+    var fp = parts(fx);
+    var below = rows.filter(function(r){ return cmp(r.p, fp) < 0; });
+    belowHosts = below.map(function(r){ return r.host; });
+
+    setResult(below.length
+      ? below.length + " of " + rows.length + " below " + fx + ": " + belowHosts.join(", ")
+      : "0 of " + rows.length + " below " + fx, false);
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function(r, idx){
+      if (idx === below.length) frag.appendChild(cut(fx));
+      frag.appendChild(row(r, idx < below.length));
+    });
+    if (below.length === rows.length) frag.appendChild(cut(fx));
+    list.appendChild(frag);
+    copyBtn.disabled = below.length === 0;
+  }
+
+  function flash(text){
+    copyBtn.textContent = text;
+    copyStatus.textContent = text;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){ copyBtn.textContent = "Copy"; copyStatus.textContent = ""; }, 1500);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    return ok;
+  }
+  function doCopy(){
+    if (!belowHosts.length) return;
+    var text = belowHosts.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash("Copied"); },
+        function(){ flash(fallbackCopy(text) ? "Copied" : "Copy failed"); });
+    } else {
+      flash(fallbackCopy(text) ? "Copied" : "Copy failed");
+    }
+  }
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); check(); });
+  copyBtn.addEventListener("click", doCopy);
+  hosts.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); check(); }
+  });
+  hosts.addEventListener("input", function(){ updateTag(); save(); });
+  fixed.addEventListener("input", save);
+
+  var sh = load(K_HOSTS), sf = load(K_FIXED);
+  hosts.value = sh === null ? DEMO : sh;
+  fixed.value = sf === null || sf === "" ? "1.26.2" : sf;
+  updateTag();
+  check();
+})();
+</script>
+</body>
+</html>

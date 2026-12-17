@@ -1,6 +1,300 @@
 {
   "items": [
     {
+      "id": "2c7b7b58e6f4c7a468844177",
+      "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
+      "url": "https://news.ycombinator.com/item?id=50933620",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-17T10:19:50.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "3d390c18efc3bce349c0f73b",
+      "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-17T09:18:12.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2a1788c4296b0e2193212890",
+      "title": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'",
+      "url": "https://www.pgbouncer.org/changelog.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-17T01:12:08.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0a572194eb253719e37e54bb",
+      "title": "Linux privilege escalation on every kernel from v4.20",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-17T00:04:32.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "3aa32745f514d339e8cbe0d1",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Autonomous Hacking Agent for Red Team"
+    },
+    {
+      "id": "189022a96c1fc5743bdab1f8",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls"
+    },
+    {
+      "id": "cfe6b1639c3c3094f26f16ce",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry."
+    },
+    {
+      "id": "a44c7aa65560264887f0616e",
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
+    },
+    {
+      "id": "0241e600b90d751edb67d0e4",
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
+    },
+    {
+      "id": "5fce3c914fe93bcccb01419f",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk."
+    },
+    {
+      "id": "f36df30631aaa417fb68a4d6",
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "OpenAI Plugins"
+    },
+    {
+      "id": "006c7eeb54ff362fa127f3f1",
+      "title": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+    },
+    {
+      "id": "223708bc50ca802e2db5a68d",
+      "title": "KKKKhazix/khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents"
+    },
+    {
+      "id": "beef7674765325310c6f5556",
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "from vibe coding to agentic engineering - practice makes claude perfect"
+    },
+    {
+      "id": "ec2b8bd43eefd65f9cb1366e",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "The agent that grows with you"
+    },
+    {
+      "id": "9808a458e52f9d0badb2ace3",
+      "title": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Local inference engine optimized for NVIDIA Blackwell"
+    },
+    {
+      "id": "29dc868a13d9ac7a36942b92",
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Hindsight: Agent Memory That Learns"
+    },
+    {
+      "id": "8ca8ef399e3a6d5d942c97cf",
+      "title": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools."
+    },
+    {
+      "id": "38c3408d933af173aa2e031c",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-17T00:00:00.000Z",
+      "observed": true,
+      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+    },
+    {
+      "id": "2934b9bf608131d3178ca5ff",
+      "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "url": "https://news.ycombinator.com/item?id=50927980",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T23:44:46.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "c81a3d17ff63a6c8a387b618",
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T23:02:25.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "113fa313f9bdecc1cbb6f899",
+      "title": "Windscribe Is Leaving Canada",
+      "url": "https://windscribe.com/blog/windscribe-is-leaving-canada/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T22:05:48.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "82c960500bae17b2a702daf8",
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T20:07:25.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "27e88fcdd4c756038bd3fc06",
+      "title": "Own Your Phone",
+      "url": "https://www.ownyourphone.org/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T19:58:25.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "c8c26da0c20664a3d7739f28",
+      "title": "Upcoming Critical PHP Security Release",
+      "url": "https://www.php.net/archive/2026.php",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T19:56:01.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8c3e034efc42cc5f0e7c5b42",
+      "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+      "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T19:19:40.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "ce029cb48018689ee67ea2a4",
+      "title": "The end of Anna's Archive",
+      "url": "https://annas-archive.gl/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T18:58:40.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "bae759d1b1362378c868b122",
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T18:45:47.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "76b5e6c25a21ec2bba334e20",
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T16:23:17.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "d753bf71acade8032ea4cd60",
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/saadkamal/opensky",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T15:19:06.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "1f799485aff43d4969e24734",
+      "title": "Micron and Apple expand partnership with American-made memory",
+      "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-16T14:29:14.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "186008b2d11dcc3e3b521029",
       "title": "Can AI Models Think Creatively? Scientists Fed Them Fake Universes to Find Out",
       "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
@@ -37,56 +331,6 @@
       "summary": "Comments"
     },
     {
-      "id": "cfe6b1639c3c3094f26f16ce",
-      "title": "mksglu/context-mode",
-      "url": "https://github.com/mksglu/context-mode",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry."
-    },
-    {
-      "id": "3aa32745f514d339e8cbe0d1",
-      "title": "BitterSecurity/Decepticon",
-      "url": "https://github.com/BitterSecurity/Decepticon",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Autonomous Hacking Agent for Red Team"
-    },
-    {
-      "id": "0241e600b90d751edb67d0e4",
-      "title": "magnitudedev/magnitude",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
-    },
-    {
-      "id": "a44c7aa65560264887f0616e",
-      "title": "langbot-app/LangBot",
-      "url": "https://github.com/langbot-app/LangBot",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
-    },
-    {
-      "id": "5fce3c914fe93bcccb01419f",
-      "title": "koala73/worldmonitor",
-      "url": "https://github.com/koala73/worldmonitor",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk."
-    },
-    {
       "id": "b823134c94ac4798ae9f25ad",
       "title": "PurpleDoubleD/locally-uncensored",
       "url": "https://github.com/PurpleDoubleD/locally-uncensored",
@@ -117,26 +361,6 @@
       "summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
     },
     {
-      "id": "9808a458e52f9d0badb2ace3",
-      "title": "jesdga95/basalt",
-      "url": "https://github.com/jesdga95/basalt",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Local inference engine optimized for NVIDIA Blackwell"
-    },
-    {
-      "id": "29dc868a13d9ac7a36942b92",
-      "title": "hindsightai/hindsight",
-      "url": "https://github.com/hindsightai/hindsight",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Hindsight: Agent Memory That Learns"
-    },
-    {
       "id": "1970f2aab6a882fb2b18d8e3",
       "title": "unslothai/unsloth",
       "url": "https://github.com/unslothai/unsloth",
@@ -147,26 +371,6 @@
       "summary": "Local UI to run and train LLMs and diffusion models fast. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
     },
     {
-      "id": "8ca8ef399e3a6d5d942c97cf",
-      "title": "forcedotcom/sf-skills",
-      "url": "https://github.com/forcedotcom/sf-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools."
-    },
-    {
-      "id": "ec2b8bd43eefd65f9cb1366e",
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "The agent that grows with you"
-    },
-    {
       "id": "3f4ec7b96adb2bfc05e9811e",
       "title": "flectar/mail",
       "url": "https://github.com/flectar/mail",
@@ -175,16 +379,6 @@
       "published": "2026-12-16T00:00:00.000Z",
       "observed": true,
       "summary": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle."
-    },
-    {
-      "id": "38c3408d933af173aa2e031c",
-      "title": "DietrichGebert/ponytail",
-      "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-16T00:00:00.000Z",
-      "observed": true,
-      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
     },
     {
       "id": "89be4e220d9f6acb170fc63b",
@@ -349,6 +543,24 @@
       "sourceId": "smashing",
       "published": "2026-12-15T10:00:00.000Z",
       "summary": "A mobile app can behave differently depending on the device, OS version, or network conditions. Here are the most common mobile app debugging challenges, along with best practices and tools for finding and fixing bugs on real Android and iOS devices before they affect users."
+    },
+    {
+      "id": "cd2a8b9a13476cde76060d98",
+      "title": "Bach and the Musical Möbius Strip",
+      "url": "https://plus.maths.org/topology-music-m-bius-strip",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-15T07:01:50.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "0ef50927254c66b427cb6ae0",
+      "title": "FreeBSD 15.2",
+      "url": "https://www.freebsd.org/releases/15.2R/relnotes/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-15T04:20:48.000Z",
+      "summary": "Comments"
     },
     {
       "id": "9647b08a450e2820321356b1",
@@ -625,6 +837,15 @@
       "summary": "Comments"
     },
     {
+      "id": "66a7447e9d8bc4a3e0cf678a",
+      "title": "2027 is prime year",
+      "url": "https://community.wolfram.com/t/2027-is-prime-year/28811",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-13T15:43:51.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "60426da06f1ff86ec61ca16a",
       "title": "First steps on a new server",
       "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
@@ -704,232 +925,12 @@
       "sourceId": "hacker-news",
       "published": "2026-12-13T04:08:35.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "5ee6f9a3bff2abff2a0a02ea",
-      "title": "Infisical/infisical",
-      "url": "https://github.com/Infisical/infisical",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-13T00:00:00.000Z",
-      "observed": true,
-      "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
-    },
-    {
-      "id": "3113b966f9473d7b65b64535",
-      "title": "jackwener/OpenCLI",
-      "url": "https://github.com/jackwener/OpenCLI",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-13T00:00:00.000Z",
-      "observed": true,
-      "summary": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives."
-    },
-    {
-      "id": "f9df08c201fdc4c723f480f6",
-      "title": "VoltAgent/awesome-design-md",
-      "url": "https://github.com/VoltAgent/awesome-design-md",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-13T00:00:00.000Z",
-      "observed": true,
-      "summary": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
-    },
-    {
-      "id": "0bcb55082c56199e9008b963",
-      "title": "jundot/omlx",
-      "url": "https://github.com/jundot/omlx",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-13T00:00:00.000Z",
-      "observed": true,
-      "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar"
-    },
-    {
-      "id": "8f78800b28d496edc791e25d",
-      "title": "Historic England's Vanishing Archive",
-      "url": "https://www.sarsen.org/2026/09/historic-englands-photos-didnt-vanish.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T23:22:19.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3e80f8f72468b1861424d22d",
-      "title": "I found re-used images in Alzheimer's papers",
-      "url": "https://science.caseyhandmer.com/alzheimers/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T21:44:48.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1dd8ffe7dda5de2be5a671e7",
-      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T21:18:38.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "49edc8f31fb7a0d92d58798d",
-      "title": "Is your son giving his computer an allowance?",
-      "url": "https://dennis.text-incubation.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T20:15:32.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b956ff876f1bc3cb95f15ee4",
-      "title": "Deconstructing Creativity [pdf]",
-      "url": "https://repository.essex.ac.uk/1280/1/Deconstructing_Creativity.pdf",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T20:03:57.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "02592788b837243f28ca0db8",
-      "title": "The abc conjecture [pdf]",
-      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T18:11:14.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "92166f5e6b0d0983ad797ce5",
-      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T17:42:47.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1c17f50e626d680d6b92f218",
-      "title": "Critical security update in Home Assistant 2026.12.2",
-      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T17:04:55.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "072f3c385730ead7fb311728",
-      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
-      "url": "https://github.com/McFredward/TableTop-Beamer",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T17:02:50.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "cc6b1f1e8769ba95b5af5d37",
-      "title": "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
-      "url": "https://ieeexplore.ieee.org/document/11839121",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T16:39:56.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fd34f8bfe9f278476991ccbe",
-      "title": "Where we live, and where we don't",
-      "url": "https://wherewelive.bogachev.fr/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T15:10:30.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "beac06150c5c0f1df77222f6",
-      "title": "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
-      "url": "https://github.com/dadanobel/ptolemy",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T14:46:13.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c246c7b30bfd0ae13334e04f",
-      "title": "Ask HN: What are your favorite niche books?",
-      "url": "https://news.ycombinator.com/item?id=50865757",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T14:19:14.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "50222d37d081c85f3bf8e6d4",
-      "title": "Show HN: No Slop UI",
-      "url": "https://no-slop-ui.dev/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T12:34:40.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1044326e96f968460e486fa1",
-      "title": "Show HN: Building a peer to peer \"internet\"",
-      "url": "https://github.com/plainprince/pwb",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T10:35:10.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "f72c2d7ae4d6803ad52143e4",
-      "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
-      "url": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T06:23:05.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3162cb18ba14548e4b1cd153",
-      "title": "Search smuggling: AI rigs its research to prove its point",
-      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T06:09:21.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fd44141e8a6956098f3cc30b",
-      "title": "Notes on the TRACE Act",
-      "url": "https://neilmacintyre.com/posts/trace-act/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T05:16:54.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "0f864c9067380a3135eb96bb",
-      "title": "Acorn Computers co-founder Chris Curry dies aged 80",
-      "url": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T01:44:48.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3816aedf3847929c4d7b451a",
-      "title": "How Diplomats See the World",
-      "url": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-12T01:09:04.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-16",
-    "hacker-news": "2026-12-16",
-    "github-trending": "2026-12-16",
+    "smashing": "2026-12-17",
+    "hacker-news": "2026-12-17",
+    "github-trending": "2026-12-17",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
