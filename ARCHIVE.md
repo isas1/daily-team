@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 73 days recorded.
+Every daily team and the asset it made, newest first. 74 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-18](days/2026-12-18/) | True Square | <a href="days/2026-12-18/"><img src="days/2026-12-18/cover.png" alt="True Square" width="160"></a> [asset](days/2026-12-18/artifact-1.html) |
 | [2026-12-17](days/2026-12-17/) | Patch Line | <a href="days/2026-12-17/"><img src="days/2026-12-17/cover.png" alt="Patch Line" width="160"></a> [asset](days/2026-12-17/artifact-1.html) |
 | [2026-12-16](days/2026-12-16/) | Clean Split | <a href="days/2026-12-16/"><img src="days/2026-12-16/cover.png" alt="Clean Split" width="160"></a> [asset](days/2026-12-16/artifact-1.html) |
 | [2026-12-15](days/2026-12-15/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |

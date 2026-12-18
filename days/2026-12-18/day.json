@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-18",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-18\nSeason: 2026-11-09\n\n1. Systems ecologist [new]\n   Method: Set every control to its extreme and check the result still makes sense. [new]\n   Stance: Insists it must be beautiful.\n   Temperament: Asks what a stranger would expect next.\n2. Optical technician\n   Method: Explain the project in three captions, then cut the one nobody needs. [new]\n   Stance: Breaks the frame.\n   Temperament: Asks the quietest member to try it first.\n3. Letter cutter\n   Method: Start from one surprising observation and design toward it. [new]\n   Stance: Speaks for the one who finds it.\n   Temperament: Builds a rough version rather than discuss it.\n4. Silver heron (creature; invented) [guest]\n   Method: Move only the part that helps someone see the change.\n   Stance: Wants it to last.\n   Temperament: Asks for the simplest case before the general one.\n\nConstraint: Every selected item has a non-color state marker.\nTask: Download button: a button for a file panel that shows preparation, completion and a repeat action in a local demo.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "30cb4daaa8745ace376ee14caed2e332a2a32332bb30b71351e9e4531f9522e0",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "reddit-1wn8svu"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "Type the scale you printed at and what the test square measured, and get the exact scale to print at next.",
+  "concept": "True Square",
+  "plan": "# True Square\n\n## Source\n\nThe source is reviewed brief `reddit-1wn8svu` from r/SewingForBeginners, reviewed 2026-11-19. None of the live feed items describes a concrete problem a person has. The Smashing accessibility article is a general essay. The GitHub and HN items are releases or showcases with no problem stated in the saved text. The reviewed brief does state a problem:\n\n- **Problem:** a printed sewing pattern came out larger than intended.\n- **Workaround:** print at actual size, measure the test square, adjust the scale and reprint.\n- **Gap:** no exact scale is calculated from the measured and intended lengths, and there is no single calibration page.\n\n**Difference from recent projects.** Tape Map (2026-12-04) chose which tiled pages to print and which tiles join. True Square handles print scale, which Tape Map does not touch. Shift or Scale (2026-12-02) computed a ratio for subtitle timing. This project computes a ratio for physical length and adds a unit-mismatch check. The name, problem and mechanism are new.\n\n## Directions\n\n**1. True Square (chosen)**\n- **Who:** a home sewer.\n- **Moment:** just after printing the first page and measuring the test square with a ruler.\n- **First action:** type the scale they printed at, the intended square size and the measured size, then press Check.\n- **After:** they see one whole-percent scale to type into the print dialog, two nested squares showing the gap, and a Copy button. A Print test page button prints a single page with a 4 in square and a 10 cm square, so the next try costs one sheet.\n\n**2. Two Axis**\n- **Who:** the same sewer, after one correction still looks wrong in one direction.\n- **First action:** type the measured width and height separately.\n- **After:** they see an X scale, a Y scale and a flag when the two differ by more than 1%.\n- **Rejected:** most print dialogs take one scale, so a second number has nowhere to go. It also doubles the inputs for the common case.\n\n**3. Rescale File**\n- **Who:** a sewer who wants a corrected PDF to keep.\n- **First action:** load the pattern PDF and type the measured size.\n- **After:** they get a rewritten PDF with the page scale applied, ready to download.\n- **Rejected:** parsing arbitrary pattern PDFs in one offline page with no library is fragile. The print dialog scale reaches the same paper result.\n\n## Rule\n\n`craft.rule` comes from the Systems ecologist: set every control to its extreme and check the result still makes sense.\n\n- Any measured/intended ratio outside 0.80–1.25 never becomes a scale. It changes the state to Check instead of Fix.\n- If the ratio is within 2% of 2.54 or 1/2.54, the message names the unit mix-up.\n\n**Surprising result:** a centimetre reading typed against an inch square does not return a 39% scale. It returns a sentence saying the number looks like centimetres. Without the rule, the tool would print a confident wrong scale and cost a full reprint.\n\n## Pitch\n\n**Systems ecologist:** Push it. Measured zero, measured ten times the square. A calculator that says print at 39% is lying politely. Refuse anything a printer would never be off by. And the two squares, one dashed inside one solid, should be the whole picture.\n\n**Optical technician:** Three captions. Print the test page. Measure the square. Print at this number. The middle one the person already knows, so cut it. The screen is the frame. The real proof is the sheet of paper, and the page has to break out onto it.\n\n**Letter cutter:** One eighth of an inch over four is three percent. On a forty-inch skirt panel, that is over an inch of ease you did not ask for. Design toward that eighth: a field that takes 4.125 without fuss and a result you can type straight into a dialog.\n\n**Silver heron:** One square, one ruler reading. Only the measured outline moves. The rest stays still so the change is the thing you see. Keep the last scale used, so the second try starts from where the first one left off.\n\n## Clash\n\n**Optical technician:** Heron, you have not said much. You try it first.\n\n**Silver heron:** Printed at 100. Square should be 4 inches. Measured 4.125. Check. It says print at 97%. The solid outline sits just outside the dashed one.\n\n**Letter cutter:** Now the second round. She prints at 97%, measures a hair over, and types Printed at 100 because that is what the box said yesterday. The math compounds from the wrong base.\n\n**Systems ecologist:** The range check cannot catch that one. It is a small number either way.\n\n**Silver heron:** Then the field must remember. After Copy, the next visit starts with Printed at 97.\n\n**Letter cutter:** And the label says \"Printed at\", not \"Scale\". It asks what she did, not what she wants.\n\n**Systems ecologist:** Fine. And the extremes still hold. If she types a centimetre reading against an inch square, she gets a sentence, not a scale.\n\n**Optical technician:** One sentence under the field, in words. \"Check\" plus the reason. No color alone.\n\n## Decision\n\nType the scale you printed at and what the test square measured, and get the exact scale to print at next.\n\nConcept: True Square\n\n**Contributions:**\n- **Systems ecologist:** the 0.80–1.25 range gate and the 2.54 unit detector, plus the nested-square diagram.\n- **Optical technician:** cut the screen copy to about 30 words, and wrote the print-only calibration page that leaves the frame.\n- **Letter cutter:** the \"Printed at\" label, decimal-friendly fields, and a result line phrased as the exact dialog entry.\n- **Silver heron:** the single-square simplest case, the rule that only the measured outline moves, and localStorage for the last scale used.\n\nEvery state carries a word marker (Fix, OK or Check) and a line style (dashed for intended, solid for measured). None relies on color alone.\n\n## Build notes\n\n1. **Form and calculation.** Build one form:\n   - `solution-current` (number, Printed at %)\n   - `solution-unit` (select: in, cm)\n   - `solution-intended` (number)\n   - `solution-measured` (number)\n   - `solution-check` (button)\n\n   Compute `round(current × intended / measured)`.\n   - A result equal to current gives \"OK: keep N%\".\n   - Any other result gives \"Fix: print at N% (was C%)\" in `solution-result`.\n   - Ratios outside 0.80–1.25 or blank fields write a Check message to `solution-error` (`role=alert`) and empty the result.\n\n   First case: from a fresh page, fill Printed at 100, choose in, fill 4, fill 4.125, press Check. Expect `solution-result` to read \"Fix: print at 97% (was 100%)\".\n\n2. **Diagram, copy and memory.**\n   - Draw an inline SVG with a dashed intended square and a solid measured square, scaled to the ratio and labeled Should and Measured.\n   - `solution-copy` copies \"Print at N%\".\n   - On Copy, save N to localStorage and prefill `solution-current` from it on load.\n\n3. **Print page.**\n   - `solution-print` calls `window.print()`.\n   - An `@media print` sheet hides the form and shows a 4in × 4in square and a 10cm × 10cm square in CSS physical units, with the line \"Print at 100%, Actual size\".\n   - Check the layout in light and dark modes and at 320px width.\n\n```json\n{\"schemaVersion\":1,\"name\":\"True Square\",\"audience\":\"Home sewers printing PDF patterns at home\",\"problem\":\"A printed pattern came out larger than intended, and after the actual-size test square is still off there is no exact scale from measured and intended lengths and no single page to test before reprinting\",\"interaction\":\"Type Printed at %, choose in or cm, type the intended and measured test square, press Check, press Copy or Print test page\",\"outcome\":\"One whole-percent scale to enter in the print dialog, nested squares showing the gap, a copyable line and a one-page calibration sheet\",\"recovery\":\"Out-of-range or unit-mismatched readings show a Check sentence under the fields instead of a scale; editing the reading and pressing Check replaces it with a Fix or OK line\",\"mechanism\":\"New scale = round(printed at × intended / measured). Equal to current gives OK; otherwise Fix. Ratios outside 0.80–1.25 give Check, and ratios within 2% of 2.54 or 1/2.54 name a cm/in mix-up. The last copied scale persists in localStorage\",\"difference\":\"Usual approach: print at actual size, measure, guess a new printer scale and reprint. True Square gives the exact scale from the scale actually used in one step, and flags unit mix-ups before a sheet is wasted\",\"whyNow\":\"One reviewed Reddit brief dated 2026-11-19 describes the oversize print and the reprint workaround. It shows one report, not measured demand\",\"sourceIds\":[\"reddit-1wn8svu\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Print at actual size, check the test square with a ruler, then adjust printer scale and print again if needed\",\"gap\":\"When the measured square is still off, nothing calculates the exact scale from measured and intended lengths, and there is no single calibration page to print first\",\"improvement\":\"Replaces guess-and-reprint with one typed reading that returns the exact whole-percent scale from the scale used; a cm reading against an inch square gets a message instead of a wrong scale and reprint\"},\"craft\":{\"rule\":\"Systems ecologist, set every control to its extreme: ratios outside 0.80–1.25 never become a scale and switch state to Check; within 2% of 2.54 the message names the cm/in mix-up, so a 39% scale is refused\",\"design\":\"Surface: dashed intended square in a solid measured square, ratio-scaled, labeled Should/Measured. Phone: Printed at, unit, Square, Measured, Check, result+Copy pinned, squares, Print test page. Mono figures, sans labels, ink on paper, red error, blue focus. ~30 words. No motion\",\"trial\":{\"start\":\"Fresh page, sewer with a 4 in test square printed at 100%\",\"action\":\"Printed at 100, unit in, Square 4, Measured 4.125, press Check\",\"result\":\"Fix: print at 97% (was 100%), solid outline just outside dashed\",\"mistake\":\"Measures in cm and types 10.5 with unit in\",\"recovery\":\"Check sentence says 10.5 looks like cm; retyping 4.125 and pressing Check clears it and shows the 97% Fix line\"}},\"alternatives\":[{\"name\":\"True Square\",\"need\":\"Exact print scale after a failed test square\",\"mechanism\":\"Ratio from the scale used, a range gate and a unit detector\",\"action\":\"Type the scale used and the measured square, press Check\",\"result\":\"Whole-percent scale to print at, nested squares, Copy, test page\",\"rejection\":\"Selected: one reading gives the dialog number, and a unit slip gets a message instead of a wasted reprint\"},{\"name\":\"Two Axis\",\"need\":\"Printer stretches one direction more than the other\",\"mechanism\":\"Separate X and Y ratios with a flag when they differ by more than 1%\",\"action\":\"Type the measured width and height of the square\",\"result\":\"X and Y scales plus an uneven-print flag\",\"rejection\":\"Most print dialogs accept one scale, and it doubles the inputs for the common case\"},{\"name\":\"Rescale File\",\"need\":\"A corrected pattern file to keep\",\"mechanism\":\"Rewrites PDF page scale offline and downloads the file\",\"action\":\"Load the pattern PDF and type the measured size\",\"result\":\"Downloaded PDF with scale applied\",\"rejection\":\"Parsing arbitrary PDFs in one offline page is fragile; the dialog scale gives the same paper result\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-current\",\"value\":\"100\"},{\"action\":\"select\",\"target\":\"solution-unit\",\"value\":\"in\"},{\"action\":\"fill\",\"target\":\"solution-intended\",\"value\":\"4\"},{\"action\":\"fill\",\"target\":\"solution-measured\",\"value\":\"4.125\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Fix: print at 97% (was 100%)\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-current\",\"value\":\"100\"},{\"action\":\"select\",\"target\":\"solution-unit\",\"value\":\"cm\"},{\"action\":\"fill\",\"target\":\"solution-intended\",\"value\":\"10\"},{\"action\":\"fill\",\"target\":\"solution-measured\",\"value\":\"10.03\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"OK: keep 100%\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-current\",\"value\":\"100\"},{\"action\":\"select\",\"target\":\"solution-unit\",\"value\":\"in\"},{\"action\":\"fill\",\"target\":\"solution-intended\",\"value\":\"4\"},{\"action\":\"fill\",\"target\":\"solution-measured\",\"value\":\"10.2\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Check units: 10.2 looks like cm, not in\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-measured\",\"value\":\"4.0625\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Fix: print at 98% (was 100%)\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "f2698ecba105d6073485b717681930b806a66e46227f73109682b4d24d74e034",
+      "solutionCheck": {
+        "artifactHash": "f2698ecba105d6073485b717681930b806a66e46227f73109682b4d24d74e034",
+        "casesHash": "d0c16175138def6fbbe22eb9f355c03db5b0644347bb18d430caa8bf0eee8ec7",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "True Square",
+    "audience": "Home sewers printing PDF patterns at home",
+    "problem": "A printed pattern came out larger than intended, and after the actual-size test square is still off there is no exact scale from measured and intended lengths and no single page to test before reprinting",
+    "interaction": "Type Printed at %, choose in or cm, type the intended and measured test square, press Check, press Copy or Print test page",
+    "outcome": "One whole-percent scale to enter in the print dialog, nested squares showing the gap, a copyable line and a one-page calibration sheet",
+    "recovery": "Out-of-range or unit-mismatched readings show a Check sentence under the fields instead of a scale; editing the reading and pressing Check replaces it with a Fix or OK line",
+    "mechanism": "New scale = round(printed at × intended / measured). Equal to current gives OK; otherwise Fix. Ratios outside 0.80–1.25 give Check, and ratios within 2% of 2.54 or 1/2.54 name a cm/in mix-up. The last copied scale persists in localStorage",
+    "difference": "Usual approach: print at actual size, measure, guess a new printer scale and reprint. True Square gives the exact scale from the scale actually used in one step, and flags unit mix-ups before a sheet is wasted",
+    "whyNow": "One reviewed Reddit brief dated 2026-11-19 describes the oversize print and the reprint workaround. It shows one report, not measured demand",
+    "sourceIds": [
+      "reddit-1wn8svu"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Print at actual size, check the test square with a ruler, then adjust printer scale and print again if needed",
+      "gap": "When the measured square is still off, nothing calculates the exact scale from measured and intended lengths, and there is no single calibration page to print first",
+      "improvement": "Replaces guess-and-reprint with one typed reading that returns the exact whole-percent scale from the scale used; a cm reading against an inch square gets a message instead of a wrong scale and reprint"
+    },
+    "craft": {
+      "rule": "Systems ecologist, set every control to its extreme: ratios outside 0.80–1.25 never become a scale and switch state to Check; within 2% of 2.54 the message names the cm/in mix-up, so a 39% scale is refused",
+      "design": "Surface: dashed intended square in a solid measured square, ratio-scaled, labeled Should/Measured. Phone: Printed at, unit, Square, Measured, Check, result+Copy pinned, squares, Print test page. Mono figures, sans labels, ink on paper, red error, blue focus. ~30 words. No motion",
+      "trial": {
+        "start": "Fresh page, sewer with a 4 in test square printed at 100%",
+        "action": "Printed at 100, unit in, Square 4, Measured 4.125, press Check",
+        "result": "Fix: print at 97% (was 100%), solid outline just outside dashed",
+        "mistake": "Measures in cm and types 10.5 with unit in",
+        "recovery": "Check sentence says 10.5 looks like cm; retyping 4.125 and pressing Check clears it and shows the 97% Fix line"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "True Square",
+        "need": "Exact print scale after a failed test square",
+        "mechanism": "Ratio from the scale used, a range gate and a unit detector",
+        "action": "Type the scale used and the measured square, press Check",
+        "result": "Whole-percent scale to print at, nested squares, Copy, test page",
+        "rejection": "Selected: one reading gives the dialog number, and a unit slip gets a message instead of a wasted reprint"
+      },
+      {
+        "name": "Two Axis",
+        "need": "Printer stretches one direction more than the other",
+        "mechanism": "Separate X and Y ratios with a flag when they differ by more than 1%",
+        "action": "Type the measured width and height of the square",
+        "result": "X and Y scales plus an uneven-print flag",
+        "rejection": "Most print dialogs accept one scale, and it doubles the inputs for the common case"
+      },
+      {
+        "name": "Rescale File",
+        "need": "A corrected pattern file to keep",
+        "mechanism": "Rewrites PDF page scale offline and downloads the file",
+        "action": "Load the pattern PDF and type the measured size",
+        "result": "Downloaded PDF with scale applied",
+        "rejection": "Parsing arbitrary PDFs in one offline page is fragile; the dialog scale gives the same paper result"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-current",
+            "value": "100"
+          },
+          {
+            "action": "select",
+            "target": "solution-unit",
+            "value": "in"
+          },
+          {
+            "action": "fill",
+            "target": "solution-intended",
+            "value": "4"
+          },
+          {
+            "action": "fill",
+            "target": "solution-measured",
+            "value": "4.125"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Fix: print at 97% (was 100%)"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-current",
+            "value": "100"
+          },
+          {
+            "action": "select",
+            "target": "solution-unit",
+            "value": "cm"
+          },
+          {
+            "action": "fill",
+            "target": "solution-intended",
+            "value": "10"
+          },
+          {
+            "action": "fill",
+            "target": "solution-measured",
+            "value": "10.03"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "OK: keep 100%"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-current",
+            "value": "100"
+          },
+          {
+            "action": "select",
+            "target": "solution-unit",
+            "value": "in"
+          },
+          {
+            "action": "fill",
+            "target": "solution-intended",
+            "value": "4"
+          },
+          {
+            "action": "fill",
+            "target": "solution-measured",
+            "value": "10.2"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Check units: 10.2 looks like cm, not in"
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-measured",
+            "value": "4.0625"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Fix: print at 98% (was 100%)"
+        }
+      }
+    ]
+  },
+  "completed": true
+}

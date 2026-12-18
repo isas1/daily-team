@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Square</title>
+<style>
+:root{
+  --paper:#fbfaf6; --ink:#1d1d1b; --muted:#55524b; --line:#8a867c;
+  --card:#ffffff; --err:#b3261e; --focus:#1a5fd0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#161614;--ink:#f2f0ea;--muted:#c2beb4;--line:#8f8b82;--card:#201f1c;--err:#ff8a80;--focus:#8ab4ff;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.4}
+body{overflow-x:hidden}
+.app{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.lede{margin:0 0 14px;color:var(--muted)}
+.work{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:720px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+label{font-weight:600;font-size:.95rem}
+.box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);min-width:0}
+.box input,.box select{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);font:16px/1.2 var(--mono);padding:10px}
+.box select{font-family:var(--sans);font-size:16px;padding:10px 6px}
+.box .sfx{padding:0 10px 0 0;color:var(--muted);font-family:var(--mono)}
+.box:focus-within{border-color:var(--ink)}
+input[aria-invalid="true"]{text-decoration:underline wavy var(--err)}
+.box:has(input[aria-invalid="true"]){border:2px solid var(--err)}
+.row{grid-column:1 / -1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 1rem var(--sans);border-radius:8px;padding:10px 16px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px}
+button.primary{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.demo{font:600 .75rem var(--sans);border:1px dashed var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.result{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:6px solid var(--ink);padding:8px 10px;background:var(--paper);border-radius:4px}
+.result[data-state="ok"]{border-left-style:double}
+.result[data-state="check"]{border-left-color:var(--err);border-left-style:dotted}
+.result.stale #solution-result{opacity:.5}
+#solution-result{font:700 1.1rem var(--mono);flex:1 1 12em;min-width:0;overflow-wrap:anywhere}
+#solution-result:empty{display:none}
+#solution-error{color:var(--err);font-weight:600;margin:0;flex:1 1 100%;overflow-wrap:anywhere}
+#solution-error:empty{display:none}
+#copy-status{font-size:.85rem;color:var(--muted);flex:1 1 100%}
+#copy-status:empty{display:none}
+figure{margin:0}
+svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+svg rect{fill:none;stroke:var(--ink);stroke-width:2}
+#sq-should{stroke:var(--muted);stroke-dasharray:6 5}
+#sq-measured{stroke-width:2.5;transform-box:view-box;transform-origin:120px 120px;transition:transform .35s ease-out}
+svg text{fill:var(--ink);font:12px var(--sans)}
+#lbl-should{fill:var(--muted)}
+.stale-fig svg{opacity:.5}
+.after{margin-top:12px;display:flex;justify-content:center}
+details{margin-top:18px;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer;padding:6px 0;width:max-content}
+details a{color:var(--ink)}
+.sheet{display:none}
+@media (prefers-reduced-motion:reduce){#sq-measured{transition:none}}
+@media print{
+  @page{margin:.5in}
+  .app{display:none}
+  .sheet{display:block;color:#000;background:#fff;font-family:var(--sans)}
+  .sheet p{margin:0 0 .2in;font-size:14pt;font-weight:700}
+  .sq{border:1px solid #000;margin:0 0 .3in;position:relative}
+  .sq span{position:absolute;left:6pt;top:4pt;font:11pt var(--mono)}
+  .in4{width:4in;height:4in}
+  .cm10{width:10cm;height:10cm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>True Square</h1>
+    <p class="lede">Measure your test square, get the exact print scale.</p>
+  </header>
+
+  <main class="work">
+    <section class="panel" aria-label="Scale">
+      <form id="scale-form" novalidate>
+        <div class="field">
+          <label for="solution-current">Printed at <span class="demo" id="demo-tag">Demo</span></label>
+          <div class="box"><input id="solution-current" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="solution-error"><span class="sfx">%</span></div>
+        </div>
+        <div class="field">
+          <label for="solution-unit">Unit</label>
+          <div class="box"><select id="solution-unit"><option value="in" selected>in</option><option value="cm">cm</option></select></div>
+        </div>
+        <div class="field">
+          <label for="solution-intended">Square</label>
+          <div class="box"><input id="solution-intended" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="solution-error"><span class="sfx unit-sfx">in</span></div>
+        </div>
+        <div class="field">
+          <label for="solution-measured">Measured</label>
+          <div class="box"><input id="solution-measured" type="text" inputmode="decimal" autocomplete="off" value="4.125" aria-describedby="solution-error"><span class="sfx unit-sfx">in</span></div>
+        </div>
+        <div class="row">
+          <button type="submit" id="solution-check" class="primary">Check</button>
+        </div>
+      </form>
+
+      <div class="result" id="result-row" data-state="fix">
+        <output id="solution-result" role="status" aria-live="polite" aria-label="Scale result" for="solution-current solution-unit solution-intended solution-measured"></output>
+        <button type="button" id="solution-copy">Copy</button>
+        <p id="solution-error" role="alert"></p>
+        <span id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Squares">
+      <figure id="fig">
+        <svg viewBox="0 0 240 240" role="img" aria-labelledby="sq-title">
+          <title id="sq-title">Should dashed, measured solid</title>
+          <rect id="sq-should" x="45" y="45" width="150" height="150" vector-effect="non-scaling-stroke"></rect>
+          <rect id="sq-measured" x="45" y="45" width="150" height="150" vector-effect="non-scaling-stroke"></rect>
+          <text id="lbl-should" x="51" y="61">Should</text>
+          <text id="lbl-meas" x="120" y="230" text-anchor="middle">Measured</text>
+        </svg>
+      </figure>
+      <div class="after"><button type="button" id="solution-print">Print test page</button></div>
+    </section>
+  </main>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Systems ecologist (lead): 0.80–1.25 range gate, cm/in mix-up detector, nested-square diagram.</li>
+      <li>Optical technician: short screen copy and the print-only calibration page.</li>
+      <li>Letter cutter: “Printed at” label, decimal and fraction fields (4,125 or 4 1/8), result phrased as the print dialog entry.</li>
+      <li>Silver heron (guest): single-square case, only the measured outline moves, last copied scale kept on this device.</li>
+    </ul>
+    <p>Demo values are a local sample: 4 in square printed at 100%, measured 4.125 in.</p>
+    <p>Source: <a href="https://www.reddit.com/r/SewingForBeginners/comments/1wn8svu/" rel="noopener noreferrer">Calibrate printed sewing patterns</a></p>
+  </details>
+</div>
+
+<div class="sheet" aria-hidden="true">
+  <p>Print at 100%, Actual size</p>
+  <div class="sq in4"><span>4 in</span></div>
+  <div class="sq cm10"><span>10 cm</span></div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'trueSquare.scale';
+  var form = document.getElementById('scale-form');
+  var cur = document.getElementById('solution-current');
+  var unit = document.getElementById('solution-unit');
+  var intended = document.getElementById('solution-intended');
+  var measured = document.getElementById('solution-measured');
+  var resultEl = document.getElementById('solution-result');
+  var errorEl = document.getElementById('solution-error');
+  var row = document.getElementById('result-row');
+  var copyBtn = document.getElementById('solution-copy');
+  var copyStatus = document.getElementById('copy-status');
+  var printBtn = document.getElementById('solution-print');
+  var demoTag = document.getElementById('demo-tag');
+  var fig = document.getElementById('fig');
+  var sqMeas = document.getElementById('sq-measured');
+  var lblMeas = document.getElementById('lbl-meas');
+  var sqTitle = document.getElementById('sq-title');
+  var suffixes = document.querySelectorAll('.unit-sfx');
+  var lastScale = null;
+  var LO = 0.80, HI = 1.25, CM = 2.54;
+
+  // Optional storage: prefill last copied scale
+  try {
+    var saved = window.localStorage.getItem(KEY);
+    if (saved && /^\d{1,4}$/.test(saved)) cur.value = saved;
+  } catch (e) {}
+
+  function parseNum(raw){
+    var s = String(raw).trim().replace(',', '.');
+    if (s === '') return null;
+    if (/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return Number(s);
+    var m = s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+    if (m && Number(m[3]) !== 0) return (m[1] ? Number(m[1]) : 0) + Number(m[2]) / Number(m[3]);
+    return NaN;
+  }
+
+  function fmt(n){ return String(Math.round(n * 1000) / 1000); }
+
+  function setInvalid(el){
+    [cur, intended, measured].forEach(function(x){ x.setAttribute('aria-invalid', x === el ? 'true' : 'false'); });
+  }
+
+  function showCheck(msg, badEl){
+    lastScale = null;
+    resultEl.textContent = '';
+    errorEl.textContent = msg;
+    row.dataset.state = 'check';
+    row.classList.remove('stale');
+    fig.classList.remove('stale-fig');
+    copyBtn.disabled = true;
+    copyStatus.textContent = '';
+    setInvalid(badEl || null);
+    sqMeas.style.visibility = 'hidden';
+    lblMeas.style.visibility = 'hidden';
+    sqTitle.textContent = 'Should dashed; no valid measurement';
+  }
+
+  function drawSquares(ratioMeasToIntended, u, i, m){
+    // Intended stays fixed at 150 units; only the measured outline moves.
+    sqMeas.style.visibility = 'visible';
+    lblMeas.style.visibility = 'visible';
+    sqMeas.style.transform = 'scale(' + ratioMeasToIntended + ')';
+    var bottom = 120 + 75 * ratioMeasToIntended;
+    lblMeas.setAttribute('y', String(Math.min(236, bottom + 15)));
+    sqTitle.textContent = 'Should ' + fmt(i) + ' ' + u + ' dashed, measured ' + fmt(m) + ' ' + u + ' solid';
+  }
+
+  function evaluate(){
+    var u = unit.value;
+    var c = parseNum(cur.value), i = parseNum(intended.value), m = parseNum(measured.value);
+    var fields = [[cur, c, 'Printed at'], [intended, i, 'Square'], [measured, m, 'Measured']];
+    for (var k = 0; k < fields.length; k++){
+      if (fields[k][1] === null) return showCheck('Check: fill in ' + fields[k][2] + '.', fields[k][0]);
+    }
+    for (k = 0; k < fields.length; k++){
+      if (isNaN(fields[k][1])) return showCheck('Check: ' + fields[k][2] + ' needs a number.', fields[k][0]);
+      if (fields[k][1] <= 0) return showCheck('Check: ' + fields[k][2] + ' must be above 0.', fields[k][0]);
+    }
+    if (c < 1 || c > 1000) return showCheck('Check: Printed at must be 1–1000%.', cur);
+
+    var r = i / m; // intended / measured
+    if (r < LO || r > HI){
+      var raw = measured.value.trim();
+      if (u === 'in' && r * CM >= LO && r * CM <= HI)
+        return showCheck('Check: ' + raw + ' looks like cm, not in.', measured);
+      if (u === 'cm' && r / CM >= LO && r / CM <= HI)
+        return showCheck('Check: ' + raw + ' looks like in, not cm.', measured);
+      return showCheck('Check: more than 20% off. Measure again.', measured);
+    }
+
+    var n = Math.round(c * r);
+    lastScale = n;
+    errorEl.textContent = '';
+    setInvalid(null);
+    copyBtn.disabled = false;
+    copyStatus.textContent = '';
+    row.classList.remove('stale');
+    fig.classList.remove('stale-fig');
+    if (n === c){
+      row.dataset.state = 'ok';
+      resultEl.textContent = 'OK: keep ' + n + '%';
+    } else {
+      row.dataset.state = 'fix';
+      resultEl.textContent = 'Fix: print at ' + n + '% (was ' + fmt(c) + '%)';
+    }
+    drawSquares(m / i, u, i, m);
+  }
+
+  function markStale(){
+    if (demoTag) { demoTag.remove(); demoTag = null; }
+    if (lastScale !== null){
+      row.classList.add('stale');
+      fig.classList.add('stale-fig');
+      copyBtn.disabled = true;
+    }
+  }
+
+  function syncUnit(){
+    for (var k = 0; k < suffixes.length; k++) suffixes[k].textContent = unit.value;
+  }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); evaluate(); });
+  [cur, intended, measured].forEach(function(el){ el.addEventListener('input', markStale); });
+  unit.addEventListener('change', function(){ syncUnit(); markStale(); });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener('click', function(){
+    if (lastScale === null) return;
+    var text = 'Print at ' + lastScale + '%';
+    var n = lastScale;
+    function done(ok){
+      try { window.localStorage.setItem(KEY, String(n)); } catch (e) {}
+      copyStatus.textContent = ok ? 'Copied: ' + text : 'Type it in: ' + text;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+
+  printBtn.addEventListener('click', function(){
+    try { window.print(); } catch (e) {}
+  });
+
+  syncUnit();
+  evaluate();
+})();
+</script>
+</body>
+</html>
