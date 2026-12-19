@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "a25dfad7b058453942fee318545d48c3fb6b78984e77fe399fb731faf03ac13e",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n**Voice interface designer.** The cover names what a person must do. The descriptor is written as an action: paste, check, answer. Rule numbers stay off the poster.\n\n**Kite maker.** The image is two lines off one spool. One line is pulled tight by the machine. The other is held slack by a person. The cover shows both lines in full so that neither reads as optional.\n\n**Simulation modeller.** The poster uses one spool, two lines, two end marks, and nothing else. The ends follow the plan's two states. Fail ends in a solid knot. Ask ends in an open ring.\n\n**Mars relay technician.** The recorded method separates queued work from work that has started. On the cover, the Ask line is dashed and its ring stays open. Queued checks stay visible and unfinished.\n\n**Lead's choice.**\n- **Composition:** The title sits large across the upper half. A navy spool sits at the lower left. A straight red line runs right to a filled knot marked \"proven.\" A dashed amber line arcs lower to a hollow ring marked \"queued.\" The date sits at the bottom left under the spool.\n- **Palette:** Paper #F3EEE4 and navy ink #0E2A47. Red #BE4D4D is used for Fail, and amber #B7791F for Ask. A blue #2F6FD6 focus tick on the ring is the only accent.\n- **Type:** Cover Headline at 172px for the title. \"Fail\" is red, \"or\" is navy, and \"Ask\" is amber. Cover Text at 26px carries the descriptor. Cover Text at 20px with wide tracking carries the date and the two end labels.",
+  "width": 1200,
+  "height": 630
+}

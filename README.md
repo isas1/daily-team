@@ -13,17 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-18: True Square
+### 2026-12-19: Fail or Ask
 
-<a href="days/2026-12-18/"><img src="days/2026-12-18/team.png" alt="Team for 2026-12-18: Systems ecologist · Optical technician · Letter cutter · Silver heron" width="100%"></a>
+<a href="days/2026-12-19/"><img src="days/2026-12-19/team.png" alt="Team for 2026-12-19: Voice interface designer · Kite maker · Simulation modeller · Mars relay technician" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Type the scale you printed at and what the test square measured, and get the exact scale to print at next.
+**Decision:** Paste HTML from an AI tool, press Check, and see which faults are proven and which need a person.
 
-<a href="days/2026-12-18/"><img src="days/2026-12-18/cover.png" alt="Designed cover for True Square" width="100%"></a>
+<a href="days/2026-12-19/"><img src="days/2026-12-19/cover.png" alt="Designed cover for Fail or Ask" width="100%"></a>
 
-[Open the day](days/2026-12-18/) · [Use it](https://isas1.github.io/daily-team/2026-12-18/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-19/) · [Use it](https://isas1.github.io/daily-team/2026-12-19/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-19](days/2026-12-19/) | <a href="days/2026-12-19/"><img src="days/2026-12-19/cover.png" alt="Fail or Ask" width="160"></a> | Fail or Ask | Voice interface designer · Kite maker · Simulation modeller · Mars relay technician |
 | [2026-12-18](days/2026-12-18/) | <a href="days/2026-12-18/"><img src="days/2026-12-18/cover.png" alt="True Square" width="160"></a> | True Square | Systems ecologist · Optical technician · Letter cutter · Silver heron |
 | [2026-12-17](days/2026-12-17/) | <a href="days/2026-12-17/"><img src="days/2026-12-17/cover.png" alt="Patch Line" width="160"></a> | Patch Line | Seismologist · Puzzle setter · Hydrologist · Asteroid workshop tutor |
 | [2026-12-16](days/2026-12-16/) | <a href="days/2026-12-16/"><img src="days/2026-12-16/cover.png" alt="Clean Split" width="160"></a> | Clean Split | Paper engineer · Braille transcriber · Silversmith · Icarus |
 | [2026-12-15](days/2026-12-15/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Escape room designer · Planetarium presenter · Precision machinist · Tidal library custodian |
 | [2026-12-13](days/2026-12-13/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Cabinet maker · Scientific illustrator · Flight deck designer · Amber crab |
 | [2026-12-12](days/2026-12-12/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Ergonomist · Control room operator · Foley artist · Floating market clerk |
-| [2026-12-11](days/2026-12-11/) | No asset | Flat Check | Watch restorer · Color grading specialist · Furniture designer · Satellite repair apprentice |
 
-[All 74 days](ARCHIVE.md)
+[All 75 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access check for HTML</title>
+<style>
+  :root {
+    --paper: #f7f4ec;
+    --ink: #1c1b19;
+    --muted: #57534b;
+    --line: #cfc8b8;
+    --red: #a3190f;
+    --red-bg: #fbe9e6;
+    --amber: #b57a00;
+    --amber-ink: #5f3c00;
+    --amber-bg: #fbf1d9;
+    --blue: #1d58c4;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.4 var(--sans);
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 16px 40px;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 2px; }
+  .sub { margin: 0 0 12px; color: var(--muted); }
+  .field-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  label[for="solution-html"] { font-weight: 600; }
+  .demo {
+    font-size: .8rem;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    padding: 0 6px;
+    border-radius: 3px;
+  }
+  .demo[hidden] { display: none; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 7.5rem;
+    resize: vertical;
+    font: .92rem/1.45 var(--mono);
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+    padding: 8px 0 4px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 7rem 1fr 5.5rem;
+    grid-template-areas: "check result copy" "err err err";
+    column-gap: 10px;
+    align-items: center;
+  }
+  button {
+    font: 600 1rem/1 var(--sans);
+    min-height: 44px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #solution-check {
+    grid-area: check;
+    width: 7rem;
+    background: var(--blue);
+    color: #fff;
+    border: 1px solid var(--blue);
+  }
+  #solution-check[aria-busy="true"] { background: #3f6fc9; }
+  #solution-copy {
+    grid-area: copy;
+    width: 5.5rem;
+    background: #fffdf8;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  #solution-result {
+    grid-area: result;
+    height: 2.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    line-height: 1.2;
+    font-size: .98rem;
+  }
+  #solution-result.stale { color: var(--muted); }
+  #solution-result .nd {
+    color: var(--amber-ink);
+    background: var(--amber-bg);
+    border-bottom: 2px solid var(--amber);
+    margin-left: 2px;
+    padding: 0 2px;
+  }
+  #solution-result.has-fail { color: var(--red); }
+  #solution-result.stale .nd { color: var(--muted); }
+  #solution-error {
+    grid-area: err;
+    height: 1.4rem;
+    margin: 2px 0 0;
+    color: var(--red);
+    font-weight: 600;
+    font-size: .92rem;
+    overflow: hidden;
+  }
+  .lanes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (min-width: 560px) {
+    .lanes { grid-template-columns: 1fr 1fr; }
+  }
+  .lane {
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--red);
+    background: #fffdf8;
+    border-radius: 4px;
+    padding: 8px 10px 10px;
+    min-width: 0;
+  }
+  .lane.ask { border-top-color: var(--amber); }
+  .lane h2 { font-size: 1rem; margin: 0 0 6px; color: var(--red); }
+  .lane.ask h2 { color: var(--amber-ink); }
+  .lane ul { list-style: none; margin: 0; padding: 0; }
+  .lane ul:empty::after { content: "None"; color: var(--muted); }
+  .lane li + li { margin-top: 6px; }
+  .item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: 400 .95rem/1.35 var(--sans);
+    color: var(--ink);
+    background: var(--red-bg);
+    border: 1px solid transparent;
+    border-left: 3px solid var(--red);
+    padding: 6px 8px;
+    min-height: 44px;
+  }
+  .ask .item { background: var(--amber-bg); border-left-color: var(--amber); }
+  .item .msg { display: block; font-weight: 600; }
+  .item code {
+    display: block;
+    font: .82rem/1.35 var(--mono);
+    color: var(--muted);
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-top: 2px;
+  }
+  .item:hover { border-color: var(--ink); border-left-color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  textarea:focus-visible { outline-offset: 0; }
+  details {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  summary { cursor: pointer; min-height: 32px; }
+  details ul { padding-left: 18px; }
+  details a { color: var(--blue); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Access check for HTML</h1>
+  <p class="sub">Fail is proven. Ask needs a person.</p>
+
+  <div class="field-head">
+    <label for="solution-html">HTML</label>
+    <span class="demo" id="demo-tag">Demo</span>
+  </div>
+  <textarea id="solution-html" spellcheck="false" autocomplete="off" autocapitalize="off" rows="5"></textarea>
+
+  <div class="bar">
+    <button type="button" id="solution-check">Check</button>
+    <div id="solution-result" aria-live="polite"></div>
+    <button type="button" id="solution-copy">Copy</button>
+    <p id="solution-error" aria-live="assertive"></p>
+  </div>
+
+  <div class="lanes">
+    <section class="lane fail" aria-labelledby="fail-h">
+      <h2 id="fail-h">Fail</h2>
+      <ul id="solution-fail"></ul>
+    </section>
+    <section class="lane ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask</h2>
+      <ul id="solution-ask"></ul>
+    </section>
+  </div>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Voice interface designer (lead): wrote each finding as what a user can or can't do, such as "Can't reach with Tab" and "Press Enter and Space".</li>
+      <li>Kite maker: ran the silent handoff where "0 fail" was read as a pass, and set the two-lane form.</li>
+      <li>Simulation modeller: limited the tool to four decidable checks and required the wrapped-label pass and the no-tags error.</li>
+      <li>Mars relay technician: set the rule. An item enters Fail only when the markup decides it. Otherwise it stays queued in Ask. Any queue makes the verdict Not done.</li>
+    </ul>
+    <p>Source: <a href="https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/">The Accessibility Debt Of Vibe Coding</a></p>
+    <p>The demo markup is local sample data. Checks run in this page only. Ctrl+Enter in the box runs Check. Select an item to highlight its markup.</p>
+  </details>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ta = $("solution-html");
+  var btn = $("solution-check");
+  var res = $("solution-result");
+  var err = $("solution-error");
+  var copyBtn = $("solution-copy");
+  var failL = $("solution-fail");
+  var askL = $("solution-ask");
+  var demoTag = $("demo-tag");
+
+  var DEMO = '<img src="a.png" alt="Team at the launch"><div role="button" tabindex="0" onclick="go()">Go</div>';
+
+  var CONTROL = { BUTTON: 1, INPUT: 1, SELECT: 1, TEXTAREA: 1, SUMMARY: 1, OPTION: 1 };
+  var ROLES = { button: 1, link: 1, checkbox: 1, "switch": 1, tab: 1, menuitem: 1, radio: 1, option: 1 };
+  var CLICK = { onclick: 1, "@click": 1, "v-on:click": 1, "(click)": 1, onmousedown: 1, onpointerdown: 1, onmouseup: 1 };
+
+  var last = { fail: [], ask: [] };
+  var checkedSrc = "";
+
+  function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+  function attr(el, n) { return (el.getAttribute(n) || "").replace(/\s+/g, " ").trim(); }
+  function short(s) { s = (s || "").replace(/\s+/g, " ").trim(); return s.length > 24 ? s.slice(0, 23) + "\u2026" : s; }
+
+  function byIds(doc, list) {
+    return list.split(/\s+/).map(function (id) { return id ? doc.getElementById(id) : null; })
+      .filter(Boolean).map(txt).join(" ").trim();
+  }
+
+  function accName(el, doc) {
+    var a = attr(el, "aria-label"); if (a) return a;
+    var lb = el.getAttribute("aria-labelledby");
+    if (lb) { var t = byIds(doc, lb); if (t) return t; }
+    var t2 = txt(el); if (t2) return t2;
+    var imgs = el.querySelectorAll("img[alt]");
+    for (var i = 0; i < imgs.length; i++) { var al = attr(imgs[i], "alt"); if (al) return al; }
+    return attr(el, "title");
+  }
+
+  function fieldLabelled(el, doc) {
+    if (attr(el, "aria-label")) return true;
+    var lb = el.getAttribute("aria-labelledby");
+    if (lb && byIds(doc, lb)) return true;
+    var wrap = el.closest("label");
+    if (wrap) {
+      var c = wrap.cloneNode(true);
+      var inner = c.querySelectorAll("input,select,textarea");
+      for (var i = 0; i < inner.length; i++) inner[i].remove();
+      if (txt(c)) return true;
+    }
+    if (el.id) {
+      var labels = doc.querySelectorAll("label[for]");
+      for (var j = 0; j < labels.length; j++) {
+        if (labels[j].getAttribute("for") === el.id && txt(labels[j])) return true;
+      }
+    }
+    return !!attr(el, "title");
+  }
+
+  function hasClick(el) {
+    for (var i = 0; i < el.attributes.length; i++) {
+      if (CLICK[el.attributes[i].name.toLowerCase()]) return true;
+    }
+    return false;
+  }
+
+  function locate(el, doc, src) {
+    var name = el.localName;
+    var same = doc.getElementsByTagName(name);
+    var idx = Array.prototype.indexOf.call(same, el);
+    var safe = name.replace(/[^a-z0-9-]/gi, "");
+    if (!safe || idx < 0) return null;
+    var re = new RegExp("<" + safe + "(?=[\\s/>])", "gi");
+    var m, n = 0;
+    while ((m = re.exec(src))) {
+      if (n === idx) {
+        var end = src.indexOf(">", m.index);
+        return [m.index, end < 0 ? src.length : end + 1];
+      }
+      n++;
+    }
+    return null;
+  }
+
+  function analyze(src) {
+    var doc = new DOMParser().parseFromString(src, "text/html");
+    var all = doc.body ? doc.body.querySelectorAll("*") : [];
+    if (!all.length) return null;
+    var fail = [], ask = [];
+    function add(list, text, el) {
+      var r = locate(el, doc, src);
+      var snip = r ? src.slice(r[0], r[1]) : el.cloneNode(false).outerHTML;
+      if (snip.length > 64) snip = snip.slice(0, 63) + "\u2026";
+      list.push({ text: text, snip: snip, range: r });
+    }
+
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var tag = el.tagName.toUpperCase();
+      var lower = el.localName;
+      var role = attr(el, "role").toLowerCase().split(" ")[0];
+      var tiA = el.getAttribute("tabindex");
+      var ti = tiA === null ? NaN : parseInt(tiA, 10);
+      var native = !!CONTROL[tag] || (tag === "A" && el.hasAttribute("href"));
+      var nm = short(accName(el, doc));
+      var label = nm || lower;
+
+      // Check 1: clickable element that is not a native control
+      if (!native && (hasClick(el) || ROLES[role])) {
+        if (!(ti >= 0)) add(fail, "Can't reach " + label + " with Tab", el);
+        else if (!ROLES[role]) add(fail, label + " is not a button to screen readers", el);
+        else if (role === "button") add(ask, "Press Enter and Space on " + label, el);
+        else add(ask, "Use " + label + " with the keyboard", el);
+      }
+
+      // Check 2: unlabeled field, and input buttons
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+        var type = tag === "INPUT" ? (attr(el, "type").toLowerCase() || "text") : tag.toLowerCase();
+        if (type === "hidden" || type === "submit" || type === "reset") {
+          /* hidden, or has a default name */
+        } else if (type === "button") {
+          if (!attr(el, "value") && !attr(el, "aria-label") && !attr(el, "title") &&
+              !(el.getAttribute("aria-labelledby") && byIds(doc, el.getAttribute("aria-labelledby")))) {
+            add(fail, "Button has no name", el);
+          }
+        } else if (type === "image") {
+          if (!attr(el, "alt") && !attr(el, "aria-label")) add(fail, "Image button has no alt", el);
+        } else if (!fieldLabelled(el, doc)) {
+          var fn = short(attr(el, "placeholder") || attr(el, "name") || el.id || type);
+          add(fail, fn + " field has no label", el);
+        }
+      }
+
+      // Check 3: nameless button or link
+      if (tag !== "INPUT") {
+        var isLink = (tag === "A" && el.hasAttribute("href")) || role === "link";
+        var isBtn = tag === "BUTTON" || role === "button";
+        if ((isBtn || isLink) && !nm) add(fail, isLink ? "Link has no name" : "Button has no name", el);
+      }
+
+      // Check 4: missing alt, tabindex above 0
+      if (tag === "IMG" && role !== "presentation" && role !== "none") {
+        if (!el.hasAttribute("alt")) {
+          var file = short((attr(el, "src").split(/[\/?#]/).filter(Boolean).pop()) || "");
+          add(fail, "Image " + (file ? file + " " : "") + "has no alt", el);
+        } else if (attr(el, "alt")) {
+          add(ask, "Does the alt match the image?", el);
+        }
+      }
+      if (ti > 0) add(fail, "Tab order jumps to " + label, el);
+    }
+    return { fail: fail, ask: ask };
+  }
+
+  function makeItem(it) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "item";
+    var m = document.createElement("span");
+    m.className = "msg";
+    m.textContent = it.text;
+    var c = document.createElement("code");
+    c.textContent = it.snip;
+    b.appendChild(m);
+    b.appendChild(c);
+    b.addEventListener("click", function () {
+      ta.focus();
+      if (it.range && ta.value === checkedSrc) ta.setSelectionRange(it.range[0], it.range[1]);
+    });
+    li.appendChild(b);
+    return li;
+  }
+
+  function render(r) {
+    var n = r.fail.length, mq = r.ask.length;
+    res.className = n > 0 ? "has-fail" : "";
+    var parts = [document.createTextNode(n + " fail, " + mq + " to check")];
+    if (n === 0 && mq > 0) {
+      parts.push(document.createTextNode("."));
+      var s = document.createElement("span");
+      s.className = "nd";
+      s.textContent = " Not done";
+      parts.push(s);
+    }
+    res.replaceChildren.apply(res, parts);
+    failL.replaceChildren.apply(failL, r.fail.map(makeItem));
+    askL.replaceChildren.apply(askL, r.ask.map(makeItem));
+  }
+
+  function run(src) {
+    var r = analyze(src);
+    if (!r) {
+      err.textContent = "No HTML tags found";
+      return;
+    }
+    err.textContent = "";
+    checkedSrc = src;
+    last = r;
+    render(r);
+  }
+
+  var busy = false;
+  function check() {
+    if (busy) return;
+    busy = true;
+    btn.textContent = "Checking";
+    btn.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      run(ta.value);
+      btn.textContent = "Check";
+      btn.removeAttribute("aria-busy");
+      busy = false;
+    }, 30);
+  }
+
+  function plainText() {
+    var lines = [res.textContent, "Fail:"];
+    if (last.fail.length) last.fail.forEach(function (i) { lines.push("- " + i.text + "  " + i.snip); });
+    else lines.push("- none");
+    lines.push("Ask:");
+    if (last.ask.length) last.ask.forEach(function (i) { lines.push("- " + i.text + "  " + i.snip); });
+    else lines.push("- none");
+    return lines.join("\n");
+  }
+
+  var copyTimer = 0;
+  function copied(ok) {
+    if (!ok) { err.textContent = "Copy failed"; return; }
+    copyBtn.textContent = "Copied";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyBtn.textContent = "Copy"; }, 1500);
+  }
+  function fallbackCopy(text) {
+    var t = document.createElement("textarea");
+    t.value = text;
+    t.setAttribute("readonly", "");
+    t.style.position = "fixed";
+    t.style.left = "-9999px";
+    document.body.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    t.remove();
+    copyBtn.focus();
+    return ok;
+  }
+  copyBtn.addEventListener("click", function () {
+    var text = plainText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { copied(true); },
+        function () { copied(fallbackCopy(text)); });
+    } else {
+      copied(fallbackCopy(text));
+    }
+  });
+
+  btn.addEventListener("click", check);
+  ta.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); }
+  });
+  ta.addEventListener("input", function () {
+    demoTag.hidden = ta.value !== DEMO;
+    res.classList.toggle("stale", ta.value !== checkedSrc);
+  });
+
+  ta.value = DEMO;
+  run(DEMO);
+})();
+</script>
+</body>
+</html>

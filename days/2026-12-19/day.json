@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-19",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-19\nSeason: 2026-11-09\n\n1. Voice interface designer [new]\n   Method: Give a tester a goal instead of an instruction and watch the route they take. [new]\n   Stance: Defends the material.\n   Temperament: Asks who would use it on their worst day.\n2. Kite maker [new]\n   Method: Hand the controls to someone else and stay silent for two minutes. [new]\n   Stance: Pushes toward the strange.\n   Temperament: Holds back until everyone has given a number.\n3. Simulation modeller [new]\n   Method: Use the last pass to remove visual and code clutter.\n   Stance: Cuts until only the core is left.\n   Temperament: Proposes a test that could prove them wrong.\n4. Mars relay technician (future; invented) [guest]\n   Method: Separate queued work from work that has actually started.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Changes their mind after a useful demonstration.\n\nConstraint: A pending action can finish without a layout jump.\nTask: Undo edit: an undo control for a canvas editor that restores the previous change and shows what came back.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "64ab211c93b7698b1757d7b077cb119eeb4efd21fe8c2cc6b0743725bad1ba79",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "e23446e783f68106d037f930"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "Paste HTML from an AI tool, press Check, and see which faults are proven and which need a person.",
+  "concept": "Fail or Ask",
+  "plan": "# Fail or Ask\n\n## Source and problem\n\nThe source is one saved feed item: `e23446e783f68106d037f930`, Smashing Magazine, \"The Accessibility Debt Of Vibe Coding\", 2026-12-17.\n\nThe summary states the problem: \"Learn why AI tools reproduce inaccessible design patterns\". It also says the article covers \"what automated testing can and can't detect\".\n\nThe need is specific. A developer receives an HTML snippet from an AI tool. Before it ships, they need two answers:\n\n- Which faults the markup itself proves.\n- Which questions still need a person.\n\n**Baseline.** The usual answer is an automated scan run on a built page. The saved summary says automated testing cannot detect everything. A scan result that has no list of manual checks makes a clean count look finished.\n\n**What this tool does.** One paste of the generated snippet returns two counts and two lists. It needs no build step.\n\n- Fail: faults proven from markup.\n- Ask: items queued for a person.\n\n**The surprising result.** A snippet with zero faults but open questions reads `0 fail, 2 to check. Not done`. That result never reads as a pass.\n\nThe other candidates were rejected:\n\n- **Wix domain transfer post.** The saved material is a title and \"Comments\". It has no workaround or detail to build on.\n- **Redis breach and CockroachDB licence.** The saved material has no version or key data to check against.\n- **Trending repositories.** They show releases with no stated problem.\n\n**Repeat check.** Crossing Check (2026-12-08) parsed doc examples against a props list. This project parses page markup against accessibility rules and adds a queue for human checks. Its verb, input and result all differ from Crossing Check.\n\n## Three directions\n\n**1. Fail or Ask.**\n- Who: a developer about to commit an AI-generated component.\n- When: right after generation, before the page exists.\n- First action: paste the HTML and press Check.\n- Result: a count line, a Fail lane naming what a user cannot do, and an Ask lane of questions for a person.\n\n**2. Key Walk.**\n- Who: a QA tester on a keyboard-only pass.\n- When: during review.\n- First action: paste the HTML and press Walk.\n- Result: the ordered list of Tab stops. Clickable elements that the Tab key never reaches are marked as skipped.\n- Rejected: it covers one pattern. Static markup cannot see CSS reordering, so the order shown can be wrong.\n\n**3. Prompt Guard.**\n- Who: a developer writing the AI prompt.\n- When: before generation.\n- First action: choose a component type (form, modal, menu).\n- Result: requirement text to paste into the prompt.\n- Rejected: it never checks the real output, so it cannot show whether the AI followed the requirements.\n\nFail or Ask has the clearest gain over the baseline. It checks the actual output and needs no running page. It also keeps the open human checks counted next to the faults.\n\n## Pitch\n\n**Voice interface designer:** Give someone a goal. \"Make this form work without a mouse.\" Then watch. Each finding should say what that person can't do on their worst day. \"Can't reach with Tab.\" Leave rule numbers out.\n\n**Kite maker:** Two lines off one spool. The machine pulls one, a person holds the other. Cut either line and it falls.\n\n**Simulation modeller:** Four checks, no more:\n- clickable non-controls\n- unlabeled fields\n- nameless buttons and links\n- missing alt or tabindex above 0\n\nEverything else goes, or goes to the queue.\n\n**Mars relay technician:** On the relay we never call queued work done. A check the markup can't settle hasn't started. It sits in Ask, and it stays counted.\n\n## Clash\n\n**Simulation modeller:** Sample. `<div onclick=\"save()\">Save</div><input placeholder=\"Email\">`. Two fails. Div has no keyboard access, placeholder isn't a label.\n\n**Voice interface designer:** It reads right. \"Save: can't reach with Tab.\" I'd act on that.\n\n**Simulation modeller:** Test that could break me: `<label>Email <input></label>`. Wrapped label, no for attribute. If that fails, my label check is wrong.\n\n**Mars relay technician:** Now a clean one. An image with real alt, a div with role button and tabindex 0. Zero fail. What does the line say?\n\n**Kite maker:** Everyone's given numbers, so here's mine. I handed it to someone and kept quiet for two minutes. They saw \"0 fail\" and closed the tab. That's the mistake.\n\n**Mars relay technician:** Then zero fail with a queue isn't a pass. The line says `0 fail, 2 to check. Not done.`\n\n**Voice interface designer:** And the Ask rows say what to try. \"Press Enter and Space on Go.\"\n\n**Mars relay technician:** That demo changed my mind on one thing. Alt text with words in it doesn't pass. It queues: \"Does the alt match the image?\"\n\n**Simulation modeller:** Fine. And plain text with no tags gives an error, never a fake clean result.\n\n## Decision\n\nPaste HTML from an AI tool, press Check, and see which faults are proven and which need a person.\n\nConcept: Fail or Ask\n\n- **Voice interface designer:** wrote the finding wording as user outcomes, for example \"Can't reach with Tab\" and \"Press Enter and Space\".\n- **Kite maker:** ran the silent handoff that showed \"0 fail\" being read as a pass, and set the two-lane form.\n- **Simulation modeller:** limited the tool to four decidable checks, required the wrapped-label pass, and required the no-tags error.\n- **Mars relay technician:** set `craft.rule`. An item enters Fail only when the markup decides it. Otherwise it stays queued in Ask. Any queue makes the verdict `Not done`.\n\n## Build notes\n\n1. Build one offline HTML page with these controls:\n   - `solution-html`: textarea.\n   - `solution-check`: button.\n   - `solution-result`: count line, fixed 2.5rem height.\n   - `solution-error`: error line, fixed height.\n   - `solution-copy`: button.\n   - `solution-fail` and `solution-ask`: the two lanes.\n\n   The Check button keeps its width while its label shows \"Checking\". Reserve the result and error heights so that a pending check settles with no layout jump.\n\n2. Parse the input with DOMParser. Add a fault to Fail only when the markup decides it. Put undecidable items in Ask, such as images with non-empty alt and clickable divs with role=\"button\" and tabindex 0. If no element parses, write an error to `solution-error` and leave the lanes unchanged.\n\n3. Write the count line as `N fail, M to check`. Append `. Not done` when N is 0 and M is more than 0. Copy puts the count line and both lanes on the clipboard as plain text.\n\n   First case:\n   - Fill `solution-html` with `<div onclick=\"save()\">Save</div><input placeholder=\"Email\">`.\n   - Click `solution-check`.\n   - `solution-result` shows `2 fail, 0 to check`.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Fail or Ask\",\"audience\":\"Developers and reviewers shipping HTML components produced by AI coding tools\",\"problem\":\"AI tools reproduce inaccessible patterns, and automated testing cannot detect everything, so a clean automated count can be read as finished while human checks remain\",\"interaction\":\"Paste the generated HTML into the textarea, press Check, read the Fail and Ask lanes, press Copy\",\"outcome\":\"A count line such as 2 fail, 0 to check, a Fail lane naming what a user cannot do, and an Ask lane of questions a person must answer; 0 fail with any queue reads Not done\",\"recovery\":\"Text with no HTML tags shows an error in place and leaves the lanes unchanged; pasting markup and pressing Check again clears the error and fills the result\",\"mechanism\":\"DOMParser reads the snippet; four decidable checks (clickable non-control, unlabeled field, nameless button or link, missing alt or tabindex above 0) add Fail items; undecidable items such as worded alt text or role=button divs go to Ask; any Ask item turns a 0-fail verdict into Not done\",\"difference\":\"Baseline is an automated scan of a built page. This takes the raw generated snippet before a build, and it keeps manual checks counted beside the faults, so a zero-fault result cannot read as a pass\",\"whyNow\":\"The 2026-12-17 Smashing article says AI tools reproduce inaccessible design patterns and discusses what automated testing can and cannot detect; this is one article, not measured demand\",\"sourceIds\":[\"e23446e783f68106d037f930\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Automated accessibility testing of the built page, which the source names as able to detect only part of the problems\",\"gap\":\"A scan result lists the faults it found but does not list the checks it could not make, so a clean result can read as done\",\"improvement\":\"One paste of the raw snippet, with no build or page load, gives proven faults plus a counted list of manual checks, and a 0-fail result with open checks shows Not done instead of a clean pass\",\"signal\":\"Learn why AI tools reproduce inaccessible design patterns\"},\"craft\":{\"rule\":\"Mars relay technician: separate queued work from started work. An item enters Fail only when markup decides it; otherwise it stays in Ask and counts. Verdict state changes: 0 fail with M>0 becomes Not done, never a pass, and worded alt text queues instead of passing\",\"design\":\"Work surface: two-lane ledger under the HTML box, red Fail left, amber Ask right, proven and pending side by side. Phone: HTML, Check, pinned result+Copy, Fail, Ask. Mono markup, sans labels, ink on paper, blue focus. Under 40 words. No motion; fixed result height\",\"trial\":{\"start\":\"Fresh page, empty textarea, result line blank, both lanes empty\",\"action\":\"Paste <img src=\\\"a.png\\\" alt=\\\"Team at the launch\\\"><div role=\\\"button\\\" tabindex=\\\"0\\\" onclick=\\\"go()\\\">Go</div> and press Check\",\"result\":\"Result reads 0 fail, 2 to check. Not done; Ask lane shows Does the alt match the image and Press Enter and Space on Go; Fail lane empty\",\"mistake\":\"User pastes plain text, Save button here, with no tags, or reads 0 fail and stops before the Not done suffix\",\"recovery\":\"Error line shows No HTML tags found and lanes keep their prior state; pasting <button aria-label=\\\"Close\\\"><svg></svg></button> and Check clears the error and shows 0 fail, 0 to check\"}},\"alternatives\":[{\"name\":\"Fail or Ask\",\"need\":\"Know which accessibility faults generated markup proves and which checks still need a person\",\"mechanism\":\"Four decidable markup checks fill Fail; undecidable items queue in Ask; a queue blocks a pass verdict\",\"action\":\"Paste generated HTML and press Check\",\"result\":\"Count line with Not done when only queued checks remain, plus Fail and Ask lanes in user-outcome wording\",\"rejection\":\"Selected: it checks the real output with no build step and keeps the manual checks counted next to the faults\"},{\"name\":\"Key Walk\",\"need\":\"See whether every clickable element is reachable by keyboard\",\"mechanism\":\"Computes Tab order from tabindex and native focusable elements and marks clickable elements that receive no Tab stop\",\"action\":\"Paste HTML and press Walk\",\"result\":\"Ordered numbered list of Tab stops, with unreachable clickable elements shown as skipped\",\"rejection\":\"Covers one pattern only, and static markup cannot see CSS reordering, so the order shown can be wrong\"},{\"name\":\"Prompt Guard\",\"need\":\"Ask the AI for accessible output before it generates\",\"mechanism\":\"Maps a chosen component type to a fixed list of accessibility requirements written as prompt text\",\"action\":\"Choose form, modal or menu\",\"result\":\"Requirement text ready to copy into the AI prompt\",\"rejection\":\"Never inspects the generated markup, so it cannot show whether the AI followed the requirements\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-html\",\"value\":\"<div onclick=\\\"save()\\\">Save</div><input placeholder=\\\"Email\\\">\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"2 fail, 0 to check\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-html\",\"value\":\"<img src=\\\"a.png\\\" alt=\\\"Team at the launch\\\"><div role=\\\"button\\\" tabindex=\\\"0\\\" onclick=\\\"go()\\\">Go</div>\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"0 fail, 2 to check. Not done\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-html\",\"value\":\"Save button here\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"No HTML tags found. Paste markup that starts with <.\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-html\",\"value\":\"<button aria-label=\\\"Close\\\"><svg></svg></button>\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"0 fail, 0 to check\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "80c94c810dd9aebd10e2f3e0eba18d7f3c3078522af3567f5d66c8f3bab831d7",
+      "solutionCheck": {
+        "artifactHash": "80c94c810dd9aebd10e2f3e0eba18d7f3c3078522af3567f5d66c8f3bab831d7",
+        "casesHash": "85e19922a22c955b21ac26ca51eddc4fc711b020b94f1a68503e369562cf33e7",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Fail or Ask",
+    "audience": "Developers and reviewers shipping HTML components produced by AI coding tools",
+    "problem": "AI tools reproduce inaccessible patterns, and automated testing cannot detect everything, so a clean automated count can be read as finished while human checks remain",
+    "interaction": "Paste the generated HTML into the textarea, press Check, read the Fail and Ask lanes, press Copy",
+    "outcome": "A count line such as 2 fail, 0 to check, a Fail lane naming what a user cannot do, and an Ask lane of questions a person must answer; 0 fail with any queue reads Not done",
+    "recovery": "Text with no HTML tags shows an error in place and leaves the lanes unchanged; pasting markup and pressing Check again clears the error and fills the result",
+    "mechanism": "DOMParser reads the snippet; four decidable checks (clickable non-control, unlabeled field, nameless button or link, missing alt or tabindex above 0) add Fail items; undecidable items such as worded alt text or role=button divs go to Ask; any Ask item turns a 0-fail verdict into Not done",
+    "difference": "Baseline is an automated scan of a built page. This takes the raw generated snippet before a build, and it keeps manual checks counted beside the faults, so a zero-fault result cannot read as a pass",
+    "whyNow": "The 2026-12-17 Smashing article says AI tools reproduce inaccessible design patterns and discusses what automated testing can and cannot detect; this is one article, not measured demand",
+    "sourceIds": [
+      "e23446e783f68106d037f930"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Automated accessibility testing of the built page, which the source names as able to detect only part of the problems",
+      "gap": "A scan result lists the faults it found but does not list the checks it could not make, so a clean result can read as done",
+      "improvement": "One paste of the raw snippet, with no build or page load, gives proven faults plus a counted list of manual checks, and a 0-fail result with open checks shows Not done instead of a clean pass",
+      "signal": "Learn why AI tools reproduce inaccessible design patterns"
+    },
+    "craft": {
+      "rule": "Mars relay technician: separate queued work from started work. An item enters Fail only when markup decides it; otherwise it stays in Ask and counts. Verdict state changes: 0 fail with M>0 becomes Not done, never a pass, and worded alt text queues instead of passing",
+      "design": "Work surface: two-lane ledger under the HTML box, red Fail left, amber Ask right, proven and pending side by side. Phone: HTML, Check, pinned result+Copy, Fail, Ask. Mono markup, sans labels, ink on paper, blue focus. Under 40 words. No motion; fixed result height",
+      "trial": {
+        "start": "Fresh page, empty textarea, result line blank, both lanes empty",
+        "action": "Paste <img src=\"a.png\" alt=\"Team at the launch\"><div role=\"button\" tabindex=\"0\" onclick=\"go()\">Go</div> and press Check",
+        "result": "Result reads 0 fail, 2 to check. Not done; Ask lane shows Does the alt match the image and Press Enter and Space on Go; Fail lane empty",
+        "mistake": "User pastes plain text, Save button here, with no tags, or reads 0 fail and stops before the Not done suffix",
+        "recovery": "Error line shows No HTML tags found and lanes keep their prior state; pasting <button aria-label=\"Close\"><svg></svg></button> and Check clears the error and shows 0 fail, 0 to check"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Fail or Ask",
+        "need": "Know which accessibility faults generated markup proves and which checks still need a person",
+        "mechanism": "Four decidable markup checks fill Fail; undecidable items queue in Ask; a queue blocks a pass verdict",
+        "action": "Paste generated HTML and press Check",
+        "result": "Count line with Not done when only queued checks remain, plus Fail and Ask lanes in user-outcome wording",
+        "rejection": "Selected: it checks the real output with no build step and keeps the manual checks counted next to the faults"
+      },
+      {
+        "name": "Key Walk",
+        "need": "See whether every clickable element is reachable by keyboard",
+        "mechanism": "Computes Tab order from tabindex and native focusable elements and marks clickable elements that receive no Tab stop",
+        "action": "Paste HTML and press Walk",
+        "result": "Ordered numbered list of Tab stops, with unreachable clickable elements shown as skipped",
+        "rejection": "Covers one pattern only, and static markup cannot see CSS reordering, so the order shown can be wrong"
+      },
+      {
+        "name": "Prompt Guard",
+        "need": "Ask the AI for accessible output before it generates",
+        "mechanism": "Maps a chosen component type to a fixed list of accessibility requirements written as prompt text",
+        "action": "Choose form, modal or menu",
+        "result": "Requirement text ready to copy into the AI prompt",
+        "rejection": "Never inspects the generated markup, so it cannot show whether the AI followed the requirements"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-html",
+            "value": "<div onclick=\"save()\">Save</div><input placeholder=\"Email\">"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "2 fail, 0 to check"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-html",
+            "value": "<img src=\"a.png\" alt=\"Team at the launch\"><div role=\"button\" tabindex=\"0\" onclick=\"go()\">Go</div>"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "0 fail, 2 to check. Not done"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-html",
+            "value": "Save button here"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "No HTML tags found. Paste markup that starts with <."
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-html",
+            "value": "<button aria-label=\"Close\"><svg></svg></button>"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "0 fail, 0 to check"
+        }
+      }
+    ]
+  },
+  "completed": true
+}
