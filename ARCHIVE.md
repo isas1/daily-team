@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 77 days recorded.
+Every daily team and the asset it made, newest first. 78 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-22](days/2026-12-22/) | Cousin Line | <a href="days/2026-12-22/"><img src="days/2026-12-22/cover.png" alt="Cousin Line" width="160"></a> [asset](days/2026-12-22/artifact-1.html) |
 | [2026-12-21](days/2026-12-21/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |
 | [2026-12-20](days/2026-12-20/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |
 | [2026-12-19](days/2026-12-19/) | Fail or Ask | <a href="days/2026-12-19/"><img src="days/2026-12-19/cover.png" alt="Fail or Ask" width="160"></a> [asset](days/2026-12-19/artifact-1.html) |

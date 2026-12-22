@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-22",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-22\nSeason: 2026-11-09\n\n1. Air traffic controller\n   Method: Make a still frame that explains the same action as the animation.\n   Stance: Breaks the frame.\n   Temperament: Wants to see the resting frame first.\n2. Architectural model maker\n   Method: Match icon weight to the weight of nearby text.\n   Stance: Insists it must be beautiful.\n   Temperament: Asks for the exact moment the motion should stop.\n3. Medical illustrator\n   Method: Use the same visual rule for every selected item.\n   Stance: Wants it to last.\n   Temperament: Defends a familiar pattern when it helps.\n4. Lunar archivist (future; invented) [guest]\n   Method: Make every saved choice easy to find and reverse.\n   Stance: Speaks for the one who finds it.\n   Temperament: Rejects a claim until the state can be shown.\n\nConstraint: Reduced motion keeps every state usable.\nTask: Upload progress: a progress ring for a media tool that shows how much of a file has uploaded and when it finishes.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "c30f53b67bccfed22ed3e50968548cbdef675edb877333f261ad20d3479c6bf3",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "e7c82686d6d94cf03bf6fc8b"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "Type each person's parents, pick two people, and the page names how they are related.",
+  "concept": "Cousin Line",
+  "plan": "# Cousin Line\n\n## Source\n\nThe source is saved item `e7c82686d6d94cf03bf6fc8b`, a Hacker News title: \"Anthropic and Opus 5.6 safeguards block researching your own family tree.\" The title is a firsthand report. A person tried to work out their own family relations with an AI tool and was refused. Only the title was saved. The comments were not, so the size of the problem and any workaround in the thread are unknown.\n\nOne part of that work stays the same in every family: two people, a shared ancestor, and a count of generations on each side. That part fits on one offline page.\n\nThe baseline is a printed cousin chart. The user finds the shared ancestor, counts generations down each side and reads the cell where the two counts meet. The chart only works once the user already has both counts. It also does not separate half relations from full ones.\n\nComparison with recent projects:\n- No earlier project covers genealogy.\n- The paste, select and button pattern matches Fail or Ask and Clean Split.\n- The spatial form is new: two branches rising to one apex.\n\n## Directions\n\n**1. Cousin Line**\n- Who: a family researcher with notes on who is whose parent.\n- When: they need to say how two named people are related.\n- First action: type one line per person, \"Name: Parent, Parent\", then pick Person A and Person B and press Relate.\n- After: the page shows the relationship name, the shared ancestors and the step count on each side. Copy puts the result on the clipboard.\n- Selected.\n\n**2. Chart Reader**\n- Who: someone who has already counted generations.\n- When: they want the name for that pair of counts.\n- First action: type two numbers.\n- After: the page shows a name such as \"Second cousins twice removed\".\n- Rejected: it only speeds up the last step of the cousin chart. Finding the ancestor and counting are still done by hand.\n\n**3. Ancestor Sheet**\n- Who: a researcher preparing for an archive visit.\n- When: they need a numbered list of one person's ancestors to print.\n- First action: paste the parent lines and choose one person.\n- After: the page shows a numbered ancestor list with gaps marked, ready to print.\n- Rejected: it does not answer how two people are related, which is what the report was trying to do.\n\n## Pitch\n\n**Lead:** Two people. Walk up from each one, same rule both sides, stop where the lines meet. Name the meeting. And name it honestly. If you only wrote down one grandparent, the page should not pretend to know whether they are full cousins or half cousins.\n\n## Clash\n\n**Air traffic controller:** Show me the rest frame first. Two columns, A on the left, B on the right, both rising to one apex. The picture should say \"two up, two up\" before anyone reads a word.\n\n**Medical illustrator:** Then both sides get the identical mark. Same 2px stroke, same step chip, same label position. If one side looks different, people will read it as a different kind of link.\n\n**Architectural model maker:** Let me try the sample. Ada's parents are Cy and Dee. Ben's are Eli and Fay. Cy's parents are Gus and Hal. Eli's are Gus and Ivy. Relate. \"Half first cousins via Gus.\" That reads right.\n\n**Lunar archivist:** Now take out Hal and Ivy. Write \"Cy: Gus\" and \"Eli: Gus.\" Same apex, same counts. What does it say?\n\n**Architectural model maker:** Under a plain count, it says \"First cousins.\" That's wrong, or at least unproven.\n\n**Lunar archivist:** That's the mistake a real researcher makes. The notes are incomplete, so the page has to say Check until the second parents are on record. Name the missing slots so they know what to look up.\n\n**Medical illustrator:** And when the full answer is two ancestors, a couple, both apex labels sit side by side in the same weight. \"Via Gus and Hal.\"\n\n**Architectural model maker:** Where does motion stop? I'd say it never starts. Results swap in place, at a fixed height.\n\n**Air traffic controller:** Agreed. The still frame is the whole explanation, and reduced motion loses nothing.\n\n## Decision\n\nType each person's parents, pick two people, and the page names how they are related.\n\nConcept: Cousin Line\n\nContributions:\n- **Lunar archivist:** the rule that Half needs proof. Half is claimed only when both branch children have a different second parent recorded. Otherwise the result is Check, with the missing parent slots named. The archivist also chose localStorage persistence for the text and the two picks.\n- **Medical illustrator:** one counting walk and one stroke style applied to both selected people. Couples show as paired apex labels of equal weight.\n- **Air traffic controller:** the static inverted-V frame that explains the result without motion.\n- **Architectural model maker:** the trial on the sample, 2px strokes, tabular step chips and a fixed result height so nothing shifts.\n\n## Build notes\n\n1. **Parsing and controls**\n   - Parse `solution-people` one line at a time as \"Name: Parent, Parent\", allowing one or two parents.\n   - Fill the `solution-a` and `solution-b` selects from every name in lines that parse.\n   - On a bad line, have `solution-relate` write \"Line n needs a colon: Name: Parent, Parent\" into `solution-error`.\n   - Other controls: `solution-result`, `solution-steps` and `solution-copy`.\n   - Save the text and both picks to localStorage.\n\n2. **Relationship rule**\n   - Walk breadth-first up from A and from B.\n   - Shared ancestors with the smallest sum of steps form set S.\n   - Let a and b be the step counts from A and from B. Name the result from min(a,b):\n     - 0: direct line (parent, grandparent, great-grandparent).\n     - 1: siblings, or aunt or uncle.\n     - 2 or more: cousins of degree min−1, removed |a−b| times.\n   - If S has two or more people, the relationship is full.\n   - If S has one person, compare the other parent of each branch child:\n     - Both recorded and different: Half.\n     - Either one missing: Check, naming the missing slot.\n   - Primary case:\n     - Fill `solution-people` with these four lines:\n       - Ada: Cy, Dee\n       - Ben: Eli, Fay\n       - Cy: Gus, Hal\n       - Eli: Gus, Ivy\n     - Select Ada and Ben, then press Relate.\n     - `solution-result` reads \"Half first cousins via Gus\".\n\n3. **Layout**\n   - Draw an inline SVG inverted V. A's chain rises on the left and B's on the right, both with 2px ink strokes, ending in apex label(s).\n   - `solution-steps` reads \"Ada 2 up · Ben 2 up\".\n   - Use no transitions. The result block has a fixed height, and Copy writes the result and the steps.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Cousin Line\",\"audience\":\"Family researchers holding their own notes on who is whose parent\",\"problem\":\"A report says AI safeguards block researching your own family tree; the person still needs to know how two relatives are related\",\"interaction\":\"Type one line per person as Name: Parent, Parent, pick Person A and Person B, press Relate, press Copy\",\"outcome\":\"Relationship name, shared ancestor(s), steps up on each side, and Check when the half/full status is not yet recorded\",\"recovery\":\"Bad lines are named by number in an error; adding missing second parents turns Check into a Half or full result\",\"mechanism\":\"Breadth-first walk up from both people; shared ancestors with the smallest step sum form the apex; min and difference of steps give degree and removal; one apex is Half only when both branch children have different recorded second parents\",\"difference\":\"A cousin chart needs the user to find the ancestor and count both sides first and does not separate half relations; here the counts, the ancestor and the half/full check come from the parent lines\",\"whyNow\":\"One saved HN title reports safeguards blocking own family tree research; comments were not saved, so scale and existing workarounds are unknown\",\"sourceIds\":[\"e7c82686d6d94cf03bf6fc8b\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Known baseline: count generations by hand from notes and read a printed cousin chart; the saved material names no workaround\",\"gap\":\"The chart starts from counts the user must already have and has no half-relation cell\",\"improvement\":\"Counting both sides and locating the ancestor drop from manual steps to one Relate press; incomplete parent records give Check instead of a full-cousin claim\",\"signal\":\"safeguards block researching your own family tree\"},\"craft\":{\"rule\":\"Lunar archivist, rejects a claim until the state can be shown: with a single shared ancestor, Half is claimed only if both branch children have different recorded second parents; a missing parent sets Check and names the empty slot\",\"design\":\"Work surface: inline SVG inverted V, A left and B right rising to apex labels, 2px ink strokes, tabular step chips. Phone: People, A, B, Relate, result+Copy pinned, then the V. Mono names, sans labels, ink on paper, amber Check, red error, blue focus. About 32 words. No motion\",\"trial\":{\"start\":\"Sample: Ada: Cy, Dee / Ben: Eli, Fay / Cy: Gus / Eli: Gus; A Ada, B Ben\",\"action\":\"Press Relate\",\"result\":\"Check: one shared ancestor, Gus; second parent of Cy and Eli not recorded; steps Ada 2 up, Ben 2 up\",\"mistake\":\"Reading the Check result as first cousins and copying it into a tree\",\"recovery\":\"Edit lines to Cy: Gus, Hal and Eli: Gus, Ivy, press Relate; result becomes Half first cousins via Gus, picks stay Ada and Ben\"}},\"alternatives\":[{\"name\":\"Cousin Line\",\"need\":\"Name how two people are related from parent notes\",\"mechanism\":\"Walk up both sides, meet at the nearest shared ancestors, count steps, verify half or full from recorded parents\",\"action\":\"Type parent lines, pick two people, press Relate\",\"result\":\"Relationship name, shared ancestor(s), steps per side, Copy\",\"rejection\":\"Selected: it replaces both manual counting and chart lookup and refuses an unproven half/full claim\"},{\"name\":\"Chart Reader\",\"need\":\"Name a relation from known generation counts\",\"mechanism\":\"Table lookup of degree and removal from two integers\",\"action\":\"Type generations for A and for B\",\"result\":\"A name such as Second cousins twice removed\",\"rejection\":\"Only speeds the last step of the cousin chart; finding the ancestor and counting stay manual\"},{\"name\":\"Ancestor Sheet\",\"need\":\"A printable numbered list of one person's ancestors\",\"mechanism\":\"Ahnentafel numbering from parent lines with gaps marked\",\"action\":\"Paste parent lines and choose one person\",\"result\":\"Numbered ancestor list with missing slots, ready to print\",\"rejection\":\"Does not answer how two people are related, which the report was attempting\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-people\",\"value\":\"Ada: Cy, Dee\\nBen: Eli, Fay\\nCy: Gus, Hal\\nEli: Gus, Ivy\"},{\"action\":\"select\",\"target\":\"solution-a\",\"value\":\"Ada\"},{\"action\":\"select\",\"target\":\"solution-b\",\"value\":\"Ben\"},{\"action\":\"click\",\"target\":\"solution-relate\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Half first cousins via Gus\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-people\",\"value\":\"Ada: Cy, Dee\\nCy: Gus, Hal\\nEli: Gus, Hal\\nBen: Eli, Fay\\nKim: Ben\"},{\"action\":\"select\",\"target\":\"solution-a\",\"value\":\"Ada\"},{\"action\":\"select\",\"target\":\"solution-b\",\"value\":\"Kim\"},{\"action\":\"click\",\"target\":\"solution-relate\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"First cousins once removed via Gus and Hal\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-people\",\"value\":\"Ada: Cy, Dee\\nCy Gus, Hal\\nEli: Gus, Hal\\nBen: Eli, Fay\"},{\"action\":\"select\",\"target\":\"solution-a\",\"value\":\"Ada\"},{\"action\":\"select\",\"target\":\"solution-b\",\"value\":\"Ben\"},{\"action\":\"click\",\"target\":\"solution-relate\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Line 2 needs a colon: Name: Parent, Parent\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-people\",\"value\":\"Ada: Cy, Dee\\nCy: Gus, Hal\\nEli: Gus, Hal\\nBen: Eli, Fay\"},{\"action\":\"select\",\"target\":\"solution-a\",\"value\":\"Ada\"},{\"action\":\"select\",\"target\":\"solution-b\",\"value\":\"Ben\"},{\"action\":\"click\",\"target\":\"solution-relate\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"First cousins via Gus and Hal\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "64519e76e6d85918450a88bbf7ace2d42308a6d94928c476f729b1c9dfd5cfd2",
+      "solutionCheck": {
+        "artifactHash": "64519e76e6d85918450a88bbf7ace2d42308a6d94928c476f729b1c9dfd5cfd2",
+        "casesHash": "54524a672a43b1475f975b4572ef7c74cba3770c5eb26e52d6721015c7cd273e",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Cousin Line",
+    "audience": "Family researchers holding their own notes on who is whose parent",
+    "problem": "A report says AI safeguards block researching your own family tree; the person still needs to know how two relatives are related",
+    "interaction": "Type one line per person as Name: Parent, Parent, pick Person A and Person B, press Relate, press Copy",
+    "outcome": "Relationship name, shared ancestor(s), steps up on each side, and Check when the half/full status is not yet recorded",
+    "recovery": "Bad lines are named by number in an error; adding missing second parents turns Check into a Half or full result",
+    "mechanism": "Breadth-first walk up from both people; shared ancestors with the smallest step sum form the apex; min and difference of steps give degree and removal; one apex is Half only when both branch children have different recorded second parents",
+    "difference": "A cousin chart needs the user to find the ancestor and count both sides first and does not separate half relations; here the counts, the ancestor and the half/full check come from the parent lines",
+    "whyNow": "One saved HN title reports safeguards blocking own family tree research; comments were not saved, so scale and existing workarounds are unknown",
+    "sourceIds": [
+      "e7c82686d6d94cf03bf6fc8b"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Known baseline: count generations by hand from notes and read a printed cousin chart; the saved material names no workaround",
+      "gap": "The chart starts from counts the user must already have and has no half-relation cell",
+      "improvement": "Counting both sides and locating the ancestor drop from manual steps to one Relate press; incomplete parent records give Check instead of a full-cousin claim",
+      "signal": "safeguards block researching your own family tree"
+    },
+    "craft": {
+      "rule": "Lunar archivist, rejects a claim until the state can be shown: with a single shared ancestor, Half is claimed only if both branch children have different recorded second parents; a missing parent sets Check and names the empty slot",
+      "design": "Work surface: inline SVG inverted V, A left and B right rising to apex labels, 2px ink strokes, tabular step chips. Phone: People, A, B, Relate, result+Copy pinned, then the V. Mono names, sans labels, ink on paper, amber Check, red error, blue focus. About 32 words. No motion",
+      "trial": {
+        "start": "Sample: Ada: Cy, Dee / Ben: Eli, Fay / Cy: Gus / Eli: Gus; A Ada, B Ben",
+        "action": "Press Relate",
+        "result": "Check: one shared ancestor, Gus; second parent of Cy and Eli not recorded; steps Ada 2 up, Ben 2 up",
+        "mistake": "Reading the Check result as first cousins and copying it into a tree",
+        "recovery": "Edit lines to Cy: Gus, Hal and Eli: Gus, Ivy, press Relate; result becomes Half first cousins via Gus, picks stay Ada and Ben"
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Cousin Line",
+        "need": "Name how two people are related from parent notes",
+        "mechanism": "Walk up both sides, meet at the nearest shared ancestors, count steps, verify half or full from recorded parents",
+        "action": "Type parent lines, pick two people, press Relate",
+        "result": "Relationship name, shared ancestor(s), steps per side, Copy",
+        "rejection": "Selected: it replaces both manual counting and chart lookup and refuses an unproven half/full claim"
+      },
+      {
+        "name": "Chart Reader",
+        "need": "Name a relation from known generation counts",
+        "mechanism": "Table lookup of degree and removal from two integers",
+        "action": "Type generations for A and for B",
+        "result": "A name such as Second cousins twice removed",
+        "rejection": "Only speeds the last step of the cousin chart; finding the ancestor and counting stay manual"
+      },
+      {
+        "name": "Ancestor Sheet",
+        "need": "A printable numbered list of one person's ancestors",
+        "mechanism": "Ahnentafel numbering from parent lines with gaps marked",
+        "action": "Paste parent lines and choose one person",
+        "result": "Numbered ancestor list with missing slots, ready to print",
+        "rejection": "Does not answer how two people are related, which the report was attempting"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-people",
+            "value": "Ada: Cy, Dee\nBen: Eli, Fay\nCy: Gus, Hal\nEli: Gus, Ivy"
+          },
+          {
+            "action": "select",
+            "target": "solution-a",
+            "value": "Ada"
+          },
+          {
+            "action": "select",
+            "target": "solution-b",
+            "value": "Ben"
+          },
+          {
+            "action": "click",
+            "target": "solution-relate"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Half first cousins via Gus"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-people",
+            "value": "Ada: Cy, Dee\nCy: Gus, Hal\nEli: Gus, Hal\nBen: Eli, Fay\nKim: Ben"
+          },
+          {
+            "action": "select",
+            "target": "solution-a",
+            "value": "Ada"
+          },
+          {
+            "action": "select",
+            "target": "solution-b",
+            "value": "Kim"
+          },
+          {
+            "action": "click",
+            "target": "solution-relate"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "First cousins once removed via Gus and Hal"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-people",
+            "value": "Ada: Cy, Dee\nCy Gus, Hal\nEli: Gus, Hal\nBen: Eli, Fay"
+          },
+          {
+            "action": "select",
+            "target": "solution-a",
+            "value": "Ada"
+          },
+          {
+            "action": "select",
+            "target": "solution-b",
+            "value": "Ben"
+          },
+          {
+            "action": "click",
+            "target": "solution-relate"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Line 2 needs a colon: Name: Parent, Parent"
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-people",
+            "value": "Ada: Cy, Dee\nCy: Gus, Hal\nEli: Gus, Hal\nBen: Eli, Fay"
+          },
+          {
+            "action": "select",
+            "target": "solution-a",
+            "value": "Ada"
+          },
+          {
+            "action": "select",
+            "target": "solution-b",
+            "value": "Ben"
+          },
+          {
+            "action": "click",
+            "target": "solution-relate"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "First cousins via Gus and Hal"
+        }
+      }
+    ]
+  },
+  "completed": true
+}

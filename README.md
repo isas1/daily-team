@@ -13,15 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-21: Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
+### 2026-12-22: Cousin Line
 
-<a href="days/2026-12-21/"><img src="days/2026-12-21/team.png" alt="Team for 2026-12-21: Railway signaller · Camera operator · Ergonomist · Slate tortoise" width="100%"></a>
+<a href="days/2026-12-22/"><img src="days/2026-12-22/team.png" alt="Team for 2026-12-22: Air traffic controller · Architectural model maker · Medical illustrator · Lunar archivist" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-No asset today. No saved lead shows a concrete problem the team can solve.
+**Decision:** Type each person's parents, pick two people, and the page names how they are related.
 
-[Open the day](days/2026-12-21/) · [Archive](ARCHIVE.md)
+<a href="days/2026-12-22/"><img src="days/2026-12-22/cover.png" alt="Designed cover for Cousin Line" width="100%"></a>
+
+[Open the day](days/2026-12-22/) · [Use it](https://isas1.github.io/daily-team/2026-12-22/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -41,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-22](days/2026-12-22/) | <a href="days/2026-12-22/"><img src="days/2026-12-22/cover.png" alt="Cousin Line" width="160"></a> | Cousin Line | Air traffic controller · Architectural model maker · Medical illustrator · Lunar archivist |
 | [2026-12-21](days/2026-12-21/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Railway signaller · Camera operator · Ergonomist · Slate tortoise |
 | [2026-12-20](days/2026-12-20/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Furniture restorer · Weather forecaster · Science demonstrator · Johannes Kepler |
 | [2026-12-19](days/2026-12-19/) | <a href="days/2026-12-19/"><img src="days/2026-12-19/cover.png" alt="Fail or Ask" width="160"></a> | Fail or Ask | Voice interface designer · Kite maker · Simulation modeller · Mars relay technician |
 | [2026-12-18](days/2026-12-18/) | <a href="days/2026-12-18/"><img src="days/2026-12-18/cover.png" alt="True Square" width="160"></a> | True Square | Systems ecologist · Optical technician · Letter cutter · Silver heron |
 | [2026-12-17](days/2026-12-17/) | <a href="days/2026-12-17/"><img src="days/2026-12-17/cover.png" alt="Patch Line" width="160"></a> | Patch Line | Seismologist · Puzzle setter · Hydrologist · Asteroid workshop tutor |
 | [2026-12-16](days/2026-12-16/) | <a href="days/2026-12-16/"><img src="days/2026-12-16/cover.png" alt="Clean Split" width="160"></a> | Clean Split | Paper engineer · Braille transcriber · Silversmith · Icarus |
-| [2026-12-15](days/2026-12-15/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Escape room designer · Planetarium presenter · Precision machinist · Tidal library custodian |
 
-[All 77 days](ARCHIVE.md)
+[All 78 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

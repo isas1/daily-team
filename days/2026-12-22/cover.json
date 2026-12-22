@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "4ed40045751decf343af75da6e2f5ffb96fec5c953da1a54c834bc95f1c855e4",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n**Air traffic controller:** Uses the resting frame as the whole cover. One inverted V shows the result before any label is read. Ada sits at the left foot, Ben at the right foot and Gus at the apex.\n\n**Architectural model maker:** Sets the stroke and stop rules. The V uses an 8px ink stroke so it reads in a 160px thumbnail. 2px hairlines mark the generation levels. Nothing on the page implies motion, and the frame ends where the lines meet.\n\n**Medical illustrator:** Applies one visual rule to both selected people. Each side has the same stroke, node size, \"2 up\" chip and label position. Neither branch reads as a different kind of link.\n\n**Lunar archivist (future; invented):** Makes the unproven claim visible. Each branch child, Cy and Eli, has an empty second-parent slot drawn as a dashed amber ring. The cover shows the Check state and does not assert a full or half relation.\n\n**Lead's choice**\n\n- **Composition:**\n  - The title \"Cousin Line\" sits on the left in two stacked lines at 150px.\n  - The right half holds the inverted V. It rises 380px from two feet to one apex.\n  - Hairline level guides sit behind the V.\n  - The margin is 72px on all sides.\n- **Palette:**\n  - Paper #F3EEE3\n  - Navy #0E2A47 for the line ink and the title\n  - Red #BE4D4D only for the apex ring and the date rule\n  - Amber #C98A1B for the two missing-parent slots\n- **Type:**\n  - `Cover Headline` for \"Cousin Line\".\n  - `Cover Text` for the descriptor, the names, the tabular step chips and the date.",
+  "width": 1200,
+  "height": 630
+}
