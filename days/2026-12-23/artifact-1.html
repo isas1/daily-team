@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owned Card</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --paper:#f6f3ec; --field:#fffdf8; --muted:#4f4f4f;
+    --amber:#8a5a00; --red:#b3261e; --focus:#1d5fd1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  main{max-width:46rem;margin:0 auto;padding:1rem 1rem 0}
+  header{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}
+  h1{font-size:1.35rem;margin:0}
+  .lede{margin:0;color:var(--muted);font-size:.95rem;flex-basis:100%}
+  form{margin:0}
+  .row{display:grid;grid-template-columns:14ch minmax(0,1fr) 8ch;grid-template-areas:"l i s";gap:.25rem .9rem;align-items:center;padding:.6rem 0}
+  .row label{grid-area:l;font-weight:600;font-size:.875rem}
+  .row input{grid-area:i}
+  .st{grid-area:s;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .rec{padding-bottom:.7rem}
+  .rec input{font-family:inherit;font-size:1.15rem;font-weight:600}
+  input{width:100%;min-width:0;font:0.95rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--field);border:1px solid #6b6b6b;border-radius:3px;padding:.5rem .55rem}
+  input::placeholder{color:#6e6a62}
+  .beam{display:flex;gap:6px;height:2px;margin-bottom:.15rem}
+  .beam span{flex:1;background:var(--ink)}
+  .beam span.vague{background:repeating-linear-gradient(90deg,var(--amber) 0 6px,transparent 6px 11px)}
+  .beam span.missing{background:transparent}
+  .foot{border-top:2px solid var(--ink)}
+  .foot:first-of-type{border-top-color:transparent}
+  .foot[data-state="vague"]{border-top-style:dashed;border-top-color:var(--amber)}
+  .foot[data-state="missing"]{border-top-color:transparent}
+  .foot[data-state="vague"] .st{color:var(--amber)}
+  .foot[data-state="missing"] .st{color:var(--red)}
+  .foot[data-state="vague"] input{border-color:var(--amber)}
+  .foot[data-state="missing"] input{border-color:var(--red)}
+  .bar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid #bdb8ad;padding:.7rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.5rem .6rem;align-items:center;margin-top:.4rem}
+  button{font:inherit;font-weight:600;min-height:44px;padding:0 1.1rem;border-radius:3px;border:2px solid var(--ink);cursor:pointer}
+  #solution-check{background:var(--ink);color:var(--paper)}
+  #solution-copy,#demo-load{background:transparent;color:var(--ink)}
+  #demo-load{margin-left:auto}
+  #solution-result{display:block;flex-basis:100%;font-weight:600}
+  #solution-result:empty{display:none}
+  #solution-error{flex-basis:100%;margin:0;color:var(--red);font-weight:600}
+  #solution-error:empty,#copy-status:empty{display:none}
+  #copy-status{font-size:.9rem;color:var(--muted)}
+  #copy-box{width:100%;min-height:9rem;font:0.85rem/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid #6b6b6b;padding:.5rem}
+  #copy-box[hidden]{display:none}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  input:focus-visible{outline-offset:1px}
+  details{margin:1rem 0 2rem;font-size:.9rem}
+  summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  details ul{padding-left:1.1rem;margin:.3rem 0}
+  a{color:var(--focus)}
+  @media (max-width:34rem){
+    .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l s" "i i"}
+    .rec{grid-template-areas:"l l" "i i"}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Owned Card</h1>
+    <p class="lede">Check a recommendation's five answers.</p>
+  </header>
+
+  <form id="card" novalidate>
+    <div class="row rec">
+      <label for="solution-rec">Recommendation</label>
+      <input id="solution-rec" type="text" autocomplete="off" placeholder="Move standup to 10:00" aria-describedby="solution-error">
+    </div>
+    <div class="beam" id="beam" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="row foot" id="row-evidence">
+      <label for="solution-evidence">Evidence</label>
+      <input id="solution-evidence" type="text" autocomplete="off" placeholder="Based on your data" aria-describedby="st-evidence">
+      <span class="st" id="st-evidence"></span>
+    </div>
+    <div class="row foot" id="row-assumption">
+      <label for="solution-assumption">Assumption</label>
+      <input id="solution-assumption" type="text" autocomplete="off" placeholder="Most of the team starts at 9:30" aria-describedby="st-assumption">
+      <span class="st" id="st-assumption"></span>
+    </div>
+    <div class="row foot" id="row-impact">
+      <label for="solution-impact">Impact</label>
+      <input id="solution-impact" type="text" autocomplete="off" placeholder="Two people lose a focus hour" aria-describedby="st-impact">
+      <span class="st" id="st-impact"></span>
+    </div>
+    <div class="row foot" id="row-control">
+      <label for="solution-control">Control</label>
+      <input id="solution-control" type="text" autocomplete="off" placeholder="Keep 9:00 or choose another time" aria-describedby="st-control">
+      <span class="st" id="st-control"></span>
+    </div>
+    <div class="row foot" id="row-rationale">
+      <label for="solution-rationale">Rationale</label>
+      <input id="solution-rationale" type="text" autocomplete="off" placeholder="Fewer late joins" aria-describedby="st-rationale">
+      <span class="st" id="st-rationale"></span>
+    </div>
+
+    <div class="bar">
+      <button id="solution-check" type="submit">Check</button>
+      <button id="solution-copy" type="button">Copy</button>
+      <button id="demo-load" type="button">Demo</button>
+      <span id="copy-status" role="status" aria-live="polite"></span>
+      <output id="solution-result" for="solution-rec solution-evidence solution-assumption solution-impact solution-control solution-rationale" role="status" aria-live="polite"></output>
+      <p id="solution-error" role="alert"></p>
+      <textarea id="copy-box" readonly hidden aria-label="Card text"></textarea>
+    </div>
+  </form>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Watch restorer (lead): a status word on each row and a label column sized to fit "Recommendation".</li>
+      <li>Furniture designer: filler phrases stripped before grading, plus the digit test for Evidence. Together they produce the vague state.</li>
+      <li>Cabinet maker: the footing form, a break in the 2px rule for each open slot, and one ordered next step.</li>
+      <li>Orbital mechanic (guest): an error that keeps every field filled, the next-step wording, and Copy as a markdown card.</li>
+    </ul>
+    <p>Method source: <a href="https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/" rel="noopener noreferrer">Designing AI Recommendations Users Can Own</a> (Smashing Magazine). Placeholders and the Demo button use local sample data. No AI or account is connected.</p>
+  </details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var SLOTS = [
+    {k:"evidence",   name:"Evidence",   next:"give Evidence a number or count."},
+    {k:"assumption", name:"Assumption", next:"state the Assumption."},
+    {k:"impact",     name:"Impact",     next:"name the Impact."},
+    {k:"control",    name:"Control",    next:"add a way to change or undo."},
+    {k:"rationale",  name:"Rationale",  next:"say why this, not another."}
+  ];
+  var FILLER = ["based on your data","based on your usage","for you","personalized","we think","our ai","recommended"];
+  var FILLER_RE = FILLER.map(function(f){ return new RegExp("\\b" + f.replace(/ /g,"\\s+") + "\\b","g"); });
+  var CONTROL_RE = /\b(undo|change|edit|choose|keep|dismiss|skip|adjust|turn\s+off|opt\s+out)\w*/;
+
+  var DEMO = {
+    rec:"Move standup to 10:00",
+    evidence:"Based on your data",
+    assumption:"Most of the team starts at 9:30",
+    impact:"Two people lose a focus hour",
+    control:"Keep 9:00 or choose another time",
+    rationale:"Fewer late joins"
+  };
+
+  function $(id){ return document.getElementById(id); }
+  var form = $("card"), recEl = $("solution-rec"), resultEl = $("solution-result"),
+      errorEl = $("solution-error"), copyStatus = $("copy-status"), copyBox = $("copy-box"),
+      beamSegs = $("beam").children;
+
+  function strip(text){
+    var t = " " + text.toLowerCase() + " ";
+    for (var i = 0; i < FILLER_RE.length; i++) t = t.replace(FILLER_RE[i], " ");
+    return t;
+  }
+  function wordCount(t){
+    return t.split(/\s+/).filter(function(w){ return /[a-z0-9]/.test(w); }).length;
+  }
+  function grade(k, value){
+    if (!value.trim()) return "missing";
+    var t = strip(value);
+    var ok = wordCount(t) >= 2;
+    if (k === "evidence") ok = ok && /\d/.test(t);
+    if (k === "control") ok = ok && CONTROL_RE.test(t);
+    return ok ? "answered" : "vague";
+  }
+
+  function evaluate(){
+    var states = {}, count = 0, firstOpen = null;
+    SLOTS.forEach(function(s){
+      var st = grade(s.k, $("solution-" + s.k).value);
+      states[s.k] = st;
+      if (st === "answered") count++;
+      else if (!firstOpen) firstOpen = s;
+    });
+    var line = count === 5
+      ? "Owned: 5 of 5 answered."
+      : "Not owned: " + count + " of 5. Next: " + firstOpen.next;
+    return {states:states, count:count, firstOpen:firstOpen, line:line};
+  }
+
+  function render(r){
+    SLOTS.forEach(function(s, i){
+      var st = r.states[s.k];
+      $("row-" + s.k).setAttribute("data-state", st);
+      $("st-" + s.k).textContent = st;
+      beamSegs[i].className = st === "answered" ? "" : st;
+    });
+    resultEl.textContent = r.line;
+  }
+
+  // Blank recommendation: show the error, keep the result and all fields unchanged.
+  function blankRec(){
+    if (recEl.value.trim()) return false;
+    errorEl.textContent = "Type the recommendation first.";
+    recEl.focus();
+    return true;
+  }
+
+  function check(){
+    copyStatus.textContent = "";
+    copyBox.hidden = true;
+    if (blankRec()) return null;
+    errorEl.textContent = "";
+    var r = evaluate();
+    render(r);
+    return r;
+  }
+
+  function cardText(r){
+    var lines = ["## " + recEl.value.trim()];
+    SLOTS.forEach(function(s){
+      var v = $("solution-" + s.k).value.trim();
+      var open = r.states[s.k] !== "answered";
+      lines.push("- " + s.name + ": " + (v ? v + (open ? " (open)" : "") : "(open)"));
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function fallbackCopy(text){
+    copyBox.value = text;
+    copyBox.hidden = false;
+    copyBox.focus();
+    copyBox.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ok) {
+      copyBox.hidden = true;
+      $("solution-copy").focus();
+      copyStatus.textContent = "Copied.";
+    } else {
+      copyStatus.textContent = "Copy blocked. Press Ctrl+C on the selected text.";
+    }
+  }
+
+  function copy(){
+    var r = check();
+    if (!r) return;
+    var text = cardText(r);
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){
+          copyStatus.textContent = "Copied.";
+        }, function(){ fallbackCopy(text); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+  }
+
+  function loadDemo(){
+    recEl.value = DEMO.rec;
+    SLOTS.forEach(function(s){ $("solution-" + s.k).value = DEMO[s.k]; });
+    check();
+    $("solution-evidence").focus();
+  }
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); check(); });
+  form.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); }
+  });
+  $("solution-copy").addEventListener("click", copy);
+  $("demo-load").addEventListener("click", loadDemo);
+  recEl.addEventListener("input", function(){ if (recEl.value.trim()) errorEl.textContent = ""; });
+})();
+</script>
+</body>
+</html>

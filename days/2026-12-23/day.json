@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-23",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-23\nSeason: 2026-11-09\n\n1. Watch restorer\n   Method: Make the active state clear without relying on color.\n   Stance: Cuts until only the core is left.\n   Temperament: Tests the longest label in the room.\n2. Furniture designer\n   Method: Check the quiet parts before adding another accent.\n   Stance: Defends the material.\n   Temperament: Interrupts with a counterexample, then listens.\n3. Cabinet maker\n   Method: Keep the moving part inside a steady layout.\n   Stance: Pushes toward the strange.\n   Temperament: Keeps asking which action matters most.\n4. Orbital mechanic (future; invented) [guest]\n   Method: Keep controls clear while the whole frame moves.\n   Stance: Guards the feeling it leaves behind.\n   Temperament: Names what improved before asking for more.\n\nConstraint: A failed action always offers a useful next step.\nTask: Content tags: a tag input for a publishing tool that adds, edits, and removes labels from a draft.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "58af97bbbb3c9616de6c52540549813799f228f24725a8a29a0df4ad51507b27",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "72346c7a9f9d24de762f68c3"
+    ]
+  },
+  "status": "ok",
+  "error": null,
+  "decision": "You write a recommendation and its five supporting answers, press Check, and see which answer is missing.",
+  "concept": "Owned Card",
+  "plan": "## Pitch\n\n**Watch restorer:** Five questions. Five rows. Each row says *answered*, *vague* or *missing* in words, so the state never depends on color. I cut everything else. The longest label is Recommendation, at 14 characters, and I'm sizing the label column to fit it.\n\n**Furniture designer:** The weak point is the quiet text. \"Based on your data\" looks like evidence and holds nothing. I'd strip filler before a slot counts. A filled box can still be empty.\n\n**Cabinet maker:** Which action matters most? The next fix. The result gives one next step, the first open question in order. I'd make it strange: the recommendation sits on five footings, and a missing footing shows as a break in the rule under it.\n\n**Orbital mechanic:** What improved: one Check replaces five separate judgments. What I guard is the feeling afterward. A person should leave holding a card they can paste into a spec, with Copy, and not a scolding.\n\n## Clash\n\n**Cabinet maker:** Trying it. Recommendation \"Move standup to 10:00\". Evidence \"Based on your data\". Everything else filled. A plain checklist calls that five of five.\n\n**Furniture designer:** And that's the mistake people make. They type the phrase the product already shows and tick the box. Strip \"based on your data\", and Evidence is empty.\n\n**Watch restorer:** Then the row reads *vague*. It shouldn't read *missing*, because the person did type something. Different word, different fix.\n\n**Furniture designer:** Wait. \"Uses your history\" passes the filler list. So Evidence also needs a digit. A count, a day total, a price.\n\n**Orbital mechanic:** Good, that's checkable. Now the failed Check has to hand them the next move. \"Next: give Evidence a number or count.\" It should never stop at \"Not owned.\"\n\n**Cabinet maker:** One next step only. Evidence before Assumption before Impact. Same order as the article's five questions.\n\n**Watch restorer:** Control gets the same treatment. \"Settings\" alone isn't a control. It needs a verb: undo, change, choose, keep, dismiss, turn off.\n\n**Orbital mechanic:** If the recommendation line is blank, Check says \"Type the recommendation first.\" and keeps their five answers in place.\n\n## Decision\n\nYou write a recommendation and its five supporting answers, press Check, and see which answer is missing.\n\nConcept: Owned Card\n\n- **Watch restorer:** word status per row (answered, vague, missing) and a label column sized to fit \"Recommendation\".\n- **Furniture designer:** the filler-strip rule, plus the digit test for Evidence. Together they produce the *vague* state.\n- **Cabinet maker:** the footing form, with a break in the 2px rule under each open slot, and the single ordered next step.\n- **Orbital mechanic:** the error that keeps the fields filled, the wording of each next step, and Copy as a markdown card.\n\n## Build notes\n\n1. Build one form with these IDs: solution-rec, solution-evidence, solution-assumption, solution-impact, solution-control, solution-rationale, solution-check, solution-copy, solution-result, solution-error.\n   - Inputs start empty and are not persisted.\n   - Ctrl+Enter triggers Check.\n2. Grade each slot:\n   - Lowercase it, then remove these filler phrases: based on your data, based on your usage, for you, personalized, we think, our ai, recommended.\n   - A slot is answered when at least 2 words remain.\n   - Evidence also needs a digit.\n   - Control also needs one of these verbs: undo, change, edit, choose, keep, dismiss, skip, adjust, turn off, opt out.\n   - A slot that has text but fails is vague. An empty slot is missing.\n   - The result reads \"Owned: 5 of 5 answered.\" or \"Not owned: k of 5. Next: …\". The next step comes from the first open slot in E, A, I, C, R order:\n     - Evidence: \"give Evidence a number or count.\"\n     - Assumption: \"state the Assumption.\"\n     - Impact: \"name the Impact.\"\n     - Control: \"add a way to change or undo.\"\n     - Rationale: \"say why this, not another.\"\n   - A blank recommendation shows \"Type the recommendation first.\" in solution-error and leaves the result and fields unchanged.\n3. Layout:\n   - The recommendation sits over a 2px ink rule.\n   - The five footing rows sit beneath it in a 14ch label column with mono answers.\n   - Each open row breaks the rule above it and shows its status word.\n   - Copy writes a markdown card with the title and five labeled lines, and appends \"(open)\" to failed lines.\n   - First case for the builder: fill rec \"Switch to annual plan\", evidence \"You used it 22 of 30 days\", assumption \"Your usage stays the same\", impact \"Saves $36 a year\", control \"Change or undo in Billing\", rationale \"Monthly costs more at your usage\", click Check. solution-result shows \"Owned: 5 of 5 answered.\"\n\n```json\n{\"schemaVersion\":1,\"name\":\"Owned Card\",\"audience\":\"UX practitioners and product writers designing an AI recommendation screen\",\"problem\":\"An AI recommendation can ship without the evidence, assumptions, impact, controls and rationale a person needs to decide and own the next step\",\"interaction\":\"Type the recommendation and its five answers, press Check or Ctrl+Enter, read the row marks and next step, press Copy\",\"outcome\":\"Each row reads answered, vague or missing; one line gives Owned or Not owned with k of 5 and the single next fix; Copy gives a markdown card\",\"recovery\":\"A blank recommendation shows Type the recommendation first. and keeps all five answers; fixing a vague row and pressing Check again updates the count\",\"mechanism\":\"Filler phrases are stripped before grading; Evidence needs a digit and Control a change verb; open slots break the rule under the recommendation; the first open slot in E,A,I,C,R order sets the next step\",\"difference\":\"Nearest approach is applying the article's five-question diagnostic by hand; Owned Card marks all five in one Check and flags filler evidence such as based on your data as vague instead of passing it\",\"whyNow\":\"Smashing Magazine published the five-question diagnostic on 2026-12-22; this shows a documented design method, not measured demand\",\"sourceIds\":[\"72346c7a9f9d24de762f68c3\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Apply the article's five-question diagnostic by hand: evidence, assumptions, impacts, controls, rationales\",\"gap\":\"A hand pass leaves no per-question record and can count filler such as based on your data as evidence\",\"improvement\":\"One Check marks five rows and names the first open one; a filler-only Evidence slot reads vague and the result gives its next step\",\"signal\":\"AI recommendations work best when the interface gives people what they need to make informed decisions\"},\"craft\":{\"rule\":\"Furniture designer, check the quiet parts: filler phrases are stripped before a slot counts, Evidence also needs a digit and Control a verb like undo or choose. A filled slot can still grade vague, lowering k and setting the next step\",\"design\":\"Work surface: recommendation over a 2px ink rule on five footing rows, rule broken under open slots, status words per row. Phone: Recommendation, five fields, Check, result+Copy pinned. Mono answers, sans labels, ink on paper, amber vague, red missing, blue focus. About 30 words. No motion\",\"trial\":{\"start\":\"Fresh page, all fields empty\",\"action\":\"Recommendation Move standup to 10:00, Evidence Based on your data, Assumption Most of the team starts at 9:30, Impact Two people lose a focus hour, Control Keep 9:00 or choose another time, Rationale Fewer late joins, press Check\",\"result\":\"Evidence row reads vague, rule breaks above it; result reads Not owned: 4 of 5 with the Evidence next step\",\"mistake\":\"Person treats the typed phrase based on your data as evidence, or presses Check with the recommendation blank\",\"recovery\":\"Replace Evidence with a count such as 6 late joins in 10 standups and press Check; the row reads answered and the result returns to Owned: 5 of 5 answered.\"}},\"alternatives\":[{\"name\":\"Owned Card\",\"need\":\"Check one recommendation against all five questions before it ships\",\"mechanism\":\"Filler strip, digit and verb tests grade five slots; first open slot gives the next step; Copy exports a card\",\"action\":\"Type the recommendation and five answers, press Check\",\"result\":\"Five rows marked answered, vague or missing, a k of 5 verdict with one next fix, and a copyable card\",\"rejection\":\"Selected: it catches filler evidence a hand checklist passes and always returns a next step\"},{\"name\":\"Gap Tally\",\"need\":\"Find which question is most often unanswered across many recommendation screens\",\"mechanism\":\"Lines like Checkout: E C are parsed; missing letters are counted per question and sorted\",\"action\":\"Paste one line per screen with the letters it answers, press Tally\",\"result\":\"A ranked count of missing questions and the screens missing each\",\"rejection\":\"The person has already judged each question; the tool only counts, so filler still passes\"},{\"name\":\"Copy Scan\",\"need\":\"Audit already-shipped recommendation copy without rewriting it into fields\",\"mechanism\":\"Cue words such as because, assumes, you can, if map sentences to questions and highlight them\",\"action\":\"Paste the screen copy as one block, press Scan\",\"result\":\"Sentences highlighted by question with unmatched questions listed\",\"rejection\":\"Cue words give false matches; it cannot tell a real answer from a phrase that sounds like one\"}],\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rec\",\"value\":\"Switch to annual plan\"},{\"action\":\"fill\",\"target\":\"solution-evidence\",\"value\":\"You used it 22 of 30 days\"},{\"action\":\"fill\",\"target\":\"solution-assumption\",\"value\":\"Your usage stays the same\"},{\"action\":\"fill\",\"target\":\"solution-impact\",\"value\":\"Saves $36 a year\"},{\"action\":\"fill\",\"target\":\"solution-control\",\"value\":\"Change or undo in Billing\"},{\"action\":\"fill\",\"target\":\"solution-rationale\",\"value\":\"Monthly costs more at your usage\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Owned: 5 of 5 answered.\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rec\",\"value\":\"Move standup to 10:00\"},{\"action\":\"fill\",\"target\":\"solution-evidence\",\"value\":\"Based on your data\"},{\"action\":\"fill\",\"target\":\"solution-assumption\",\"value\":\"Most of the team starts at 9:30\"},{\"action\":\"fill\",\"target\":\"solution-impact\",\"value\":\"Two people lose a focus hour\"},{\"action\":\"fill\",\"target\":\"solution-control\",\"value\":\"Keep 9:00 or choose another time\"},{\"action\":\"fill\",\"target\":\"solution-rationale\",\"value\":\"Fewer late joins\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Not owned: 4 of 5. Next: give Evidence a number or count.\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-evidence\",\"value\":\"12 visits\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"Type the recommendation first.\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-rec\",\"value\":\"Try the 8:15 train\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Not owned: 1 of 5. Next: state the Assumption.\"}}]}\n```",
+  "planProblems": [],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "970399def875ecd7375a8426caede54632ef47934018ba1ba241daeb0dc9bc7d",
+      "solutionCheck": {
+        "artifactHash": "970399def875ecd7375a8426caede54632ef47934018ba1ba241daeb0dc9bc7d",
+        "casesHash": "0796a29885889b3c2dcfdef3cf9ad0a22f40cbd8b33f52b26f8ac1b01cf1cf16",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Owned Card",
+    "audience": "UX practitioners and product writers designing an AI recommendation screen",
+    "problem": "An AI recommendation can ship without the evidence, assumptions, impact, controls and rationale a person needs to decide and own the next step",
+    "interaction": "Type the recommendation and its five answers, press Check or Ctrl+Enter, read the row marks and next step, press Copy",
+    "outcome": "Each row reads answered, vague or missing; one line gives Owned or Not owned with k of 5 and the single next fix; Copy gives a markdown card",
+    "recovery": "A blank recommendation shows Type the recommendation first. and keeps all five answers; fixing a vague row and pressing Check again updates the count",
+    "mechanism": "Filler phrases are stripped before grading; Evidence needs a digit and Control a change verb; open slots break the rule under the recommendation; the first open slot in E,A,I,C,R order sets the next step",
+    "difference": "Nearest approach is applying the article's five-question diagnostic by hand; Owned Card marks all five in one Check and flags filler evidence such as based on your data as vague instead of passing it",
+    "whyNow": "Smashing Magazine published the five-question diagnostic on 2026-12-22; this shows a documented design method, not measured demand",
+    "sourceIds": [
+      "72346c7a9f9d24de762f68c3"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Apply the article's five-question diagnostic by hand: evidence, assumptions, impacts, controls, rationales",
+      "gap": "A hand pass leaves no per-question record and can count filler such as based on your data as evidence",
+      "improvement": "One Check marks five rows and names the first open one; a filler-only Evidence slot reads vague and the result gives its next step",
+      "signal": "AI recommendations work best when the interface gives people what they need to make informed decisions"
+    },
+    "craft": {
+      "rule": "Furniture designer, check the quiet parts: filler phrases are stripped before a slot counts, Evidence also needs a digit and Control a verb like undo or choose. A filled slot can still grade vague, lowering k and setting the next step",
+      "design": "Work surface: recommendation over a 2px ink rule on five footing rows, rule broken under open slots, status words per row. Phone: Recommendation, five fields, Check, result+Copy pinned. Mono answers, sans labels, ink on paper, amber vague, red missing, blue focus. About 30 words. No motion",
+      "trial": {
+        "start": "Fresh page, all fields empty",
+        "action": "Recommendation Move standup to 10:00, Evidence Based on your data, Assumption Most of the team starts at 9:30, Impact Two people lose a focus hour, Control Keep 9:00 or choose another time, Rationale Fewer late joins, press Check",
+        "result": "Evidence row reads vague, rule breaks above it; result reads Not owned: 4 of 5 with the Evidence next step",
+        "mistake": "Person treats the typed phrase based on your data as evidence, or presses Check with the recommendation blank",
+        "recovery": "Replace Evidence with a count such as 6 late joins in 10 standups and press Check; the row reads answered and the result returns to Owned: 5 of 5 answered."
+      }
+    },
+    "alternatives": [
+      {
+        "name": "Owned Card",
+        "need": "Check one recommendation against all five questions before it ships",
+        "mechanism": "Filler strip, digit and verb tests grade five slots; first open slot gives the next step; Copy exports a card",
+        "action": "Type the recommendation and five answers, press Check",
+        "result": "Five rows marked answered, vague or missing, a k of 5 verdict with one next fix, and a copyable card",
+        "rejection": "Selected: it catches filler evidence a hand checklist passes and always returns a next step"
+      },
+      {
+        "name": "Gap Tally",
+        "need": "Find which question is most often unanswered across many recommendation screens",
+        "mechanism": "Lines like Checkout: E C are parsed; missing letters are counted per question and sorted",
+        "action": "Paste one line per screen with the letters it answers, press Tally",
+        "result": "A ranked count of missing questions and the screens missing each",
+        "rejection": "The person has already judged each question; the tool only counts, so filler still passes"
+      },
+      {
+        "name": "Copy Scan",
+        "need": "Audit already-shipped recommendation copy without rewriting it into fields",
+        "mechanism": "Cue words such as because, assumes, you can, if map sentences to questions and highlight them",
+        "action": "Paste the screen copy as one block, press Scan",
+        "result": "Sentences highlighted by question with unmatched questions listed",
+        "rejection": "Cue words give false matches; it cannot tell a real answer from a phrase that sounds like one"
+      }
+    ],
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rec",
+            "value": "Switch to annual plan"
+          },
+          {
+            "action": "fill",
+            "target": "solution-evidence",
+            "value": "You used it 22 of 30 days"
+          },
+          {
+            "action": "fill",
+            "target": "solution-assumption",
+            "value": "Your usage stays the same"
+          },
+          {
+            "action": "fill",
+            "target": "solution-impact",
+            "value": "Saves $36 a year"
+          },
+          {
+            "action": "fill",
+            "target": "solution-control",
+            "value": "Change or undo in Billing"
+          },
+          {
+            "action": "fill",
+            "target": "solution-rationale",
+            "value": "Monthly costs more at your usage"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Owned: 5 of 5 answered."
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rec",
+            "value": "Move standup to 10:00"
+          },
+          {
+            "action": "fill",
+            "target": "solution-evidence",
+            "value": "Based on your data"
+          },
+          {
+            "action": "fill",
+            "target": "solution-assumption",
+            "value": "Most of the team starts at 9:30"
+          },
+          {
+            "action": "fill",
+            "target": "solution-impact",
+            "value": "Two people lose a focus hour"
+          },
+          {
+            "action": "fill",
+            "target": "solution-control",
+            "value": "Keep 9:00 or choose another time"
+          },
+          {
+            "action": "fill",
+            "target": "solution-rationale",
+            "value": "Fewer late joins"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Not owned: 4 of 5. Next: give Evidence a number or count."
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-evidence",
+            "value": "12 visits"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "Type the recommendation first."
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-rec",
+            "value": "Try the 8:15 train"
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Not owned: 1 of 5. Next: state the Assumption."
+        }
+      }
+    ]
+  },
+  "completed": true
+}

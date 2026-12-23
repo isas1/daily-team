@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "34d2e6dd94418061eab1d63072d90be1f8c166b9c82a674a296eba49964cfe8a",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n**Watch restorer:** Five footings, each with its status written as a word under it. The cover reads in grayscale. \"Recommendation\" is the longest label, so the beam spans the full 1040px measure.\n\n**Furniture designer:** The quiet part carries the point. One footing is filled with \"based on your data\" and holds nothing. It stands as an outline, present but empty.\n\n**Cabinet maker:** The strange move is structural. The recommendation is a beam on five posts, and the beam breaks over the open footing. That one break is the poster.\n\n**Orbital mechanic:** What improved is the frame: four posts carry the load. The cover shows a gap to fix and no alarm. The red stays small, as a date tick.\n\n**Lead's choice.**\n- **Composition:** \"Owned Card\" sits large at upper left. A 10px ink beam spans the lower half on five posts labeled Evidence, Assumption, Impact, Control and Rationale. The beam breaks over Evidence. That post is a dashed outline marked *vague*. The other four are solid and marked *answered*.\n- **Palette:** Paper #F3EFE6 with navy #0E2A47 ink. Amber #C08A1E marks the open post. Red #BE4D4D appears only as a short rule by the date.\n- **Type:** The title is set in Cover Headline at 150px. The descriptor, post labels and date use Cover Text. The status words use the generic monospace family.",
+  "width": 1200,
+  "height": 630
+}
