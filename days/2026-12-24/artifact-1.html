@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Held Match: merge two ID lists</title>
+<style>
+:root{
+  --paper:#faf8f3;--ink:#1c1b18;--muted:#5a5852;--rule:#d9d5cb;--field:#ffffff;
+  --amber:#8a5200;--amber-bg:#fbefd9;--red:#a8231b;--blue:#1f5fd6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#191917;--ink:#ece9e1;--muted:#b8b4aa;--rule:#3a3934;--field:#22221f;
+  --amber:#f2b44c;--amber-bg:#33280f;--red:#ff8a80;--blue:#7aa7ff;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);padding-bottom:96px;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0;font-weight:650}
+.tag{font-size:.8rem;border:1px solid var(--muted);color:var(--muted);border-radius:3px;padding:0 6px}
+.grid{display:grid;gap:20px}
+.field{margin-bottom:12px}
+.lab{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.95rem;margin-bottom:4px}
+textarea{width:100%;min-height:7.2em;resize:vertical;font:15px/1.5 var(--mono);color:var(--ink);background:var(--field);
+  border:1px solid var(--muted);border-radius:4px;padding:8px}
+textarea[aria-invalid="true"]{border:2px solid var(--red)}
+button,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 18px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{min-height:36px;padding:4px 10px;font-size:.9rem;background:transparent;color:var(--ink);border:1px solid var(--muted);border-radius:4px;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#solution-error{color:var(--red);font-weight:600;margin:10px 0 0;overflow-wrap:anywhere}
+#solution-error:empty{display:none}
+.work{display:flex;flex-direction:column}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--ink);
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res{min-width:0}
+.res .k{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#solution-result{font-weight:650;overflow-wrap:anywhere}
+#solution-note{font-size:.85rem;color:var(--muted);width:100%}
+#solution-note:empty{display:none}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);font-size:.8rem;color:var(--muted);padding:6px 0;border-bottom:2px solid var(--ink)}
+.head span:last-child{text-align:right}
+ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:6px 4px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.side{font:14px/1.35 var(--mono);overflow-wrap:anywhere}
+.side .id{display:block;color:var(--muted)}
+.imp{text-align:right}
+.join{text-align:center;font-size:12px;line-height:1.25}
+.join::before{content:"";display:block;border-top:2px solid var(--ink);margin:0 2px 5px}
+.why{display:block}
+.fx{display:block;color:var(--muted)}
+.open .join::before{border-top:2px dashed var(--amber)}
+.open .why{color:var(--amber);font-weight:700}
+.open .side{color:var(--ink)}
+.open{background:linear-gradient(90deg,transparent,var(--amber-bg) 30%,var(--amber-bg) 70%,transparent)}
+.apart .join::before,.new .join::before{border-top-color:transparent}
+.row select{grid-column:1/-1;min-height:44px;width:100%;padding:6px;color:var(--ink);background:var(--field);border:1px solid var(--muted);border-radius:4px}
+.open select{border:2px solid var(--amber)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:.9rem}
+summary{cursor:pointer;min-height:32px}
+details li{margin:6px 0}
+details ul{padding-left:18px}
+a{color:var(--blue)}
+@media (min-width:760px){
+  body{padding-bottom:16px}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+  .bar{position:sticky;top:0;order:-1;border:2px solid var(--ink);border-radius:4px;margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Merge two ID lists</h1><span class="tag">Demo</span></header>
+  <div class="grid">
+    <section aria-label="Lists">
+      <div class="field">
+        <div class="lab"><label for="solution-master">Master</label><button type="button" class="small" id="solution-load-saved" hidden>Use saved</button></div>
+        <textarea id="solution-master" spellcheck="false" placeholder="ID,Name" aria-describedby="solution-error"></textarea>
+      </div>
+      <div class="field">
+        <div class="lab"><label for="solution-import">Import</label></div>
+        <textarea id="solution-import" spellcheck="false" placeholder="ID,Name" aria-describedby="solution-error"></textarea>
+      </div>
+      <button type="button" class="btn" id="solution-compare">Compare</button>
+      <p id="solution-error" role="alert"></p>
+    </section>
+    <section class="work" aria-label="Pairing ledger">
+      <div class="head" id="ledger-head" hidden aria-hidden="true"><span>Master</span><span></span><span>Import</span></div>
+      <ol id="solution-queue" aria-label="Import rows"></ol>
+      <div class="bar">
+        <div class="res"><span class="k">Result</span><span id="solution-result" role="status" aria-live="polite">Not compared</span></div>
+        <button type="button" class="btn" id="solution-download" disabled>Download CSV</button>
+        <span id="solution-note" role="status"></span>
+      </div>
+    </section>
+  </div>
+  <details>
+    <summary>Credits</summary>
+    <p>Demo rows are local samples. Nothing leaves this page.</p>
+    <ul>
+      <li>Exhibit light technician (lead): three-row Demo start, light and dark check of amber Ask, and the point that a matching ID can hide a different person.</li>
+      <li>Control room operator: XLOOKUP's silent first hit as the baseline, the Merge mistake case, saved master in localStorage.</li>
+      <li>Wayfinding designer: pairing ledger with solid and broken 2px joins, reason word in the gap, no motion.</li>
+      <li>Screen reader user (guest, invented archetype): a named state on every row, Download blocked while Ask rows are open, Merge options that name the surviving ID.</li>
+    </ul>
+    <p>Source: <a href="https://www.reddit.com/r/excel/comments/1xxlhji/" rel="noreferrer noopener">Review possible duplicates before merging two lists</a></p>
+  </details>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var SAMPLE_M="1042,Maria Lopez\n2210,John Park\n3301,Ana Silva";
+var SAMPLE_I="1187,Maria Lopez\n2210,Jon Park\n4410,Lee Chen";
+var KEY="heldmatch.master";
+var masterTa=$("solution-master"),importTa=$("solution-import");
+var resultEl=$("solution-result"),errorEl=$("solution-error"),noteEl=$("solution-note");
+var dl=$("solution-download"),queue=$("solution-queue"),head=$("ledger-head"),savedBtn=$("solution-load-saved");
+var tag=document.querySelector(".tag");
+var decisions=new Map();
+var state=null,stale=false;
+
+function store(op,val){
+  try{
+    if(op==="get")return window.localStorage.getItem(KEY);
+    window.localStorage.setItem(KEY,val);return true;
+  }catch(e){return null;}
+}
+function norm(s){
+  return s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").replace(/\s+/g," ").trim();
+}
+function unq(s){
+  s=s.trim();
+  if(s.length>=2&&s.charAt(0)==='"'&&s.charAt(s.length-1)==='"')s=s.slice(1,-1).replace(/""/g,'"');
+  return s.trim();
+}
+function lev(a,b){
+  if(Math.abs(a.length-b.length)>2)return 3;
+  var prev=[],cur,i,j;
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur=[i];
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+    }
+    prev=cur;
+  }
+  return prev[b.length];
+}
+function parse(text,label){
+  var out=[],seen=new Set(),lines=text.split(/\r?\n/),first=true,pos=0;
+  for(var i=0;i<lines.length;i++){
+    var raw=lines[i],start=pos;pos+=raw.length+1;
+    if(!raw.trim())continue;
+    var c=raw.indexOf(",");
+    var id=c<0?unq(raw):unq(raw.slice(0,c));
+    var name=c<0?"":unq(raw.slice(c+1));
+    if(first&&/^id$/i.test(id)&&/^name$/i.test(name)){first=false;continue;}
+    first=false;
+    if(!id||!name||!norm(name))return{error:label+" line "+(i+1)+" needs an ID and a name: "+raw.trim(),start:start,end:start+raw.length};
+    if(seen.has(id))return{error:label+" line "+(i+1)+" repeats ID "+id+": "+raw.trim(),start:start,end:start+raw.length};
+    seen.add(id);
+    out.push({id:id,name:name,n:norm(name)});
+  }
+  return{rows:out};
+}
+function csv(s){return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function el(tagName,cls,text){
+  var e=document.createElement(tagName);
+  if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function side(r,cls,who){
+  var d=el("div","side "+cls);
+  d.appendChild(el("span","sr",who+": "));
+  d.appendChild(el("span","id",r.id));
+  d.appendChild(el("span","",r.name));
+  return d;
+}
+function fail(res,ta){
+  errorEl.textContent=res.error;
+  ta.setAttribute("aria-invalid","true");
+  state=null;
+  queue.replaceChildren();head.hidden=true;
+  resultEl.textContent="Not compared";
+  dl.disabled=true;noteEl.textContent="";
+  ta.focus();
+  try{ta.setSelectionRange(res.start,res.end);}catch(e){}
+}
+function compare(){
+  masterTa.removeAttribute("aria-invalid");importTa.removeAttribute("aria-invalid");
+  var m=parse(masterTa.value,"Master");
+  if(m.error){fail(m,masterTa);return;}
+  var im=parse(importTa.value,"Import");
+  if(im.error){fail(im,importTa);return;}
+  errorEl.textContent="";noteEl.textContent="";stale=false;
+  var byId=new Map();
+  m.rows.forEach(function(x){byId.set(x.id,x);});
+  var rows=im.rows.map(function(r){
+    var hit=byId.get(r.id);
+    if(hit){
+      if(hit.n===r.n)return{k:"same",r:r,m:hit};
+      return{k:"ask",type:"id",why:"same ID, new name",r:r,m:hit};
+    }
+    var eq=null,i;
+    for(i=0;i<m.rows.length;i++)if(m.rows[i].n===r.n){eq=m.rows[i];break;}
+    if(eq)return{k:"ask",type:"name",why:"same name, new ID",r:r,m:eq};
+    var best=null,bd=3;
+    for(i=0;i<m.rows.length;i++){var d=lev(m.rows[i].n,r.n);if(d<bd){bd=d;best=m.rows[i];}}
+    if(best&&bd<=2)return{k:"ask",type:"name",why:"near name, new ID",r:r,m:best};
+    return{k:"new",r:r};
+  });
+  state={master:m.rows,rows:rows};
+  render();
+  update();
+}
+function render(){
+  queue.replaceChildren();
+  var K=0;
+  state.rows.forEach(function(row){
+    var li=el("li","row");
+    row.li=li;
+    row.stateSr=el("span","sr");
+    li.appendChild(row.stateSr);
+    if(row.m)li.appendChild(side(row.m,"mas","Master"));
+    else{var empty=el("div","side mas");empty.setAttribute("aria-hidden","true");li.appendChild(empty);}
+    var join=el("div","join");
+    join.appendChild(el("span","why",row.k==="ask"?row.why:row.k));
+    row.fx=el("span","fx");
+    join.appendChild(row.fx);
+    li.appendChild(join);
+    li.appendChild(side(row.r,"imp","Import"));
+    if(row.k==="ask"){
+      K++;
+      row.key=row.type+"|"+row.r.id+"|"+row.r.n+"|"+row.m.id;
+      var sel=el("select");
+      sel.id="solution-decide-"+K;
+      sel.setAttribute("aria-label","Decide "+row.r.id+" "+row.r.name+", "+row.why);
+      var opts=row.type==="id"
+        ?[["","Decide"],["keep","Keep master name"],["import","Use import name"]]
+        :[["","Decide"],["keep","Keep both"],["merge","Merge: keep "+row.m.id]];
+      opts.forEach(function(o){var op=el("option","",o[1]);op.value=o[0];sel.appendChild(op);});
+      var prev=decisions.get(row.key);
+      if(prev&&opts.some(function(o){return o[0]===prev;}))sel.value=prev;
+      sel.addEventListener("change",function(){
+        if(sel.value)decisions.set(row.key,sel.value);else decisions.delete(row.key);
+        noteEl.textContent="";
+        update();
+      });
+      row.sel=sel;
+      li.appendChild(sel);
+    }
+    queue.appendChild(li);
+  });
+  head.hidden=state.rows.length===0;
+}
+function rowVal(row){return row.sel?row.sel.value:"";}
+function update(){
+  if(!state)return;
+  var S=0,N=0,A=0,kept=0;
+  state.rows.forEach(function(row){
+    var v=rowVal(row),cls="row",sr="",fx="";
+    if(row.k==="same"){S++;cls+=" same";sr="Same. ";}
+    else if(row.k==="new"){N++;cls+=" new";sr="New. ";}
+    else if(!v){A++;cls+=" open";sr="Ask, open. ";}
+    else{
+      sr="Ask, decided. ";
+      if(row.type==="name"&&v==="keep"){kept++;cls+=" apart";fx="both kept";}
+      else if(row.type==="name"){cls+=" joined";fx="drops "+row.r.id;}
+      else if(v==="keep"){cls+=" joined";fx="master name";}
+      else{cls+=" joined";fx="import name";}
+    }
+    row.li.className=cls;
+    row.stateSr.textContent=sr;
+    row.fx.textContent=fx;
+  });
+  var R=state.master.length+N+kept;
+  resultEl.textContent=A>0
+    ?"Same "+S+", New "+N+", Ask "+A+" open"
+    :"Same "+S+", New "+N+", Ask 0. "+R+" rows ready.";
+  dl.disabled=stale||A>0;
+}
+function merged(){
+  var names=new Map();
+  state.master.forEach(function(x){names.set(x.id,x.name);});
+  var extra=[];
+  state.rows.forEach(function(row){
+    var v=rowVal(row);
+    if(row.k==="new")extra.push(row.r);
+    else if(row.k==="ask"&&row.type==="name"&&v==="keep")extra.push(row.r);
+    else if(row.k==="ask"&&row.type==="id"&&v==="import")names.set(row.m.id,row.r.name);
+  });
+  var lines=["ID,Name"];
+  state.master.forEach(function(x){lines.push(csv(x.id)+","+csv(names.get(x.id)));});
+  extra.forEach(function(x){lines.push(csv(x.id)+","+csv(x.name));});
+  return lines.join("\n")+"\n";
+}
+function download(){
+  if(!state||stale||dl.disabled)return;
+  var text=merged();
+  var url=URL.createObjectURL(new Blob([text],{type:"text/csv"}));
+  var a=document.createElement("a");
+  a.href=url;a.download="master-merged.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  var ok=store("set",text);
+  noteEl.textContent=ok?"Saved as next master.":"Downloaded master-merged.csv.";
+  if(ok)savedBtn.hidden=false;
+}
+function edited(){
+  tag.hidden=!(masterTa.value===SAMPLE_M&&importTa.value===SAMPLE_I);
+  if(state&&!stale){
+    stale=true;
+    resultEl.textContent="Edited. Press Compare.";
+    dl.disabled=true;noteEl.textContent="";
+  }
+}
+function keyCompare(e){
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();compare();}
+}
+masterTa.value=SAMPLE_M;
+importTa.value=SAMPLE_I;
+if(store("get"))savedBtn.hidden=false;
+$("solution-compare").addEventListener("click",compare);
+dl.addEventListener("click",download);
+masterTa.addEventListener("input",edited);
+importTa.addEventListener("input",edited);
+masterTa.addEventListener("keydown",keyCompare);
+importTa.addEventListener("keydown",keyCompare);
+savedBtn.addEventListener("click",function(){
+  var t=store("get");
+  if(t){masterTa.value=t.replace(/\n$/,"");edited();masterTa.focus();}
+});
+})();
+</script>
+</body>
+</html>
