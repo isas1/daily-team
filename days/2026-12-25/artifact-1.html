@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Strand</title>
+<style>
+:root{
+  --paper:#f6f3ea;
+  --ink:#1b1b1b;
+  --line:rgba(27,27,27,.4);
+  --blue:#1f4fb3;
+  --red:#b3261e;
+  --amber:#8a5a00;
+  --amberfill:#d29a1e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--sans);font-size:16px;line-height:1.4;overflow-x:hidden}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:0 0 2px;letter-spacing:.01em}
+.lede{margin:0 0 14px;font-size:.95rem}
+.layout{display:grid;gap:16px}
+@media (min-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  .surface{position:sticky;top:12px}
+}
+form{margin:0}
+.field{margin:0 0 12px}
+.field label{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;margin-bottom:4px}
+.tag{font-family:var(--mono);font-weight:400;font-size:.75rem;padding:0 5px;border:1px solid var(--line);box-shadow:1px 1px 0 var(--line)}
+.tag[hidden]{display:none}
+input[type=text],textarea{
+  width:100%;max-width:100%;font-family:var(--mono);font-size:.95rem;color:var(--ink);
+  background:#fffdf7;border:1px solid var(--line);box-shadow:1px 1px 0 var(--line);
+  border-radius:0;padding:8px;
+}
+textarea{min-height:104px;resize:vertical;white-space:pre;overflow-x:auto}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red);box-shadow:1px 1px 0 var(--red)}
+.bar{
+  position:sticky;top:0;z-index:2;background:var(--paper);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--line);
+}
+button{
+  font-family:var(--sans);font-size:1rem;font-weight:600;min-height:44px;padding:0 16px;
+  border:1px solid var(--line);box-shadow:1px 1px 0 var(--line);border-radius:0;
+  background:#fffdf7;color:var(--ink);cursor:pointer;
+}
+#solution-check{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#solution-result{font-family:var(--mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+#solution-error{font-family:var(--mono);font-size:.9rem;color:var(--red);margin:8px 0 0;min-height:0}
+#solution-error:empty{display:none}
+ol.strips{list-style:none;margin:10px 0 0;padding:0}
+ol.strips li{
+  display:grid;grid-template-columns:4.6rem minmax(0,1fr) 7.4rem;gap:8px;align-items:center;
+  padding:7px 0;
+}
+.lab{font-family:var(--mono);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{font-family:var(--mono);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-full{color:var(--blue)} .s-cut,.s-missing{color:var(--red)} .s-changed{color:var(--amber)}
+.track{position:relative;height:16px}
+.box{position:absolute;top:0;bottom:0;left:0;border:1px solid var(--line);box-shadow:1px 1px 0 var(--line)}
+.box.open{border-right:0;box-shadow:0 1px 0 var(--line)}
+.trail{position:absolute;top:0;bottom:0;right:0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.fill{position:absolute;top:1px;bottom:1px;left:1px}
+.f-full{background:var(--blue)} .f-cut{background:var(--red)} .f-changed{background:var(--amberfill)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+details{margin-top:28px;font-size:.88rem;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:6px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+  <h1>Full Strand</h1>
+  <p class="lede">Find protein rows that were cut or emptied.</p>
+
+  <div class="layout">
+    <div class="surface">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="solution-wild">Wild type</label>
+          <input type="text" id="solution-wild" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="solution-rows">Rows <span class="tag" id="demo-tag">Demo</span></label>
+          <textarea id="solution-rows" rows="4" autocapitalize="characters" spellcheck="false" aria-describedby="solution-error"></textarea>
+        </div>
+        <div class="bar">
+          <button type="submit" id="solution-check" aria-keyshortcuts="Control+Enter">Check</button>
+          <output id="solution-result" for="solution-wild solution-rows" aria-live="polite"></output>
+          <button type="button" id="solution-copy">Copy</button>
+        </div>
+        <p id="solution-error" role="alert"></p>
+      </form>
+    </div>
+
+    <section aria-label="Strips">
+      <ol class="strips" id="strips"></ol>
+    </section>
+  </div>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Dance choreographer (lead): replay verb. Each label is rebuilt into its expected sequence, then the row is checked for where it stops or diverges.</li>
+      <li>Cartographic designer: held-label rule. The label alone defines the expected sequence, and its residue is checked against the wild type first.</li>
+      <li>Technical illustrator: cut-down layout. Two inputs, one button and one status word per strip, usable by thumb with no hover.</li>
+      <li>Copper snail (guest): trail form. A cut row ends in an open trail at its last residue, and the wild type is kept across corrections.</li>
+    </ul>
+    <p>Sample rows are local demo data. Nothing is sent anywhere.</p>
+    <p>Source: <a href="https://twitter.com/wufang40615703/status/2136311263143874671" rel="noopener noreferrer">Opus had silently removed full protein sequences from our mutation SFT data</a></p>
+  </details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var DEMO_WILD = "MKTAYIAKQR";
+  var DEMO_ROWS = "K2E METAYIAKQR\nA4V MKTV\nY5F";
+  var KEY_WILD = "fullstrand.wild";
+  var KEY_ROWS = "fullstrand.rows";
+
+  var form = document.getElementById("form");
+  var wildEl = document.getElementById("solution-wild");
+  var rowsEl = document.getElementById("solution-rows");
+  var resultEl = document.getElementById("solution-result");
+  var errorEl = document.getElementById("solution-error");
+  var copyBtn = document.getElementById("solution-copy");
+  var stripsEl = document.getElementById("strips");
+  var demoTag = document.getElementById("demo-tag");
+
+  var report = "";
+  var copyTimer = 0;
+
+  function load(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
+  function store(key, val){ try { window.localStorage.setItem(key, val); } catch(e){} }
+
+  function clean(s){ return String(s).replace(/\s+/g, "").toUpperCase(); }
+
+  function updateDemoTag(){
+    demoTag.hidden = !(wildEl.value === DEMO_WILD && rowsEl.value === DEMO_ROWS);
+  }
+
+  function clearOutput(){
+    errorEl.textContent = "";
+    resultEl.textContent = "";
+    stripsEl.replaceChildren();
+    wildEl.removeAttribute("aria-invalid");
+    rowsEl.removeAttribute("aria-invalid");
+    report = "";
+    copyBtn.disabled = true;
+  }
+
+  function fail(msg, field){
+    errorEl.textContent = msg;
+    field.setAttribute("aria-invalid", "true");
+  }
+
+  function parse(wild){
+    var lines = rowsEl.value.split(/\r?\n/);
+    var rows = [];
+    for (var i = 0; i < lines.length; i++){
+      var t = lines[i].trim();
+      if (!t) continue;
+      var n = i + 1;
+      var parts = t.split(/\s+/);
+      var label = parts[0].toUpperCase();
+      var m = /^([A-Z])(\d+)([A-Z])$/.exec(label);
+      if (!m) return { error: "Line " + n + ": use a label like K2E." };
+      var pos = parseInt(m[2], 10);
+      if (pos < 1 || pos > wild.length) return { error: "Line " + n + ": no position " + pos + "." };
+      var actual = wild.charAt(pos - 1);
+      if (actual !== m[1]) return { error: "Line " + n + ": position " + pos + " is " + actual + ", not " + m[1] + "." };
+      rows.push({ label: label, pos: pos, to: m[3], seq: clean(parts.slice(1).join("")) });
+    }
+    return { rows: rows };
+  }
+
+  function classify(row, wild){
+    var expected = wild.slice(0, row.pos - 1) + row.to + wild.slice(row.pos);
+    var seq = row.seq, N = expected.length;
+    if (!seq) return { kind: "missing", matched: 0, text: "missing" };
+    if (seq === expected) return { kind: "full", matched: N, text: "full" };
+    if (seq.length < N && expected.slice(0, seq.length) === seq){
+      return { kind: "cut", matched: seq.length, text: "cut " + seq.length + "/" + N };
+    }
+    var i = 0, lim = Math.min(seq.length, N);
+    while (i < lim && seq.charAt(i) === expected.charAt(i)) i++;
+    return { kind: "changed", matched: i, text: "changed at " + (i + 1) };
+  }
+
+  function el(tag, cls){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  function strip(row, res, N){
+    var li = el("li");
+    var lab = el("span", "lab"); lab.textContent = row.label; lab.setAttribute("aria-hidden", "true");
+    var track = el("span", "track"); track.setAttribute("aria-hidden", "true");
+    var frac = Math.min(res.matched, N) / N * 100;
+
+    if (res.kind === "cut"){
+      var box = el("span", "box open"); box.style.width = frac + "%";
+      var trail = el("span", "trail"); trail.style.left = frac + "%";
+      track.appendChild(box); track.appendChild(trail);
+    } else {
+      var full = el("span", "box"); full.style.right = "0";
+      track.appendChild(full);
+    }
+    if (res.matched > 0){
+      var fill = el("span", "fill f-" + res.kind);
+      fill.style.width = "calc(" + frac + "% - 2px)";
+      track.appendChild(fill);
+    }
+    var tick = el("span", "tick"); tick.style.left = ((row.pos - 0.5) / N * 100) + "%";
+    track.appendChild(tick);
+
+    var stat = el("span", "stat s-" + res.kind); stat.textContent = res.text;
+    var sr = el("span", "sr"); sr.textContent = row.label + " " + res.text;
+    li.appendChild(sr); li.appendChild(lab); li.appendChild(track); li.appendChild(stat);
+    return li;
+  }
+
+  function run(){
+    clearOutput();
+    store(KEY_WILD, wildEl.value);
+    store(KEY_ROWS, rowsEl.value);
+
+    var wild = clean(wildEl.value);
+    if (!wild){ fail("Add a wild type.", wildEl); return; }
+
+    var parsed = parse(wild);
+    if (parsed.error){ fail(parsed.error, rowsEl); return; }
+    if (!parsed.rows.length){ fail("Add a row.", rowsEl); return; }
+
+    var counts = { full: 0, cut: 0, missing: 0, changed: 0 };
+    var notFull = [];
+    var frag = document.createDocumentFragment();
+    var N = wild.length;
+    parsed.rows.forEach(function(row){
+      var res = classify(row, wild);
+      counts[res.kind]++;
+      if (res.kind !== "full") notFull.push(row.label + " " + res.text);
+      frag.appendChild(strip(row, res, N));
+    });
+
+    var total = parsed.rows.length;
+    var parts = [];
+    ["full", "cut", "missing", "changed"].forEach(function(k){
+      if (counts[k]) parts.push(counts[k] + " " + k);
+    });
+    var line = total + (total === 1 ? " row: " : " rows: ") + parts.join(", ");
+    resultEl.textContent = line;
+    stripsEl.appendChild(frag);
+    report = [line].concat(notFull).join("\n");
+    copyBtn.disabled = false;
+  }
+
+  function flashCopy(text){
+    copyBtn.textContent = text;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1500);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    flashCopy(ok ? "Copied" : "Copy failed");
+  }
+
+  copyBtn.addEventListener("click", function(){
+    if (!report) return;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(report).then(function(){ flashCopy("Copied"); }, function(){ fallbackCopy(report); });
+    } else {
+      fallbackCopy(report);
+    }
+  });
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); run(); });
+
+  rowsEl.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); run(); }
+  });
+
+  wildEl.addEventListener("input", updateDemoTag);
+  rowsEl.addEventListener("input", updateDemoTag);
+
+  var savedWild = load(KEY_WILD);
+  var savedRows = load(KEY_ROWS);
+  wildEl.value = savedWild !== null ? savedWild : DEMO_WILD;
+  rowsEl.value = savedRows !== null ? savedRows : DEMO_ROWS;
+  updateDemoTag();
+  run();
+})();
+</script>
+</body>
+</html>
