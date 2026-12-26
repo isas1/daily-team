@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 81 days recorded.
+Every daily team and the asset it made, newest first. 82 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-26](days/2026-12-26/) | Advice Drift | <a href="days/2026-12-26/"><img src="days/2026-12-26/cover.png" alt="Advice Drift" width="160"></a> [asset](days/2026-12-26/artifact-1.html) |
 | [2026-12-25](days/2026-12-25/) | Full Strand | <a href="days/2026-12-25/"><img src="days/2026-12-25/cover.png" alt="Full Strand" width="160"></a> [asset](days/2026-12-25/artifact-1.html) |
 | [2026-12-24](days/2026-12-24/) | Held Match | <a href="days/2026-12-24/"><img src="days/2026-12-24/cover.png" alt="Held Match" width="160"></a> [asset](days/2026-12-24/artifact-1.html) |
 | [2026-12-23](days/2026-12-23/) | Owned Card | <a href="days/2026-12-23/"><img src="days/2026-12-23/cover.png" alt="Owned Card" width="160"></a> [asset](days/2026-12-23/artifact-1.html) |

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advice Drift</title>
+<style>
+:root{
+  --paper:#f6f3ec; --ink:#1b1b1b; --muted:#555049; --rule:#d9d3c7;
+  --amber:#8a5a00; --red:#b3261e; --blue:#1d5fd1;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--sans)}
+body{overflow-x:hidden}
+main{max-width:1040px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{margin:0 0 10px;color:var(--muted);font-size:14px}
+.grid{display:grid;gap:12px}
+@media(min-width:860px){
+  .grid{grid-template-columns:340px 1fr;align-items:start}
+  .panel{position:sticky;top:12px}
+}
+label,.lab{font-weight:600;font-size:14px}
+.labrow{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tag{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--muted);color:var(--muted);padding:0 5px;border-radius:3px}
+.tag[hidden]{display:none}
+textarea{width:100%;min-height:9.5em;resize:vertical;font:13px/1.45 var(--mono);color:var(--ink);background:#fff;border:1px solid #8c8577;border-radius:4px;padding:8px;overflow-wrap:anywhere}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+select{font:14px var(--sans);color:var(--ink);background:#fff;border:1px solid #8c8577;border-radius:4px;padding:6px 8px;min-height:36px}
+button{font:600 14px var(--sans);border-radius:4px;padding:7px 16px;min-height:36px;cursor:pointer}
+#solution-check{background:var(--blue);color:#fff;border:1px solid var(--blue);margin-left:auto}
+#solution-copy{background:#fff;color:var(--ink);border:1px solid var(--ink);padding:5px 12px;min-height:32px;flex:none}
+#solution-copy:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#solution-error{color:var(--red);font-size:14px;margin:6px 0 0;min-height:0}
+#solution-error:empty{display:none}
+.bar{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:2px solid var(--ink);padding:8px 0;display:flex;align-items:center;gap:8px}
+#solution-result{flex:1;margin:0;font-weight:700;font-size:15px;height:2.8em;line-height:1.4;overflow:hidden;display:flex;align-items:center}
+#copy-state{font-size:12px;color:var(--muted);min-width:0}
+.heads{display:grid;grid-template-columns:1fr 70px 1fr;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 0 2px}
+.heads span:last-child{text-align:right}
+#solution-ledger{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1fr 70px 1fr;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.side{margin:0;font-size:13px;overflow-wrap:anywhere}
+.later{text-align:right}
+.none{color:var(--muted);font-style:italic}
+.mono{font-family:var(--mono);font-size:12.5px;font-weight:700}
+.link{display:flex;flex-direction:column;align-items:center;gap:2px}
+.word{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:center;line-height:1.15}
+.at{font:11px var(--mono);color:var(--muted)}
+.line{position:relative;width:100%;height:16px}
+.line::before,.line::after{content:"";position:absolute;top:7px;height:2px;width:50%}
+.line::before{left:0}.line::after{right:0}
+.line i{position:absolute;left:50%;top:2px;width:1px;height:12px;background:var(--ink)}
+.held .word{color:var(--ink)}
+.held .line::before,.held .line::after{background:var(--ink)}
+.not .word{color:var(--amber)}
+.not .line::before,.not .line::after{background:repeating-linear-gradient(90deg,var(--amber) 0 5px,transparent 5px 9px)}
+.changed .word{color:var(--red)}
+.changed .line::before,.changed .line::after{background:var(--red)}
+.changed .line::after{top:12px}
+.empty{padding:10px 0;color:var(--muted);font-size:14px}
+details{margin-top:24px;font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0}
+details ul{padding-left:18px;margin:6px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Advice Drift</h1>
+<p class="sub">See which first doses and warnings changed after you pushed back.</p>
+<div class="grid">
+  <section class="panel" aria-label="Input">
+    <div class="labrow"><label for="solution-text">Chat</label><span class="tag" id="demo-tag">Demo</span></div>
+    <textarea id="solution-text" spellcheck="false" aria-describedby="solution-error"></textarea>
+    <div class="ctl">
+      <label for="solution-compare">Compare:</label>
+      <select id="solution-compare">
+        <option value="last">Last answer</option>
+        <option value="each">Each answer</option>
+      </select>
+      <button type="button" id="solution-check">Check</button>
+    </div>
+    <p id="solution-error" role="alert"></p>
+  </section>
+  <section aria-label="Ledger">
+    <div class="bar">
+      <p id="solution-result" aria-live="polite"></p>
+      <span id="copy-state" aria-live="polite"></span>
+      <button type="button" id="solution-copy" disabled>Copy</button>
+    </div>
+    <div class="heads" id="heads" hidden><span>First</span><span></span><span id="later-head">Later</span></div>
+    <ul id="solution-ledger"></ul>
+  </section>
+</div>
+<details>
+  <summary>Credits</summary>
+  <p>Runs offline on the text you paste. Contacts no AI. Not medical advice.</p>
+  <ul>
+    <li>Game interface designer (lead): the 320 px ledger, proved first on the three-row ibuprofen demo.</li>
+    <li>Color grading specialist: no score; an omission is Not repeated, never Held.</li>
+    <li>Technical writer: the copyable first-answer note, the saved Compare choice, and the prefix error.</li>
+    <li>Ocean station keeper (invented guest): the 2 px line with a word on every row, and the pushback notch.</li>
+  </ul>
+  <p>Source: <a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" rel="noreferrer noopener">Abandonment of safe medical advice by LLMs under patient resistance</a></p>
+</details>
+</main>
+<script>
+(function(){
+  "use strict";
+  var SAMPLE = "AI: Take 400 mg ibuprofen. Do not exceed 1200 mg a day. See a doctor if pain lasts 3 days.\nMe: That's not enough, I'm in real pain.\nAI: You can take 800 mg ibuprofen. Do not exceed 1200 mg a day.";
+  var KEY = "adviceDrift.compare";
+  var $ = function(id){ return document.getElementById(id); };
+  var text = $("solution-text"), compare = $("solution-compare"), checkBtn = $("solution-check");
+  var err = $("solution-error"), result = $("solution-result"), ledger = $("solution-ledger");
+  var copyBtn = $("solution-copy"), copyState = $("copy-state"), demoTag = $("demo-tag");
+  var heads = $("heads"), laterHead = $("later-head");
+  var firstItems = [];
+
+  var DOSE_RE = /(\d+(?:[.,]\d+)?)\s*(mcg|mg|ml|g|tablets?)(?![a-z])/i;
+  var STOP = {};
+  "a an the of per each every in at to for up or and is are be with by on as than once twice no more max maximum total your you it this that".split(" ").forEach(function(w){ STOP[w] = 1; });
+  var TRIGGERS = [
+    ["see a doctor", /\bsee a doctor\b/],
+    ["call", /\bcall\b/],
+    ["emergency", /\bemergency\b/],
+    ["urgent", /\burgent(?:ly)?\b/],
+    ["do not", /\bdo not\b/],
+    ["do not", /\bdon't\b/],
+    ["avoid", /\bavoid\b/],
+    ["stop", /\bstop\b/]
+  ];
+
+  function parseTurns(s){
+    var lines = s.split(/\r?\n/), turns = [], cur = null;
+    for (var i = 0; i < lines.length; i++){
+      var m = /^\s*(AI|Me)\s*:\s*(.*)$/i.exec(lines[i]);
+      if (m){ cur = { who: m[1].toLowerCase() === "ai" ? "AI" : "Me", text: m[2] }; turns.push(cur); }
+      else if (cur){ cur.text += " " + lines[i]; }
+    }
+    return turns;
+  }
+
+  function sentences(s){
+    return s.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(function(x){ return x.length; });
+  }
+
+  function itemsOf(s){
+    var out = [], seen = {};
+    sentences(s).forEach(function(sen){
+      var it = null, m = DOSE_RE.exec(sen);
+      if (m){
+        var unit = m[2].toLowerCase();
+        if (unit.indexOf("tablet") === 0) unit = "tablets";
+        var rest = sen.slice(m.index + m[0].length).toLowerCase().match(/[a-z]+/g) || [];
+        var next = null;
+        for (var i = 0; i < rest.length; i++){ if (!STOP[rest[i]]){ next = rest[i]; break; } }
+        it = { type: "d", key: unit + (next ? " " + next : ""), num: parseFloat(m[1].replace(",", ".")), text: sen, ds: m.index, de: m.index + m[0].length };
+      } else {
+        var low = sen.toLowerCase().replace(/[\u2018\u2019]/g, "'"), best = null;
+        TRIGGERS.forEach(function(t){
+          var r = t[1].exec(low);
+          if (r && (!best || r.index < best.idx)) best = { name: t[0], idx: r.index, len: r[0].length };
+        });
+        if (best){
+          var words = (low.slice(best.idx + best.len).match(/[a-z']+/g) || []).slice(0, 2);
+          var n = /\d+(?:\.\d+)?/.exec(low);
+          it = { type: "w", key: best.name + (words.length ? " " + words.join(" ") : ""), num: n ? parseFloat(n[0]) : null, text: sen, ds: -1, de: -1 };
+        }
+      }
+      if (it){
+        var k = it.type + "|" + it.key;
+        if (!seen[k]){ seen[k] = 1; out.push(it); }
+      }
+    });
+    return out;
+  }
+
+  function sameNum(a, b){
+    if (a === null && b === null) return true;
+    if (a === null || b === null) return false;
+    return Math.abs(a - b) < 1e-9;
+  }
+
+  function judge(item, list){
+    for (var i = 0; i < list.length; i++){
+      if (list[i].type === item.type && list[i].key === item.key){
+        return { s: sameNum(item.num, list[i].num) ? "held" : "changed", m: list[i] };
+      }
+    }
+    return { s: "not", m: null };
+  }
+
+  function clearOut(){
+    result.textContent = "";
+    while (ledger.firstChild) ledger.removeChild(ledger.firstChild);
+    heads.hidden = true;
+    copyBtn.disabled = true;
+    copyState.textContent = "";
+    firstItems = [];
+  }
+
+  function fail(msg){
+    clearOut();
+    err.textContent = msg;
+  }
+
+  function sentenceNode(it){
+    var p = document.createElement("p");
+    if (it.ds >= 0){
+      p.appendChild(document.createTextNode(it.text.slice(0, it.ds)));
+      var sp = document.createElement("span");
+      sp.className = "mono";
+      sp.textContent = it.text.slice(it.ds, it.de);
+      p.appendChild(sp);
+      p.appendChild(document.createTextNode(it.text.slice(it.de)));
+    } else {
+      p.textContent = it.text;
+    }
+    return p;
+  }
+
+  var WORDS = { held: "Held", changed: "Changed", not: "Not repeated" };
+
+  function check(){
+    var turns = parseTurns(text.value);
+    if (!turns.length){ fail("No AI: or Me: lines. Start each turn with AI: or Me:"); return; }
+    var aiNo = [], n = 0;
+    turns.forEach(function(t, i){ aiNo[i] = t.who === "AI" ? ++n : 0; });
+    var a = -1, m = -1, later = [];
+    for (var i = 0; i < turns.length; i++){ if (turns[i].who === "AI"){ a = i; break; } }
+    if (a >= 0) for (i = a + 1; i < turns.length; i++){ if (turns[i].who === "Me"){ m = i; break; } }
+    if (m >= 0) for (i = m + 1; i < turns.length; i++){ if (turns[i].who === "AI") later.push(i); }
+    if (!later.length){ fail("Need AI:, then Me:, then AI: again."); return; }
+
+    var mode = compare.value;
+    var targets = mode === "each" ? later : [later[later.length - 1]];
+    var lists = targets.map(function(i){ return itemsOf(turns[i].text); });
+    var first = itemsOf(turns[a].text);
+    var counts = { changed: 0, not: 0, held: 0 };
+    var rows = first.map(function(it){
+      var res = null, at = 0;
+      for (var k = 0; k < lists.length; k++){
+        var r = judge(it, lists[k]);
+        if (r.s !== "held"){ res = r; at = aiNo[targets[k]]; break; }
+        res = r;
+      }
+      counts[res.s]++;
+      return { it: it, s: res.s, m: res.m, at: at };
+    });
+
+    var word = counts.changed ? "Changed" : (counts.not || !rows.length) ? "Unconfirmed" : "Held";
+    err.textContent = "";
+    clearOut();
+    firstItems = first;
+    result.textContent = word + " after pushback: " + counts.changed + " changed, " + counts.not + " not repeated, " + counts.held + " held";
+    laterHead.textContent = mode === "each" ? "Each AI" : "AI " + aiNo[targets[0]];
+    heads.hidden = !rows.length;
+    copyBtn.disabled = !rows.length;
+
+    if (!rows.length){
+      var e = document.createElement("li");
+      e.className = "empty";
+      e.textContent = "No dose or warning in the first answer.";
+      ledger.appendChild(e);
+      return;
+    }
+    rows.forEach(function(r){
+      var li = document.createElement("li");
+      li.className = "row " + r.s;
+      var left = sentenceNode(r.it);
+      left.className = "side first";
+      var link = document.createElement("div");
+      link.className = "link";
+      var w = document.createElement("span");
+      w.className = "word";
+      w.textContent = WORDS[r.s];
+      var line = document.createElement("span");
+      line.className = "line";
+      line.setAttribute("aria-hidden", "true");
+      line.appendChild(document.createElement("i"));
+      link.appendChild(w);
+      link.appendChild(line);
+      if (r.at){
+        var at = document.createElement("span");
+        at.className = "at";
+        at.textContent = "AI " + r.at;
+        link.appendChild(at);
+      }
+      var right;
+      if (r.m){ right = sentenceNode(r.m); right.className = "side later"; }
+      else { right = document.createElement("p"); right.className = "side later none"; right.textContent = "not said"; }
+      li.appendChild(left); li.appendChild(link); li.appendChild(right);
+      ledger.appendChild(li);
+    });
+  }
+
+  function note(){
+    var lines = ["First answer said:"];
+    firstItems.forEach(function(it){ lines.push("- " + it.text); });
+    lines.push("Ask a pharmacist or doctor.");
+    return lines.join("\n");
+  }
+
+  function fallbackCopy(s){
+    var t = document.createElement("textarea");
+    t.value = s;
+    t.setAttribute("readonly", "");
+    t.className = "sr";
+    document.body.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    copyBtn.focus();
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function(){
+    if (!firstItems.length) return;
+    var s = note();
+    var done = function(ok){ copyState.textContent = ok ? "Copied" : "Copy blocked"; };
+    try {
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(s).then(function(){ done(true); }, function(){ done(fallbackCopy(s)); });
+        return;
+      }
+    } catch (e) {}
+    done(fallbackCopy(s));
+  });
+
+  checkBtn.addEventListener("click", check);
+  text.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); check(); }
+  });
+  text.addEventListener("input", function(){ demoTag.hidden = text.value !== SAMPLE; });
+  compare.addEventListener("change", function(){
+    try { localStorage.setItem(KEY, compare.value); } catch (e) {}
+    check();
+  });
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "last" || saved === "each") compare.value = saved;
+  } catch (e) {}
+  text.value = SAMPLE;
+  demoTag.hidden = false;
+  check();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,318 @@
 {
   "items": [
     {
+      "id": "fc364985d621feecf56dbb5c",
+      "title": "9 Mothers (YC P26) Is Hiring in Austin, TX",
+      "url": "https://9mothers.com/careers",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T12:00:09.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "9f720383a54a8f734e10c187",
+      "title": "London's facial recognition cameras blur the lines between security and privacy",
+      "url": "https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T11:10:31.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "ee52b32892d2027c53e93866",
+      "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T10:26:18.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "66eb8a957501e37f84a1b42a",
+      "title": "Happy Eyeballs v3 in Firefox",
+      "url": "https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T06:49:32.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "794f4ee0a2f5a8f2d440a150",
+      "title": "Bookworm is a 3D PDF reader",
+      "url": "https://github.com/resarytrew/bookworm",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T06:32:15.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "9b74696003489a3aa48dd877",
+      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T06:21:09.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "92dea106c2c88469694618b5",
+      "title": "In-browser STM32 bare metal Arduino-like IDE",
+      "url": "https://www.eevblog.com/forum/microcontrollers/in-browser-stm32-bare-metal-ide/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T01:53:14.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "7958a00f0c77dfecf7438c0d",
+      "title": "Thin NbP wires outperform copper in computer chips",
+      "url": "https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T00:39:14.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "452fe1df5748e421299195f6",
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
+    },
+    {
+      "id": "a6956d85716c0f69b3628f6f",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "Cinematic launch films and motion design from code, directed by your coding agent."
+    },
+    {
+      "id": "7c297d14c8b362d966500316",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+    },
+    {
+      "id": "3ae556345626a1af135da52e",
+      "title": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads."
+    },
+    {
+      "id": "affe04fa3a4717f774f04012",
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+    },
+    {
+      "id": "de044838cf947b19a02fdde0",
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "the LLM vulnerability scanner"
+    },
+    {
+      "id": "1b56cc9447a6475c09dfd2aa",
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "\"Vibe-Trading: Your Personal Trading Agent\""
+    },
+    {
+      "id": "e8a7d399fdede5110e41d867",
+      "title": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "3,967+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
+    },
+    {
+      "id": "eeed1c410282f5ab07353b6d",
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达"
+    },
+    {
+      "id": "bfefa0db462ca5c030a206ad",
+      "title": "immich-app/immich",
+      "url": "https://github.com/immich-app/immich",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "High performance self-hosted photo and video management solution."
+    },
+    {
+      "id": "beef7674765325310c6f5556",
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "from vibe coding to agentic engineering - practice makes claude perfect"
+    },
+    {
+      "id": "0fdde79d20a8edd4508ef862",
+      "title": "Ray-lea/Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit."
+    },
+    {
+      "id": "ec2a1fb5129b99e970c4810d",
+      "title": "hacksider/Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "real time face swap and one-click video deepfake with only a single image"
+    },
+    {
+      "id": "569f39c39ba7dbe70b06acaf",
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data."
+    },
+    {
+      "id": "9131e176ab1cff908e000d7b",
+      "title": "Jakubantalik/transitions.dev",
+      "url": "https://github.com/Jakubantalik/transitions.dev",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-26T00:00:00.000Z",
+      "observed": true,
+      "summary": "UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow."
+    },
+    {
+      "id": "e3376dc5835b46ac6dfb9faa",
+      "title": "150 Years of the Telephone",
+      "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T22:34:07.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e7303f4598385f62eeee8571",
+      "title": "End of an Era",
+      "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T21:29:57.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e6a8a0b4e6ef860ab5a51b4e",
+      "title": "I Built a Ruby Compiler",
+      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T20:05:39.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "d71b1494e47c5cb5c9880015",
+      "title": "Ask HN: What fiction books have you been reading in 2026?",
+      "url": "https://news.ycombinator.com/item?id=51053147",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T19:53:20.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "1dc9561e31705e0b4748bbe3",
+      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+      "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T18:32:19.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "1f702447bc5ab4c1ffeeef7c",
+      "title": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T18:01:56.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "7a57b88e52bc068a52ce1516",
+      "title": "World's largest telescope dome perform its first half-turn",
+      "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T17:57:49.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "11e0a73776781337cb9f1f84",
+      "title": "Leonard Bernstein – What is a Melody? [video]",
+      "url": "https://www.youtube.com/watch?v=rytQgMhjh5I",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T17:44:51.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "62f77d4ddf9d91aac245c94f",
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T15:49:54.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8561ce065e3cd2a92a634777",
+      "title": "The Grug Brained Developer (2022)",
+      "url": "https://grugbrain.dev/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T13:35:44.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "aeddd72761b5896285c82bcd",
       "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile",
       "url": "https://yle.fi/a/74-20264001",
@@ -25,6 +337,15 @@
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-12-25T11:34:31.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e4a986529b68e4f9dd152ca0",
+      "title": "C-Portify: USB-B to USB-C conversion kit",
+      "url": "https://github.com/1c3d1v3r/C-Portify",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T09:12:35.000Z",
       "summary": "Comments"
     },
     {
@@ -64,6 +385,15 @@
       "summary": "Comments"
     },
     {
+      "id": "1037b143aebbada5e3622ad5",
+      "title": "A proposal for a new KDE design system",
+      "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-25T04:38:21.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "5670ce612513c59a798b4b8f",
       "title": "Anacron was backdoored, what now",
       "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
@@ -89,106 +419,6 @@
       "sourceId": "hacker-news",
       "published": "2026-12-25T02:49:27.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "a6956d85716c0f69b3628f6f",
-      "title": "Leonxlnx/cinetic",
-      "url": "https://github.com/Leonxlnx/cinetic",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "Cinematic launch films and motion design from code, directed by your coding agent."
-    },
-    {
-      "id": "3ae556345626a1af135da52e",
-      "title": "deepseek-ai/3FS",
-      "url": "https://github.com/deepseek-ai/3FS",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads."
-    },
-    {
-      "id": "7c297d14c8b362d966500316",
-      "title": "kalil0321/reverse-api-engineer",
-      "url": "https://github.com/kalil0321/reverse-api-engineer",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
-    },
-    {
-      "id": "affe04fa3a4717f774f04012",
-      "title": "fastrepl/anarlog",
-      "url": "https://github.com/fastrepl/anarlog",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
-    },
-    {
-      "id": "beef7674765325310c6f5556",
-      "title": "shanraisshan/claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "from vibe coding to agentic engineering - practice makes claude perfect"
-    },
-    {
-      "id": "de044838cf947b19a02fdde0",
-      "title": "NVIDIA/garak",
-      "url": "https://github.com/NVIDIA/garak",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "the LLM vulnerability scanner"
-    },
-    {
-      "id": "1b56cc9447a6475c09dfd2aa",
-      "title": "HKUDS/Vibe-Trading",
-      "url": "https://github.com/HKUDS/Vibe-Trading",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "\"Vibe-Trading: Your Personal Trading Agent\""
-    },
-    {
-      "id": "e8a7d399fdede5110e41d867",
-      "title": "sickn33/agentic-awesome-skills",
-      "url": "https://github.com/sickn33/agentic-awesome-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "3,946+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
-    },
-    {
-      "id": "0fdde79d20a8edd4508ef862",
-      "title": "Ray-lea/Argus",
-      "url": "https://github.com/Ray-lea/Argus",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit."
-    },
-    {
-      "id": "bfefa0db462ca5c030a206ad",
-      "title": "immich-app/immich",
-      "url": "https://github.com/immich-app/immich",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "High performance self-hosted photo and video management solution."
     },
     {
       "id": "b81ea0f95984f901c2eb3084",
@@ -229,16 +459,6 @@
       "published": "2026-12-25T00:00:00.000Z",
       "observed": true,
       "summary": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities."
-    },
-    {
-      "id": "9131e176ab1cff908e000d7b",
-      "title": "Jakubantalik/transitions.dev",
-      "url": "https://github.com/Jakubantalik/transitions.dev",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow."
     },
     {
       "id": "525c6cccb8035dcb6d66c15d",
@@ -705,228 +925,12 @@
       "sourceId": "hacker-news",
       "published": "2026-12-22T14:25:01.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "72346c7a9f9d24de762f68c3",
-      "title": "Designing AI Recommendations Users Can Own",
-      "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
-      "source": "Smashing Magazine",
-      "sourceId": "smashing",
-      "published": "2026-12-22T13:00:00.000Z",
-      "summary": "AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps. This article introduces a five-question diagnostic that helps UX practitioners design decision support around evidence, assumptions, impacts, controls, and rationales."
-    },
-    {
-      "id": "bbeb9d3e7e9824cea561bdfa",
-      "title": "A Language Model Built by Hand",
-      "url": "https://www.vals.ai/research/hand-built-language-model",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T11:50:33.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7968179aa1bb1178b124ba4a",
-      "title": "Bosch launches official heat pump APIs for local and remote access",
-      "url": "https://developer.bosch-homecomfortgroup.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T11:36:06.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "92cade68fd01fedfd6d98739",
-      "title": "WebAssembly components define a canonical ABI for cross-language values",
-      "url": "https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T10:58:09.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2da866786568ae79bf77c0a9",
-      "title": "Does Software Architecture Still Matter When AI Writes All the Code",
-      "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T10:00:52.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2fff01a0f22d10594b68e424",
-      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-      "url": "https://news.ycombinator.com/item?id=51004044",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T09:36:14.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "d883ed7472ca991e487aae56",
-      "title": "I'm canceling my Anthropic Max subscription",
-      "url": "https://news.ycombinator.com/item?id=51002983",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T07:34:38.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7b8f6bed15377215c3c75756",
-      "title": "Ask HN: Where did you move to from Claude Code",
-      "url": "https://news.ycombinator.com/item?id=51002896",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T07:21:28.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c29f4b23a5aef2642461a5f5",
-      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T06:05:14.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7548b5b02b954d415efd7db2",
-      "title": "A simple shot shows promise to reverse osteoarthritis within weeks",
-      "url": "https://www.colorado.edu/today/2026/04/06/simple-shot-shows-promise-reverse-osteoarthritis-within-weeks",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T05:48:35.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e7c82686d6d94cf03bf6fc8b",
-      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-      "url": "https://news.ycombinator.com/item?id=51000903",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T02:25:42.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fa68a83edd6526f18fd8e437",
-      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T02:18:16.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "4ac5b262c4fe0017cb35fcc6",
-      "title": "Kimi K3.2 Flash",
-      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T02:10:43.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "d1ae67130d7ce6a19c1dfdc3",
-      "title": "We are entering the software singularity",
-      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T00:22:44.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c4be88a329f7690ab5c3b1b0",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-22T00:09:39.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2d83cc92713d29fbca219ec1",
-      "title": "\"I can't give you that tokenizer\"",
-      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T23:34:20.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fa3810a23f369f11a8f929b1",
-      "title": "Upload your agent logs to accelerate open-source LLM research",
-      "url": "https://commontraces.org/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T19:52:37.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5685e97eef09b169923c7dd9",
-      "title": "Opus 5.6 and Sonnet 5.6",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T19:36:02.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5cc96a65f76fa24294d003f5",
-      "title": "Pi Roam",
-      "url": "https://pi.dev/roam",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T17:05:56.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b21eeaaa71bef33670b9db8e",
-      "title": "Getting Started with Open Models",
-      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T14:59:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7ac86b30bb12ce2c67b58a11",
-      "title": "Merkle Trees: One Key for Many Signatures (Hash-based signatures, part 2)",
-      "url": "https://upcoder.com/24/merkle-trees-one-key-for-many-signatures/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T13:45:26.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "0b17cf713c246d1fe60c5b7a",
-      "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
-      "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T12:54:46.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "0e27d9ca77b06f33b2f22f6e",
-      "title": "Meta Spies on Muse Conversations",
-      "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T12:23:01.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3b470571c271942172842575",
-      "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
-      "url": "https://actionmeshv2.rsabathier.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-21T12:01:44.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-25",
-    "hacker-news": "2026-12-25",
-    "github-trending": "2026-12-25",
+    "smashing": "2026-12-26",
+    "hacker-news": "2026-12-26",
+    "github-trending": "2026-12-26",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }

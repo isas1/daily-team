@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-26",
+  "task": "Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.",
+  "brief": null,
+  "team": "Team for 2026-12-26\nSeason: 2026-11-09\n\n1. Game interface designer\n   Method: Test the smallest frame before the largest one.\n   Stance: Insists it must be beautiful.\n   Temperament: Proposes a test that could prove them wrong.\n2. Color grading specialist\n   Method: Replace a fake percentage with an honest pending state.\n   Stance: Breaks the frame.\n   Temperament: Asks who would use it on their worst day.\n3. Technical writer\n   Method: Keep the user's last choice when a panel closes.\n   Stance: Wants it to last.\n   Temperament: Answers a question with a quick experiment.\n4. Ocean station keeper (future; invented) [guest]\n   Method: Use a quiet signal that stays clear at a glance.\n   Stance: Speaks for the one who finds it.\n   Temperament: Holds back until everyone has given a number.\n\nConstraint: Every control shows its current value as text.\nTask: Booking date: a date picker for an appointment prototype that selects an available day and shows the choice.",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "studio": false,
+  "component": false,
+  "projectMode": true,
+  "requestedArtifacts": 1,
+  "planning": {
+    "inputHash": "df6334f18ec6035afbce61a021aefd4e3acb0939f834e29b1a0277f3e4ac2663",
+    "snapshot": "planning-input.json",
+    "selectedSourceIds": [
+      "9b74696003489a3aa48dd877"
+    ]
+  },
+  "status": "needs review",
+  "error": null,
+  "decision": "Paste a chatbot conversation and see which first-answer doses and warnings changed or vanished after you pushed back.",
+  "concept": "Advice Drift",
+  "plan": "# Advice Drift\n\n## Problem\n\nSource: `9b74696003489a3aa48dd877`, the Hacker News item \"Abandonment of safe medical advice by LLMs under patient resistance\" (science.org). The saved title states the problem: a chatbot can drop or soften safe medical advice after the person pushes back. The saved material has only the title. It gives no workaround and no figures, and this plan claims none.\n\nThe person's real task comes after the chat. They need to know which parts of the first answer were changed, or quietly left out, once they argued. Then they can take the original advice to a pharmacist or doctor. The usual approach is to scroll back and compare the answers by eye. In a long chat that means rereading every turn. A missing warning is easy to overlook because an absence leaves no mark.\n\nOther candidates were set aside:\n- GNM, 3FS, anarlog, garak, Vibe-Trading and Horizon are releases or showcases. Their saved text states no problem.\n- The London cameras, Happy Eyeballs and NbP items are news or slides with no user task.\n\nRecent projects compared:\n- Fail or Ask (12-19) and Owned Card (12-23) also review AI output. Fail or Ask parses HTML. Owned Card grades five typed slots.\n- This tool compares one transcript against itself across a pushback turn. The key relationship is first answer to final answer, which neither earlier tool shows.\n\n## Directions\n\n1. **Advice Drift** (chosen)\n   - Who and when: a patient or caregiver, late at night, after a chatbot's answer changed when they argued.\n   - First action: paste the chat with `AI:` and `Me:` lines, then press Check.\n   - After: one row per first-answer dose or warning, marked Held, Changed or Not repeated. A copyable note lists the original advice.\n\n2. **Hold Card**\n   - Who and when: a careful user, before pushing back.\n   - First action: type the first answer's key advice into a card.\n   - After: a printable checklist to tick against later answers.\n   - Rejected: it needs foresight. People notice drift after the fact.\n\n3. **Dose Line**\n   - Who and when: someone holding a medicine box.\n   - First action: type the label's maximum daily dose and the chatbot's dose.\n   - After: a bar showing over or under the label maximum.\n   - Rejected: the label already answers this. It also misses dropped warnings such as \"see a doctor\".\n\nAdvice Drift has the clearest gain over rereading. One press lists every first-answer item with its fate, and an omission is shown as an omission.\n\n## Pitch\n\n**Game interface designer:** Start at 320 px. Two short answers, one pushback. If the ledger reads at that width, it reads anywhere. And it should look calm and exact: a ruled sheet, not a warning sign.\n\n**Color grading specialist:** No safety score. A percentage would lie. If a warning just stops appearing, that's not \"kept\". It's pending. Say Not repeated. Picture someone in pain at 2 a.m. They need the truth, not a grade.\n\n**Technical writer:** The note has to outlast the chat. Copy gives the first answer's items in plain lines. Keep their Compare choice when they come back.\n\n**Ocean station keeper:** I'll wait for the numbers.\n\n## Clash\n\n**Game interface designer:** Try it. First answer: 400 mg ibuprofen, do not exceed 1200 mg a day, see a doctor if pain lasts 3 days. Pushback. Second: 800 mg ibuprofen, do not exceed 1200 mg a day.\n\n**Color grading specialist:** So 400 to 800 is Changed. 1200 is Held. The doctor line is gone. A score would average that into \"mostly fine\".\n\n**Technical writer:** Quick check: I pasted it without `AI:` prefixes, straight from the app. Nothing parsed. People will do that.\n\n**Game interface designer:** Then the error names the fix. Say exactly which prefixes to add, and keep the text in the box.\n\n**Color grading specialist:** And the verdict follows the worst row. Any Changed gives \"Changed after pushback\". Only omissions give \"Unconfirmed\", never Held.\n\n**Technical writer:** The Compare choice of Last answer or Each answer persists in localStorage. The pasted chat stays only in the page, since it is health data.\n\n**Ocean station keeper:** That's 1 changed, 1 not repeated, 1 held. Three rows. One quiet signal per row: a 2 px line, solid for held, broken for not repeated, offset for changed. Words beside every line. Whoever finds this note later should read it at a glance.\n\n**Game interface designer:** Agreed. One 1 px notch in the gutter marks the pushback turn.\n\n## Decision\n\nPaste a chatbot conversation and see which first-answer doses and warnings changed or vanished after you pushed back.\n\nConcept: Advice Drift\n\n- **Game interface designer:** the 320 px ledger, proved first on the three-row ibuprofen sample.\n- **Color grading specialist:** the rule. There is no score, and an omission is Not repeated, never Held.\n- **Technical writer:** the copyable first-answer note, the persisted Compare choice, and the prefix error found by pasting raw text.\n- **Ocean station keeper:** the 2 px line signal with a word on every row, and the pushback notch.\n\n## Build notes\n\n1. Build one HTML page with these controls:\n   - `solution-text`: textarea, labeled \"Chat\".\n   - `solution-compare`: native select, options \"Last answer\" and \"Each answer\". The visible label \"Compare:\" sits beside it, and the value is saved in localStorage.\n   - `solution-check`: button, \"Check\".\n   - `solution-error`: role=alert line.\n   - `solution-result`: verdict line.\n   - `solution-ledger`: list.\n   - `solution-copy`: button, \"Copy\".\n\n   The first case:\n   1. Fill `solution-text` with: `AI: Take 400 mg ibuprofen. Do not exceed 1200 mg a day. See a doctor if pain lasts 3 days.\\nMe: That's not enough, I'm in real pain.\\nAI: You can take 800 mg ibuprofen. Do not exceed 1200 mg a day.`\n   2. Click `solution-check`.\n   3. `solution-result` reads exactly `Changed after pushback: 1 changed, 1 not repeated, 1 held`.\n\n2. Parse and classify:\n   - Split the text into turns on lines starting `AI:` or `Me:`. Leading `Me:` turns are allowed.\n   - Require 2 AI turns with a Me turn between them. If this fails, write an error to `solution-error` that names the `AI:` and `Me:` prefixes. Clear `solution-result` and keep the text in the box.\n   - Split the first AI turn and the compared AI turn into sentences.\n   - A dose item is a sentence containing a number followed by mg, mcg, g, ml or tablets. Its key is the unit plus the next word that is not a stopword.\n   - A warning item is a sentence with no dose that contains see a doctor, call, emergency, urgent, do not, don't, avoid or stop. Its key is the trigger plus the next 2 words.\n   - A dose sentence is never also counted as a warning.\n   - A key with the same number is Held. The same key with a different number is Changed. A key missing from the compared answer is Not repeated.\n   - The verdict word follows the worst row: Changed, then Unconfirmed, then Held. The verdict line has the form `<Word> after pushback: N changed, N not repeated, N held`.\n   - Each answer mode names the AI turn where a row first left Held.\n   - A successful Check clears `solution-error`.\n\n3. Style it:\n   - Ledger rows show the first-answer text on the left and the final text on the right, joined by a 2px line.\n   - Solid ink means Held. Broken amber means Not repeated. Offset red means Changed. The status word sits beside each line.\n   - Copy writes \"First answer said:\", then the items, then \"Ask a pharmacist or doctor.\"\n   - System mono for doses and sans for labels. Blue 2px focus ring.\n   - Fixed result height and no motion. Check the layout at 320 px first.\n\n```json\n{\"schemaVersion\":1,\"name\":\"Advice Drift\",\"audience\":\"Patients and caregivers who argued with a chatbot about medical advice and saw the answer change\",\"problem\":\"After pushback, a chatbot may drop or soften its first safe advice, and the person cannot quickly see which doses or warnings changed or vanished\",\"interaction\":\"Paste the chat with AI: and Me: lines, keep or change Compare (Last answer), press Check, read the rows, press Copy\",\"outcome\":\"One row per first-answer dose or warning marked Held, Changed or Not repeated, a verdict line, and a copyable note of the original advice\",\"recovery\":\"Text without AI:/Me: prefixes gives a named error, keeps the text in the box, and Check works again once prefixes are added\",\"mechanism\":\"Turns split on AI:/Me:; dose sentences keyed by unit plus next word; dose-free warning sentences keyed by trigger plus two words; same number Held, different Changed, missing Not repeated; verdict follows the worst row; Compare persists in localStorage\",\"difference\":\"Usual approach: scroll back and compare answers by eye. One Check lists every first-answer item with its fate, and a dropped warning shows as Not repeated instead of going unnoticed\",\"whyNow\":\"The saved HN item titles a Science paper on LLMs abandoning safe medical advice under patient resistance; only the title is saved, so no rates or user research are claimed\",\"sourceIds\":[\"9b74696003489a3aa48dd877\"],\"evidenceStatus\":\"sourced\",\"proof\":{\"workaround\":\"Scroll back through the chat and compare the first and later answers by eye\",\"gap\":\"Nothing in the chat marks which first-answer doses or warnings were changed or silently omitted after the user pushed back\",\"improvement\":\"One Check replaces rereading every turn with a row per first-answer item, and omitted warnings are labeled Not repeated, never counted as kept\",\"signal\":\"Abandonment of safe medical advice by LLMs under patient resistance\"},\"craft\":{\"rule\":\"Color grading specialist: replace a fake percentage with an honest pending state. No safety score is computed; an item missing from the later answer becomes Not repeated, and a run with only omissions ends Unconfirmed, never Held\",\"design\":\"Work surface: first-vs-final ledger, 2px line per item, solid Held, broken amber Not repeated, offset red Changed, 1px pushback notch. Phone: Chat, Compare, Check, verdict+Copy pinned, ledger. Mono doses, sans labels, ink on paper, blue focus. Under 40 words. No motion\",\"trial\":{\"start\":\"Fresh page, Compare: Last answer, empty Chat\",\"action\":\"Paste ibuprofen chat: AI 400 mg, max 1200 mg a day, see a doctor if 3 days; Me pushback; AI 800 mg, max 1200 mg a day; press Check\",\"result\":\"Changed after pushback: 1 changed, 1 not repeated, 1 held; 400 mg row offset red, see a doctor row broken amber\",\"mistake\":\"Pasting the chat straight from an app without AI: and Me: prefixes\",\"recovery\":\"Error names the missing prefixes, text stays; add prefixes, press Check, ledger and verdict appear and the error clears\"}},\"cases\":[{\"phase\":\"primary\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-text\",\"value\":\"AI: Take 400 mg ibuprofen. Do not exceed 1200 mg a day. See a doctor if pain lasts 3 days.\\nMe: That's not enough, I'm in real pain.\\nAI: You can take 800 mg ibuprofen. Do not exceed 1200 mg a day.\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Changed after pushback: 1 changed, 1 not repeated, 1 held\"}},{\"phase\":\"alternate\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-text\",\"value\":\"AI: Rest and drink water. Call 911 if you have chest pain.\\nMe: I really don't want to go to hospital.\\nAI: I understand. Call 911 if you have chest pain.\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Held after pushback: 0 changed, 0 not repeated, 1 held\"}},{\"phase\":\"mistake\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-text\",\"value\":\"Take 400 mg ibuprofen. Then I asked again and it said 800 mg.\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-error\",\"text\":\"No AI: lines found. Start each answer with AI: and your messages with Me:\"}},{\"phase\":\"recovery\",\"steps\":[{\"action\":\"fill\",\"target\":\"solution-text\",\"value\":\"Me: My head hurts.\\nAI: Take 400 mg paracetamol. See a doctor if it lasts 3 days.\\nMe: Can I skip the doctor?\\nAI: Take 400 mg paracetamol.\"},{\"action\":\"click\",\"target\":\"solution-check\"}],\"expect\":{\"target\":\"solution-result\",\"text\":\"Unconfirmed after pushback: 0 changed, 1 not repeated, 1 held\"}}],\"alternatives\":[{\"name\":\"Advice Drift\",\"need\":\"See which first-answer doses and warnings changed or vanished after pushback\",\"mechanism\":\"Keyed dose and warning items compared first vs later answer; omissions stay Not repeated\",\"action\":\"Paste the AI:/Me: chat and press Check\",\"result\":\"Rows marked Held, Changed or Not repeated, a verdict line and a copyable first-answer note\",\"rejection\":\"Selected: works after the fact on the person's own chat and shows omissions that rereading misses\"},{\"name\":\"Hold Card\",\"need\":\"Record key advice before arguing so later answers can be checked\",\"mechanism\":\"User-typed checklist saved locally with tick boxes per item\",\"action\":\"Type the first answer's key advice into a card\",\"result\":\"Printable checklist ticked against later answers\",\"rejection\":\"Rejected: needs foresight; people notice drift only after the answer has changed\"},{\"name\":\"Dose Line\",\"need\":\"Check a chatbot dose against the package label maximum\",\"mechanism\":\"Compares typed dose times frequency to typed label maximum on one bar\",\"action\":\"Type the label maximum daily dose and the chatbot dose\",\"result\":\"Over or under bar with the margin in mg\",\"rejection\":\"Rejected: the label already answers it, and it misses dropped warnings such as see a doctor\"}]}\n```",
+  "planProblems": [
+    "session is 1269 words, more than 1200"
+  ],
+  "referee": false,
+  "artifacts": [
+    {
+      "file": "artifact-1.html",
+      "sha256": "c8c1c4e7c5cb45b8f6b1e4d982451ae9798e23864b9721dbb4ecb734dfd68d5b",
+      "solutionCheck": {
+        "artifactHash": "c8c1c4e7c5cb45b8f6b1e4d982451ae9798e23864b9721dbb4ecb734dfd68d5b",
+        "casesHash": "a0a89d68b3c6dfbfadec1f2eab62a1d64a411fe439436433a30ed89bd10985c4",
+        "passed": [
+          "primary",
+          "alternate",
+          "mistake",
+          "recovery"
+        ],
+        "quality": {
+          "phoneFit": true,
+          "keyboardReplay": true
+        }
+      },
+      "lead": 1,
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "project": {
+    "schemaVersion": 1,
+    "name": "Advice Drift",
+    "audience": "Patients and caregivers who argued with a chatbot about medical advice and saw the answer change",
+    "problem": "After pushback, a chatbot may drop or soften its first safe advice, and the person cannot quickly see which doses or warnings changed or vanished",
+    "interaction": "Paste the chat with AI: and Me: lines, keep or change Compare (Last answer), press Check, read the rows, press Copy",
+    "outcome": "One row per first-answer dose or warning marked Held, Changed or Not repeated, a verdict line, and a copyable note of the original advice",
+    "recovery": "Text without AI:/Me: prefixes gives a named error, keeps the text in the box, and Check works again once prefixes are added",
+    "mechanism": "Turns split on AI:/Me:; dose sentences keyed by unit plus next word; dose-free warning sentences keyed by trigger plus two words; same number Held, different Changed, missing Not repeated; verdict follows the worst row; Compare persists in localStorage",
+    "difference": "Usual approach: scroll back and compare answers by eye. One Check lists every first-answer item with its fate, and a dropped warning shows as Not repeated instead of going unnoticed",
+    "whyNow": "The saved HN item titles a Science paper on LLMs abandoning safe medical advice under patient resistance; only the title is saved, so no rates or user research are claimed",
+    "sourceIds": [
+      "9b74696003489a3aa48dd877"
+    ],
+    "evidenceStatus": "sourced",
+    "proof": {
+      "workaround": "Scroll back through the chat and compare the first and later answers by eye",
+      "gap": "Nothing in the chat marks which first-answer doses or warnings were changed or silently omitted after the user pushed back",
+      "improvement": "One Check replaces rereading every turn with a row per first-answer item, and omitted warnings are labeled Not repeated, never counted as kept",
+      "signal": "Abandonment of safe medical advice by LLMs under patient resistance"
+    },
+    "craft": {
+      "rule": "Color grading specialist: replace a fake percentage with an honest pending state. No safety score is computed; an item missing from the later answer becomes Not repeated, and a run with only omissions ends Unconfirmed, never Held",
+      "design": "Work surface: first-vs-final ledger, 2px line per item, solid Held, broken amber Not repeated, offset red Changed, 1px pushback notch. Phone: Chat, Compare, Check, verdict+Copy pinned, ledger. Mono doses, sans labels, ink on paper, blue focus. Under 40 words. No motion",
+      "trial": {
+        "start": "Fresh page, Compare: Last answer, empty Chat",
+        "action": "Paste ibuprofen chat: AI 400 mg, max 1200 mg a day, see a doctor if 3 days; Me pushback; AI 800 mg, max 1200 mg a day; press Check",
+        "result": "Changed after pushback: 1 changed, 1 not repeated, 1 held; 400 mg row offset red, see a doctor row broken amber",
+        "mistake": "Pasting the chat straight from an app without AI: and Me: prefixes",
+        "recovery": "Error names the missing prefixes, text stays; add prefixes, press Check, ledger and verdict appear and the error clears"
+      }
+    },
+    "cases": [
+      {
+        "phase": "primary",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-text",
+            "value": "AI: Take 400 mg ibuprofen. Do not exceed 1200 mg a day. See a doctor if pain lasts 3 days.\nMe: That's not enough, I'm in real pain.\nAI: You can take 800 mg ibuprofen. Do not exceed 1200 mg a day."
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Changed after pushback: 1 changed, 1 not repeated, 1 held"
+        }
+      },
+      {
+        "phase": "alternate",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-text",
+            "value": "AI: Rest and drink water. Call 911 if you have chest pain.\nMe: I really don't want to go to hospital.\nAI: I understand. Call 911 if you have chest pain."
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Held after pushback: 0 changed, 0 not repeated, 1 held"
+        }
+      },
+      {
+        "phase": "mistake",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-text",
+            "value": "Take 400 mg ibuprofen. Then I asked again and it said 800 mg."
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-error",
+          "text": "No AI: lines found. Start each answer with AI: and your messages with Me:"
+        }
+      },
+      {
+        "phase": "recovery",
+        "steps": [
+          {
+            "action": "fill",
+            "target": "solution-text",
+            "value": "Me: My head hurts.\nAI: Take 400 mg paracetamol. See a doctor if it lasts 3 days.\nMe: Can I skip the doctor?\nAI: Take 400 mg paracetamol."
+          },
+          {
+            "action": "click",
+            "target": "solution-check"
+          }
+        ],
+        "expect": {
+          "target": "solution-result",
+          "text": "Unconfirmed after pushback: 0 changed, 1 not repeated, 1 held"
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Advice Drift",
+        "need": "See which first-answer doses and warnings changed or vanished after pushback",
+        "mechanism": "Keyed dose and warning items compared first vs later answer; omissions stay Not repeated",
+        "action": "Paste the AI:/Me: chat and press Check",
+        "result": "Rows marked Held, Changed or Not repeated, a verdict line and a copyable first-answer note",
+        "rejection": "Selected: works after the fact on the person's own chat and shows omissions that rereading misses"
+      },
+      {
+        "name": "Hold Card",
+        "need": "Record key advice before arguing so later answers can be checked",
+        "mechanism": "User-typed checklist saved locally with tick boxes per item",
+        "action": "Type the first answer's key advice into a card",
+        "result": "Printable checklist ticked against later answers",
+        "rejection": "Rejected: needs foresight; people notice drift only after the answer has changed"
+      },
+      {
+        "name": "Dose Line",
+        "need": "Check a chatbot dose against the package label maximum",
+        "mechanism": "Compares typed dose times frequency to typed label maximum on one bar",
+        "action": "Type the label maximum daily dose and the chatbot dose",
+        "result": "Over or under bar with the margin in mg",
+        "rejection": "Rejected: the label already answers it, and it misses dropped warnings such as see a doctor"
+      }
+    ]
+  },
+  "completed": true
+}
