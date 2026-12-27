@@ -55,6 +55,7 @@ export function loadDays(daysDir) {
 }
 
 function assetLines(day, dir, pagesUrl, members) {
+  if (day.status === 'no opportunity') return ['No asset was built.', ''];
   if (day.status === 'failed' && !day.plan) return [`No asset. The team could not run: ${day.error}`];
   const lines = [];
   for (const a of day.artifacts) {
@@ -177,7 +178,7 @@ export function dayReadme(day, daysDir, pagesUrl) {
 }
 
 function solutionDetails(day, input) {
-  if (input?.solutionVersion !== 1 || day.status === 'failed' || !day.project) return null;
+  if (input?.solutionVersion !== 1 || day.status === 'failed' || day.status === 'no opportunity' || !day.project) return null;
   const verified = day.artifacts.find(a => a.solutionCheck)?.solutionCheck;
   const source = input.candidates.find(c => c.id === day.project.sourceIds[0]);
   return { problem: day.project.problem, improvement: day.project.proof.improvement,

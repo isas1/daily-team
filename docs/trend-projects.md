@@ -26,9 +26,11 @@ To add a brief, read the thread and its proposed answers. Add a short descriptio
 current workaround and remaining gap in `problem-briefs.json`. Use the canonical
 Reddit post link and the date reviewed. Keep post text and usernames out. Entries
 expire after 90 days and rest for 28 days after use. An explicit `--brief` bypasses
-discovery. If nothing supports a useful offline solution, the run records a failed
-day. A maintainer can retry with a reviewed brief and `--force`, or with the
-Daily workflow's `brief` and `force` inputs.
+discovery. If the planner finds no concrete problem in the available leads and no
+reviewed brief requires a build, the run records `no opportunity` and succeeds
+without an asset. Missing leads and operational errors still fail. A maintainer
+can retry with a reviewed brief and `--force`, or with the Daily workflow's
+`brief` and `force` inputs.
 
 The plan sets four browser checkpoints before the build: a primary input,
 a second input, an error and recovery. The build sees the primary checkpoint and

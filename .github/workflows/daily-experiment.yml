@@ -75,7 +75,7 @@ jobs:
         run: |
           elapsed_ms=$(($(date +%s%3N) - EXPERIMENT_START_MS))
           node experiment-export.mjs "$RUNNER_TEMP/experiment-days/$EXPERIMENT_DATE" "$RUNNER_TEMP/experiment-result" "$elapsed_ms"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02c
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always() && steps.export.outcome == 'success'
         with:
           name: daily-experiment-${{ github.run_id }}-${{ github.run_attempt }}

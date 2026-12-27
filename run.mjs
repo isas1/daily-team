@@ -432,7 +432,15 @@ async function main() {
   if (projectMode) {
     try {
       const project = projectWithSavedCases(parseProject(planText), input);
-      if (project?.noProblem === true && canDeclineProblem(input)) failPlan('No saved lead shows a concrete problem the team can solve.');
+      if (project?.noProblem === true && canDeclineProblem(input)) {
+        Object.assign(day, { status: 'no opportunity', error: 'No saved lead shows a concrete problem the team can solve.', project });
+        if (mission) day.experiment = expectedExperiment(day, input);
+        save();
+        if (mission) assertProjectExport(day, dir);
+        finishFailed();
+        console.log(day.error);
+        return;
+      }
       const problems = projectProblems(project, input);
       if (problems.length) throw new Error(problems.join('; '));
       day.project = project;

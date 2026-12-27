@@ -92,7 +92,7 @@ export function recentPacks(daysDir, date) {
   return readdirSync(daysDir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)
     && (Date.parse(date) - Date.parse(d)) / 86400000 > 0 && (Date.parse(date) - Date.parse(d)) / 86400000 <= 28)
     .sort().flatMap((d) => {
-      try { const day = JSON.parse(readFileSync(join(daysDir, d, 'day.json'), 'utf8')); return day.status === 'failed' ? [] : [{ date: d,
+      try { const day = JSON.parse(readFileSync(join(daysDir, d, 'day.json'), 'utf8')); return ['failed', 'no opportunity'].includes(day.status) ? [] : [{ date: d,
         task: day.task, ...(day.project ? { project: day.project } : {}), components: day.pack?.components || [], usedSources: day.planning?.selectedSourceIds || [] }]; }
       catch { return []; }
     });

@@ -62,6 +62,7 @@ export function experimentRecord(day, input, verdict, reason = null) {
 
 export function expectedExperiment(day, input) {
   if (input.componentHold) return experimentRecord(day, input, 'hold', input.componentHold);
+  if (day.status === 'no opportunity') return experimentRecord(day, input, 'no_opportunity', 'no_supported_problem');
   if (day.status === 'failed') {
     if (day.error === 'No fresh problem leads or reviewed briefs available.'
         || day.error === 'No saved lead shows a concrete problem the team can solve.') {

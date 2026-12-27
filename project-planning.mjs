@@ -186,6 +186,10 @@ export function assertProjectExport(day, dir) {
     if (input.solutionVersion === 1 && day.artifacts.some(a => a.status !== 'failed')) throw new Error('failed solution exposes an artifact');
     return input;
   }
+  if (day.status === 'no opportunity') {
+    if (!canDeclineProblem(input) || day.project?.noProblem !== true || day.artifacts.length) throw new Error('invalid no-opportunity record');
+    return input;
+  }
   const problems = projectProblems(day.project, input);
   if (problems.length) throw new Error(`invalid project: ${problems.join('; ')}`);
   if (JSON.stringify(day.project.sourceIds) !== JSON.stringify(day.planning.selectedSourceIds)) throw new Error('project source receipt mismatch');

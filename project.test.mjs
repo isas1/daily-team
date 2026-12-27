@@ -351,11 +351,20 @@ test('problem-first run records an empty or weak source day without building', a
     assert.deepEqual(day.artifacts, []);
   }, snapshot);
   snapshot.candidates.unshift({ ...feeds[0], kind: 'feed' });
-  await run(['```json\n{"noProblem":true}\n```'], [], ({ code, day, calls, output }) => {
-    assert.equal(code, 1, output); assert.equal(calls.length, 1);
+  await run(['```json\n{"noProblem":true}\n```'], [], ({ code, day, calls, output, days }) => {
+    assert.equal(code, 0, output); assert.equal(calls.length, 1);
+    assert.equal(day.status, 'no opportunity');
     assert.match(day.error, /No saved lead shows a concrete problem/);
     assert.deepEqual(day.artifacts, []);
+    assertProjectExport(day, join(days, snapshot.date));
+    assert.match(dayReadme(day, days, ''), /No asset was built\./);
+    assert.deepEqual(recentPacks(days, '2026-11-20'), []);
   }, snapshot);
+  await run(['```json\n{"noProblem":true}\n```', '```json\n{"noProblem":true}\n```'], [], ({ code, day, output }) => {
+    assert.equal(code, 1, output);
+    assert.equal(day.status, 'failed');
+    assert.match(day.error, /invalid project plan/);
+  }, solutionInput());
 });
 
 const browserTests = { skip: !process.env.CI && !process.env.CHROME && !existsSync(join('node_modules', 'playwright')) };
