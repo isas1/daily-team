@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 83 days recorded.
+Every daily team and the asset it made, newest first. 84 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2026-12-28](days/2026-12-28/) | Ballot Spread | <a href="days/2026-12-28/"><img src="days/2026-12-28/cover.png" alt="Ballot Spread" width="160"></a> [asset](days/2026-12-28/artifact-1.html) |
 | [2026-12-27](days/2026-12-27/) | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | no asset |
 | [2026-12-26](days/2026-12-26/) | Advice Drift | <a href="days/2026-12-26/"><img src="days/2026-12-26/cover.png" alt="Advice Drift" width="160"></a> [asset](days/2026-12-26/artifact-1.html) |
 | [2026-12-25](days/2026-12-25/) | Full Strand | <a href="days/2026-12-25/"><img src="days/2026-12-25/cover.png" alt="Full Strand" width="160"></a> [asset](days/2026-12-25/artifact-1.html) |
