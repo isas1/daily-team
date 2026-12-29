@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Pass</title>
+<style>
+  :root {
+    --paper: #faf8f3;
+    --ink: #1a1a1a;
+    --muted: #595959;
+    --line: #d9d4c7;
+    --lane: #efebe1;
+    --gray: #767676;
+    --blue: #1f4fd1;
+    --red: #b3261e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.4 var(--sans); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; letter-spacing: .01em; }
+  .layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) {
+    .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+    .board { position: sticky; top: 16px; }
+  }
+  .inputs { display: grid; gap: 10px; min-width: 0; }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  label { font-weight: 600; font-size: .95rem; }
+  .tag {
+    font-size: .75rem; color: var(--muted); border: 1px solid var(--line);
+    padding: 0 6px; border-radius: 3px;
+  }
+  .tag[hidden] { display: none; }
+  textarea {
+    width: 100%; min-height: 4.6em; resize: vertical;
+    font: 14px/1.5 var(--mono); color: var(--ink); background: #fff;
+    border: 1px solid #8a857a; border-radius: 4px; padding: 8px;
+  }
+  textarea[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 3px 0 0 var(--red); }
+  .actions {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--paper); padding: 8px 0 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .buttons { display: flex; gap: 8px; }
+  button {
+    font: 600 1rem var(--sans); min-height: 44px; padding: 0 18px;
+    border-radius: 4px; cursor: pointer;
+  }
+  #solution-merge { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); flex: 1 1 auto; }
+  #solution-copy { background: #fff; color: var(--ink); border: 1px solid #8a857a; min-width: 96px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  #solution-result {
+    margin: 8px 0 0; font-size: 14px; line-height: 20px;
+    height: 40px; overflow: hidden; font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 420px) { #solution-result { height: 20px; white-space: nowrap; } }
+  #solution-error {
+    margin: 2px 0 0; color: var(--red); font-size: 14px; line-height: 20px;
+    height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .board { min-width: 0; }
+  .lanes, .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; }
+  .lanes {
+    font-size: .8rem; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+  }
+  .lanes span:nth-child(2) { text-align: center; color: var(--blue); }
+  .lanes span:nth-child(3) { text-align: right; }
+  ol.ledger {
+    list-style: none; margin: 0; padding: 0; min-height: 132px;
+    background: linear-gradient(to right, transparent 33.33%, var(--lane) 33.33%, var(--lane) 66.66%, transparent 66.66%);
+  }
+  .row { padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
+  .row .label {
+    grid-row: 1; font: 13px/1.35 var(--mono);
+    overflow-wrap: anywhere; min-width: 0; padding: 0 2px 4px;
+  }
+  .row .bar { grid-row: 2; height: 2px; background: var(--gray); }
+  .row.both .bar { background: var(--blue); }
+  .row.both .label { text-align: center; color: var(--blue); font-weight: 600; }
+  .row.manual .label { text-align: right; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  details { margin-top: 24px; font-size: .9rem; color: var(--muted); }
+  summary { cursor: pointer; }
+  details ul { padding-left: 18px; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Two Pass</h1>
+  <div class="layout">
+    <section class="inputs" aria-label="Findings">
+      <div class="field">
+        <div class="field-head">
+          <label for="solution-auto">Automated</label>
+          <span class="tag" id="demo-tag">Demo</span>
+        </div>
+        <textarea id="solution-auto" spellcheck="false" autocomplete="off" aria-describedby="solution-error" aria-keyshortcuts="Control+Enter"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="solution-manual">Manual</label>
+        </div>
+        <textarea id="solution-manual" spellcheck="false" autocomplete="off" aria-describedby="solution-error" aria-keyshortcuts="Control+Enter"></textarea>
+      </div>
+      <div class="actions">
+        <div class="buttons">
+          <button type="button" id="solution-merge">Merge</button>
+          <button type="button" id="solution-copy">Copy</button>
+        </div>
+        <p id="solution-result" aria-live="polite">&nbsp;</p>
+        <p id="solution-error" aria-live="assertive"></p>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Ledger">
+      <div class="lanes" aria-hidden="true"><span>Auto only</span><span>Both</span><span>Manual only</span></div>
+      <ol class="ledger" id="ledger"></ol>
+    </section>
+  </div>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Kite maker (lead): three-lane ledger where each bar spans its lane or lanes; screen cut to two boxes and Merge.</li>
+      <li>Science demonstrator: three-run count rule (auto alone, manual alone, joined) behind the result line; case-mismatch sample.</li>
+      <li>Escape room designer: issue map keyed by criterion plus element, kept apart from the ledger and the copied report; the WCAG 1.4.3 .BTN counterexample.</li>
+      <li>One-handed maker (invented archetype, guest): Merge and Copy in one reach, pinned result row, fixed result and error slots, no motion.</li>
+    </ul>
+    <p>Demo findings are local sample data. Source:
+      <a href="https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/">Manual Vs. Automated Accessibility Testing: Where Each One Failed Me</a>
+    </p>
+  </details>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var autoBox = document.getElementById("solution-auto");
+  var manualBox = document.getElementById("solution-manual");
+  var mergeBtn = document.getElementById("solution-merge");
+  var copyBtn = document.getElementById("solution-copy");
+  var resultEl = document.getElementById("solution-result");
+  var errorEl = document.getElementById("solution-error");
+  var ledger = document.getElementById("ledger");
+  var demoTag = document.getElementById("demo-tag");
+
+  var DEMO_AUTO = "1.1.1 img.logo\n1.4.3 .btn";
+  var DEMO_MANUAL = "WCAG 1.4.3 .BTN\n2.1.1 .menu";
+
+  var CRIT = /(\d+)\.(\d+)\.(\d+)/;
+  var PREFIX = /\b(?:WCAG|SC)\b/gi;
+
+  var lastReport = "";
+  var copyTimer = 0;
+
+  // Parse one list. Returns {items:[{key,crit,el}]} or {error}.
+  function parseList(text, name) {
+    var lines = text.split(/\r?\n/);
+    var items = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line.trim()) continue;
+      var m = CRIT.exec(line);
+      if (!m) {
+        return { error: name + " line " + (i + 1) + " needs a criterion like 1.1.1", line: i };
+      }
+      var crit = Number(m[1]) + "." + Number(m[2]) + "." + Number(m[3]);
+      var rest = line.slice(0, m.index) + " " + line.slice(m.index + m[0].length);
+      var el = rest.replace(PREFIX, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^[:\u2013\u2014,;\-\s]+/, "")
+        .trim()
+        .toLowerCase();
+      items.push({
+        key: el ? crit + " " + el : crit,
+        crit: [Number(m[1]), Number(m[2]), Number(m[3])],
+        el: el
+      });
+    }
+    return { items: items };
+  }
+
+  // Issue map: key -> {crit, el, auto, manual}. Kept apart from any view.
+  function buildMap(autoItems, manualItems) {
+    var map = new Map();
+    function add(list, side) {
+      list.forEach(function (it) {
+        var rec = map.get(it.key);
+        if (!rec) {
+          rec = { key: it.key, crit: it.crit, el: it.el, auto: false, manual: false };
+          map.set(it.key, rec);
+        }
+        rec[side] = true;
+      });
+    }
+    add(autoItems, "auto");
+    add(manualItems, "manual");
+    return map;
+  }
+
+  // Three runs over the same map: auto alone, manual alone, joined.
+  function count(map) {
+    var autoRun = 0, manualRun = 0, joined = 0, both = 0;
+    map.forEach(function (r) {
+      if (r.auto) autoRun++;
+      if (r.manual) manualRun++;
+      if (r.auto || r.manual) joined++;
+      if (r.auto && r.manual) both++;
+    });
+    return {
+      n: joined,
+      both: both,
+      manualOnly: joined - autoRun,
+      autoOnly: joined - manualRun
+    };
+  }
+
+  function sorted(map) {
+    return Array.from(map.values()).sort(function (a, b) {
+      for (var i = 0; i < 3; i++) {
+        if (a.crit[i] !== b.crit[i]) return a.crit[i] - b.crit[i];
+      }
+      return a.el < b.el ? -1 : a.el > b.el ? 1 : 0;
+    });
+  }
+
+  function laneOf(r) {
+    return r.auto && r.manual ? "both" : r.auto ? "auto" : "manual";
+  }
+
+  var LANE_NAME = { both: "Both", auto: "Auto only", manual: "Manual only" };
+
+  function renderLedger(rows) {
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r) {
+      var lane = laneOf(r);
+      var li = document.createElement("li");
+      li.className = "row " + lane;
+      var label = document.createElement("span");
+      label.className = "label";
+      var sr = document.createElement("span");
+      sr.className = "sr";
+      sr.textContent = LANE_NAME[lane] + ": ";
+      label.appendChild(sr);
+      label.appendChild(document.createTextNode(r.key));
+      var bar = document.createElement("span");
+      bar.className = "bar";
+      bar.setAttribute("aria-hidden", "true");
+      if (lane === "both") {
+        label.style.gridColumn = "2";
+        bar.style.gridColumn = "1 / 4";
+      } else if (lane === "auto") {
+        label.style.gridColumn = "1";
+        bar.style.gridColumn = "1";
+      } else {
+        label.style.gridColumn = "3";
+        bar.style.gridColumn = "3";
+      }
+      li.appendChild(label);
+      li.appendChild(bar);
+      frag.appendChild(li);
+    });
+    ledger.replaceChildren(frag);
+  }
+
+  function buildReport(rows) {
+    var out = [];
+    ["both", "manual", "auto"].forEach(function (lane) {
+      rows.forEach(function (r) {
+        if (laneOf(r) === lane) out.push(LANE_NAME[lane] + ": " + r.key);
+      });
+    });
+    return out.join("\n");
+  }
+
+  function markInvalid(box, bad) {
+    if (bad) box.setAttribute("aria-invalid", "true");
+    else box.removeAttribute("aria-invalid");
+  }
+
+  function merge() {
+    var a = parseList(autoBox.value, "Automated");
+    var m = parseList(manualBox.value, "Manual");
+    markInvalid(autoBox, !!a.error);
+    markInvalid(manualBox, !a.error && !!m.error);
+    var err = a.error || m.error;
+    if (err) {
+      // Last result and ledger stay as they were.
+      errorEl.textContent = err;
+      return false;
+    }
+    errorEl.textContent = "";
+    var map = buildMap(a.items, m.items);
+    var c = count(map);
+    var rows = sorted(map);
+    resultEl.textContent = c.n + " issues \u00b7 " + c.both + " both \u00b7 auto missed " +
+      c.manualOnly + " \u00b7 manual missed " + c.autoOnly;
+    renderLedger(rows);
+    lastReport = buildReport(rows);
+    return true;
+  }
+
+  function flashCopy(text) {
+    copyBtn.textContent = text;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyBtn.textContent = "Copy"; }, 1500);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    return ok;
+  }
+
+  function copy() {
+    var text = lastReport;
+    if (!text) { flashCopy("Empty"); return; }
+    function done(ok) {
+      if (ok) flashCopy("Copied");
+      else errorEl.textContent = "Copy blocked by this browser";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); },
+        function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function onEdit() { demoTag.hidden = true; }
+
+  function onKey(e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      merge();
+    }
+  }
+
+  mergeBtn.addEventListener("click", merge);
+  copyBtn.addEventListener("click", copy);
+  autoBox.addEventListener("input", onEdit);
+  manualBox.addEventListener("input", onEdit);
+  autoBox.addEventListener("keydown", onKey);
+  manualBox.addEventListener("keydown", onKey);
+
+  autoBox.value = DEMO_AUTO;
+  manualBox.value = DEMO_MANUAL;
+  merge();
+})();
+</script>
+</body>
+</html>

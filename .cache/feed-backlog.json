@@ -1,6 +1,339 @@
 {
   "items": [
     {
+      "id": "06faff96d109c16e45dff24e",
+      "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T14:16:35.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "424bd4d980979d4c01ee9060",
+      "title": "Claimed Lean Proofs of Langlands Reciprocity, Grand Riemann, etc.",
+      "url": "https://github.com/constantterm/gln/tree/main",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T13:22:29.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "03065ba63c12c47010362b50",
+      "title": "Langlands reciprocity for GLₙ over number fields and Grand Riemann Hypothesis",
+      "url": "https://github.com/constantterm/gln",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T11:58:22.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "8b9d52501178ccbe473215a8",
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T11:37:46.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "5f7be6b405c87c77a556d0be",
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T11:12:53.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "7afdab6925373a3894190c63",
+      "title": "Those times the US military tried to shoot down the planet Venus",
+      "url": "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T10:54:19.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "1f3ea8443e24b1cec7d353eb",
+      "title": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me",
+      "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/",
+      "source": "Smashing Magazine",
+      "sourceId": "smashing",
+      "published": "2026-12-29T10:00:00.000Z",
+      "summary": "Prioritizing accessibility benefits everyone, from people with and without disabilities to businesses and the wider community. Testing plays a key role in making that happen. Here’s what manual and automated accessibility testing can do, where each falls short, and why combining the two helps uncover more accessibility issues."
+    },
+    {
+      "id": "fa96d812fde386aaf7f1197f",
+      "title": "Gratitude in the Time of Private Equity",
+      "url": "https://zeldman.com/2026/12/28/gratitude-in-the-time-of-private-equity/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T03:48:08.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "461ccd847b20b7fa2a2bf3cd",
+      "title": "OpenRouter for Uncensored Models",
+      "url": "https://openuncensored.com/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T01:30:04.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "e348331de84c7c6683270b04",
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T01:18:53.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "b851d3f2a487feb82c8cada1",
+      "title": "Humane",
+      "url": "https://www.yanirnulman.com/humane",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T01:13:50.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "eeed1c410282f5ab07353b6d",
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达"
+    },
+    {
+      "id": "a8aa4545248117296c1bb633",
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines."
+    },
+    {
+      "id": "7c297d14c8b362d966500316",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+    },
+    {
+      "id": "359808d7ce0b692e2100a231",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
+    },
+    {
+      "id": "ec2a1fb5129b99e970c4810d",
+      "title": "hacksider/Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "real time face swap and one-click video deepfake with only a single image"
+    },
+    {
+      "id": "a6956d85716c0f69b3628f6f",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Cinematic launch films and motion design from code, directed by your coding agent."
+    },
+    {
+      "id": "452fe1df5748e421299195f6",
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
+    },
+    {
+      "id": "845dff761b2978ce3eaa250d",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+    },
+    {
+      "id": "569f39c39ba7dbe70b06acaf",
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data."
+    },
+    {
+      "id": "affe04fa3a4717f774f04012",
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+    },
+    {
+      "id": "b6bb9341088f095442de1a74",
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
+    },
+    {
+      "id": "7bd5a2b570efc0f665ba185d",
+      "title": "Gamer92000/echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
+    },
+    {
+      "id": "66b92a445ef3d2f9b5f4714d",
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT."
+    },
+    {
+      "id": "1b56cc9447a6475c09dfd2aa",
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "\"Vibe-Trading: Your Personal Trading Agent\""
+    },
+    {
+      "id": "3aa32745f514d339e8cbe0d1",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Autonomous Hacking Agent for Red Team"
+    },
+    {
+      "id": "deec1081721e2a558424861c",
+      "title": "anthropics/sandbox-runtime",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container."
+    },
+    {
+      "id": "a399f1ed2269feb5b5e47ed3",
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Google's Operations Research tools:"
+    },
+    {
+      "id": "a00764589e2321fb355587d1",
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2026-12-29T00:00:00.000Z",
+      "observed": true,
+      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
+    },
+    {
+      "id": "a534b5eba850301432bad96e",
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T22:13:22.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "663f61c0cb8fbb450a9c7297",
+      "title": "Time to DeClaude",
+      "url": "https://de-claude.net/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T20:36:07.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "098daeb30475237df4602884",
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T19:51:59.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "78964c43db38e19403c6025e",
+      "title": "What will enter the public domain in 2027?",
+      "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T19:39:32.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "5b0c9ef24c7b23c839900d0e",
+      "title": "Major breach of Ansible's official registry",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T17:00:54.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "b0a25f471285ecf697aa8037",
+      "title": "Claymation with Three.js",
+      "url": "https://github.com/fournarin/claymation",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T16:52:49.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "3ad717ccec9ab5b2643095e3",
       "title": "Why you can't get into big marathons anymore",
       "url": "https://cannyrun.com/evidence/why-you-cant-get-into-big-marathons/",
@@ -91,6 +424,15 @@
       "summary": "Comments"
     },
     {
+      "id": "5451cf414de6d4bdf8feb656",
+      "title": "Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work",
+      "url": "https://iamtechartist.com/medical-imaging/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T10:18:12.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "b580a9f98d168fc644524025",
       "title": "NetHack 5.0.1",
       "url": "https://www.nethack.org/common/index.html",
@@ -154,46 +496,6 @@
       "summary": "Comments"
     },
     {
-      "id": "eeed1c410282f5ab07353b6d",
-      "title": "Thysrael/Horizon",
-      "url": "https://github.com/Thysrael/Horizon",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达"
-    },
-    {
-      "id": "452fe1df5748e421299195f6",
-      "title": "google/GNM",
-      "url": "https://github.com/google/GNM",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
-    },
-    {
-      "id": "7c297d14c8b362d966500316",
-      "title": "kalil0321/reverse-api-engineer",
-      "url": "https://github.com/kalil0321/reverse-api-engineer",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
-    },
-    {
-      "id": "a6956d85716c0f69b3628f6f",
-      "title": "Leonxlnx/cinetic",
-      "url": "https://github.com/Leonxlnx/cinetic",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "Cinematic launch films and motion design from code, directed by your coding agent."
-    },
-    {
       "id": "3ae556345626a1af135da52e",
       "title": "deepseek-ai/3FS",
       "url": "https://github.com/deepseek-ai/3FS",
@@ -214,56 +516,6 @@
       "summary": "The #1 Open Source Pentest Harness"
     },
     {
-      "id": "affe04fa3a4717f774f04012",
-      "title": "fastrepl/anarlog",
-      "url": "https://github.com/fastrepl/anarlog",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
-    },
-    {
-      "id": "1b56cc9447a6475c09dfd2aa",
-      "title": "HKUDS/Vibe-Trading",
-      "url": "https://github.com/HKUDS/Vibe-Trading",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "\"Vibe-Trading: Your Personal Trading Agent\""
-    },
-    {
-      "id": "ec2a1fb5129b99e970c4810d",
-      "title": "hacksider/Deep-Live-Cam",
-      "url": "https://github.com/hacksider/Deep-Live-Cam",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "real time face swap and one-click video deepfake with only a single image"
-    },
-    {
-      "id": "569f39c39ba7dbe70b06acaf",
-      "title": "mlflow/mlflow",
-      "url": "https://github.com/mlflow/mlflow",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data."
-    },
-    {
-      "id": "359808d7ce0b692e2100a231",
-      "title": "0x0funky/agent-sprite-forge",
-      "url": "https://github.com/0x0funky/agent-sprite-forge",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
-    },
-    {
       "id": "9131e176ab1cff908e000d7b",
       "title": "Jakubantalik/transitions.dev",
       "url": "https://github.com/Jakubantalik/transitions.dev",
@@ -272,16 +524,6 @@
       "published": "2026-12-28T00:00:00.000Z",
       "observed": true,
       "summary": "UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow."
-    },
-    {
-      "id": "845dff761b2978ce3eaa250d",
-      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
     },
     {
       "id": "e8a7d399fdede5110e41d867",
@@ -302,16 +544,6 @@
       "published": "2026-12-28T00:00:00.000Z",
       "observed": true,
       "summary": "the LLM vulnerability scanner"
-    },
-    {
-      "id": "7bd5a2b570efc0f665ba185d",
-      "title": "Gamer92000/echo-dot-assist",
-      "url": "https://github.com/Gamer92000/echo-dot-assist",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
     },
     {
       "id": "0fdde79d20a8edd4508ef862",
@@ -430,6 +662,24 @@
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-12-26T20:01:22.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "a767b0ce606a2e2f81e35111",
+      "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T17:03:18.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "bdc7bd3bf080b403965b1def",
+      "title": "Orbit verticality and size as predictors of vertical pupils in nocturnal mammals",
+      "url": "https://royalsocietypublishing.org/rspb/article/293/2085/20260990/484710/Orbit-verticality-and-body-size-as-predictors-of",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-26T16:52:27.000Z",
       "summary": "Comments"
     },
     {
@@ -675,259 +925,12 @@
       "sourceId": "hacker-news",
       "published": "2026-12-25T07:01:20.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "c807c782fbf9251deaea763f",
-      "title": "Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux",
-      "url": "https://regolith-desktop.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T06:44:12.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e3f52e11353f5e7713ca26ce",
-      "title": "Evenlab, a new color space",
-      "url": "https://meetevenlab.vercel.app/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T05:54:30.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1de0b9dfff513ac73812ffba",
-      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
-      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T05:34:38.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1037b143aebbada5e3622ad5",
-      "title": "A proposal for a new KDE design system",
-      "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T04:38:21.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5670ce612513c59a798b4b8f",
-      "title": "Anacron was backdoored, what now",
-      "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T03:05:17.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c6ce3d5b87104ca19f97e452",
-      "title": "What's New in Ruby 4.1",
-      "url": "https://nithinbekal.com/posts/ruby-4-1/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T02:58:54.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3edafbee37f96a8eda60d3d5",
-      "title": "Zerotier Data Security Incident",
-      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T02:49:27.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "70024972d57f69a77c920a61",
-      "title": "ClassicTraffic – traffic camera timelapses from across the United States",
-      "url": "https://classictraffic.fyi/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-25T00:23:52.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b81ea0f95984f901c2eb3084",
-      "title": "anomalyco/rune",
-      "url": "https://github.com/anomalyco/rune",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "Rune: Native UI framework"
-    },
-    {
-      "id": "ba2f65fec6168e7af27633a5",
-      "title": "google-gemini/gemini-skills",
-      "url": "https://github.com/google-gemini/gemini-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "Skills for the Gemini API, SDK and model/agent interactions"
-    },
-    {
-      "id": "2a7f0fddd2dac1620be226d8",
-      "title": "1jehuang/jcode",
-      "url": "https://github.com/1jehuang/jcode",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows"
-    },
-    {
-      "id": "0159e9e3e498433bcfea49d2",
-      "title": "0x4m4/hexstrike-ai",
-      "url": "https://github.com/0x4m4/hexstrike-ai",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-25T00:00:00.000Z",
-      "observed": true,
-      "summary": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities."
-    },
-    {
-      "id": "525c6cccb8035dcb6d66c15d",
-      "title": "A full 0-click AirDrop chain from a TLS bug",
-      "url": "https://calif.io/research/airdrop",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T21:42:31.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "ba7dd503c22ae71f51c8a6dc",
-      "title": "Backdoor in upstream anacron since Dec 2025",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T19:48:05.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "1d5ba2165db40027814075bc",
-      "title": "Using Codex for echolocation on a Pixel 8",
-      "url": "https://corlin.io/echo-orbit",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T19:00:05.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "8aa6203422530566ac0353f2",
-      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
-      "url": "https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T17:05:01.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a38c0f5271e5974581d5fd87",
-      "title": "Tell HN: Merry Christmas",
-      "url": "https://news.ycombinator.com/item?id=51039205",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T15:58:26.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "073f56fa4b20f4468a12339e",
-      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
-      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T15:42:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2d429679d4d9dfec2d969326",
-      "title": "A New A.I. Find in a 1968 Photo from Space: The Flash of a Nuclear Test",
-      "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T12:23:51.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c0ab69096ab776de4c74cd2c",
-      "title": "Meta Glasses Banned in the Netherlands",
-      "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:45:46.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "abb76af518b8a46fdc2ab68f",
-      "title": "Judge Bans Meta Glasses Effective Immediately in the Netherlands",
-      "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:35:41.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fd9eeb21f7a3e12f1fad1555",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:33:09.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "47c8381f149827fe801091be",
-      "title": "Sale of Meta glasses banned in the Netherlands",
-      "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:28:35.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "cd3ab7a2324ceb2c0fff691a",
-      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
-      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:23:22.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "ed5093f09a0ab083fbf570e4",
-      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
-      "url": "https://mackgrenfell.com/berlin-wall",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T11:07:04.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "fdb1442a9156cc3b839cd35b",
-      "title": "I spent 4 days trying to fake a human mouse",
-      "url": "https://sylvestre.dev/blog/human-mouse-movement",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T10:27:21.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "a654de4df459ad184f1402a2",
-      "title": "New technology can diagnose four deadly diseases in an hour with little blood",
-      "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-24T10:20:46.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-28",
-    "hacker-news": "2026-12-28",
-    "github-trending": "2026-12-28",
+    "smashing": "2026-12-29",
+    "hacker-news": "2026-12-29",
+    "github-trending": "2026-12-29",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
