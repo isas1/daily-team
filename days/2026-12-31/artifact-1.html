@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sync Fan: subtitle shift or drift</title>
+<style>
+:root{
+  --paper:#f7f4ec;--ink:#1a1a1a;--soft:#5a5650;--line:#c9c3b6;
+  --blue:#1f4fbf;--amber:#7a4d00;--red:#a3001b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans)}
+main{max-width:60rem;margin:0 auto;padding:12px 16px 32px;overflow-x:hidden}
+h1{font-size:1.35rem;margin:0}
+header p{margin:2px 0 12px;color:var(--soft)}
+.work{display:grid;gap:16px}
+@media (min-width:760px){.work{grid-template-columns:minmax(0,23rem) minmax(0,1fr);align-items:start}}
+form{margin:0}
+.grid{display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center}
+.col{font-size:.85rem;color:var(--soft);font-weight:600}
+.row{font-size:.9rem;font-weight:600}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--ink);padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.tag[hidden]{display:none}
+input,select,button{font:inherit;color:var(--ink)}
+input{width:100%;min-width:0;font-family:var(--mono);font-size:.95rem;padding:8px 6px;border:1px solid var(--ink);border-radius:4px;background:#fff}
+input[aria-invalid="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.bar label{font-size:.9rem;font-weight:600}
+select{padding:7px 6px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-family:var(--mono)}
+button{padding:8px 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;cursor:pointer;min-height:40px}
+button:disabled{opacity:.45;cursor:default}
+#solution-check{background:var(--ink);color:var(--paper);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.verdict{margin-top:12px;padding:10px 0;background:var(--paper);border-top:2px solid var(--ink)}
+@media (max-width:759px){.verdict{position:sticky;top:0;z-index:2}}
+.res{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#solution-result{margin:0;font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+#solution-result.shift{color:var(--blue)}
+#solution-error{margin:0;color:var(--red);font-weight:600}
+#solution-error:empty,#note:empty{display:none}
+#note{margin:6px 0 0;color:var(--amber);font-weight:600;font-size:.9rem}
+.surface{border:1px solid var(--line);border-radius:6px;padding:8px;background:#fbf9f4}
+svg{display:block;width:100%;height:auto}
+svg text{font:11px var(--sans);fill:var(--ink)}
+svg .mono{font-family:var(--mono);fill:var(--soft)}
+#solution-strip.stale g.fit{opacity:.25}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+#readout{font-family:var(--mono);font-size:.95rem;margin-left:auto}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px;font-size:.9rem}
+summary{cursor:pointer;font-weight:600}
+details a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Sync Fan</h1>
+  <p>Compare subtitle and heard times for two lines.</p>
+</header>
+
+<div class="work">
+  <div>
+    <form id="f" novalidate>
+      <div class="grid">
+        <span><span class="tag" id="demo">Demo</span></span>
+        <span class="col" aria-hidden="true">Subtitle</span>
+        <span class="col" aria-hidden="true">Heard</span>
+
+        <span class="row" aria-hidden="true">Early</span>
+        <label><span class="sr">Early line, subtitle time</span>
+          <input id="solution-sub1" type="text" autocomplete="off" spellcheck="false" placeholder="0:00:00.000"></label>
+        <label><span class="sr">Early line, heard time</span>
+          <input id="solution-heard1" type="text" autocomplete="off" spellcheck="false" placeholder="0:00:00.000"></label>
+
+        <span class="row" aria-hidden="true">Late</span>
+        <label><span class="sr">Late line, subtitle time</span>
+          <input id="solution-sub2" type="text" autocomplete="off" spellcheck="false" placeholder="0:00:00.000"></label>
+        <label><span class="sr">Late line, heard time</span>
+          <input id="solution-heard2" type="text" autocomplete="off" spellcheck="false" placeholder="0:00:00.000"></label>
+      </div>
+      <div class="bar">
+        <label for="solution-fps">Video fps</label>
+        <select id="solution-fps">
+          <option value="23.976">23.976</option>
+          <option value="24">24</option>
+          <option value="25">25</option>
+          <option value="29.97">29.97</option>
+          <option value="30">30</option>
+        </select>
+        <button id="solution-check" type="submit">Check</button>
+      </div>
+    </form>
+
+    <section class="verdict" aria-label="Verdict">
+      <p id="solution-error" role="alert"></p>
+      <div class="res">
+        <p id="solution-result" role="status" aria-live="polite"></p>
+        <button id="solution-copy" type="button" disabled>Copy</button>
+      </div>
+      <p id="note" role="status"></p>
+    </section>
+  </div>
+
+  <section class="surface" aria-label="Timing rails">
+    <svg id="solution-strip" viewBox="0 0 360 150" role="img" aria-label="Subtitle and heard rails">
+      <text x="16" y="20">Subtitle</text>
+      <text x="16" y="140">Heard</text>
+      <line x1="16" y1="36" x2="344" y2="36" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="16" y1="112" x2="344" y2="112" stroke="#1a1a1a" stroke-width="1.5"/>
+      <g id="ticks"></g>
+      <g id="fit" class="fit"></g>
+      <g id="ph">
+        <line id="phLine" x1="16" y1="36" x2="16" y2="112" stroke="#1f4fbf" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle id="phA" cx="16" cy="36" r="4.5" fill="#1f4fbf"/>
+        <circle id="phB" cx="16" cy="112" r="4.5" fill="#1f4fbf"/>
+      </g>
+    </svg>
+    <div class="ctrl">
+      <button id="solution-play" type="button">Play</button>
+      <button id="solution-step" type="button" aria-label="Step 10 minutes">Step</button>
+      <button id="solution-reset" type="button">Reset</button>
+      <span id="readout" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</div>
+
+<details>
+  <summary>Help</summary>
+  <p>Times: 1:02:03.500, 62:03 or 3723.5 (comma decimals work). Subtitle is the time in the file. Heard is when the line is spoken. A shift value goes into Aegisub Shift Times. Step moves the playhead 10 minutes and reads the predicted gap.</p>
+</details>
+<details>
+  <summary>Credits</summary>
+  <ul>
+    <li>Lens grinder (lead): ratio snap to frame-rate pairs within 0.05%, chosen rate breaks ties.</li>
+    <li>Simulation modeller: Subtitle and Heard rails, anchor connectors, Play, Pause, Step and Reset playhead with gap readout.</li>
+    <li>Kinetic sculptor: one-frame tolerance, four-field cut, swapped-column check.</li>
+    <li>Pocket octopus (guest): one reach and one feedback per control; named field errors, Copy confirmation, Step gap report.</li>
+  </ul>
+  <p>Demo values are local sample data. Nothing is uploaded or sent anywhere.</p>
+  <p>Source: <a href="https://www.reddit.com/r/aegisub/comments/1wa2lug/" rel="noopener noreferrer">Tell subtitle offset from timing drift</a></p>
+</details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var RATES=[23.976,24,25,29.97,30];
+  var SAMPLE={sub1:"0:10:00.000",heard1:"0:09:35.424",sub2:"1:00:00.000",heard2:"0:57:32.544",fps:"25"};
+  var FIELDS=[["sub1","Early subtitle"],["heard1","Early heard"],["sub2","Late subtitle"],["heard2","Late heard"]];
+  var KEY="syncfan.v1";
+  var NS="http://www.w3.org/2000/svg";
+  var $=function(id){return document.getElementById(id);};
+
+  var inputs={sub1:$("solution-sub1"),heard1:$("solution-heard1"),sub2:$("solution-sub2"),heard2:$("solution-heard2")};
+  var fpsSel=$("solution-fps"), resultEl=$("solution-result"), errorEl=$("solution-error"), noteEl=$("note");
+  var copyBtn=$("solution-copy"), playBtn=$("solution-play"), stepBtn=$("solution-step"), resetBtn=$("solution-reset");
+  var strip=$("solution-strip"), ticksG=$("ticks"), fitG=$("fit"), readout=$("readout"), demoTag=$("demo");
+  var phLine=$("phLine"), phA=$("phA"), phB=$("phB");
+  var reduce=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+
+  var model=null, t=0, playing=false, raf=0, timer=0, last=0, copyTimer=0;
+
+  /* ---------- parsing and formatting ---------- */
+  function parseTime(raw){
+    var s=String(raw).trim().replace(",",".");
+    if(!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(s)) return NaN;
+    var bits=s.split("."), parts=bits[0].split(":").map(Number), sec=0;
+    for(var i=0;i<parts.length;i++){
+      if(i>0 && parts[i]>=60) return NaN;
+      sec=sec*60+parts[i];
+    }
+    var ms=sec*1000;
+    if(bits[1]) ms+=Math.round(Number("0."+bits[1])*1000);
+    return ms;
+  }
+  function pad(n){return (n<10?"0":"")+n;}
+  function hms(ms){
+    var s=Math.round(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60);
+    return h+":"+pad(m)+":"+pad(s%60);
+  }
+  function signed(n,d){var v=n.toFixed(d);return (n>0?"+":"")+v;}
+
+  /* ---------- storage (optional) ---------- */
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify({sub1:inputs.sub1.value,heard1:inputs.heard1.value,sub2:inputs.sub2.value,heard2:inputs.heard2.value,fps:fpsSel.value}));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem(KEY)||"null");
+      if(d && typeof d==="object") return d;
+    }catch(e){}
+    return null;
+  }
+  function isDemo(){
+    return inputs.sub1.value===SAMPLE.sub1&&inputs.heard1.value===SAMPLE.heard1&&
+      inputs.sub2.value===SAMPLE.sub2&&inputs.heard2.value===SAMPLE.heard2&&fpsSel.value===SAMPLE.fps;
+  }
+
+  /* ---------- the rule ---------- */
+  function snapPair(r,fps){
+    var best=null;
+    for(var i=0;i<RATES.length;i++){
+      for(var j=0;j<RATES.length;j++){
+        if(i===j) continue;
+        var a=RATES[i], b=RATES[j], q=a/b, err=Math.abs(r-q)/q;
+        if(err>0.0005) continue;
+        var pref=(b===fps)?0:1;
+        if(!best||pref<best.pref||(pref===best.pref&&err<best.err)) best={a:a,b:b,err:err,pref:pref};
+      }
+    }
+    return best;
+  }
+
+  function showError(msg,ids){
+    ids.forEach(function(k){inputs[k].setAttribute("aria-invalid","true");});
+    errorEl.textContent=msg;
+    resultEl.textContent="";
+    resultEl.className="";
+    noteEl.textContent="";
+    copyBtn.disabled=true;
+    model=null;
+    pause();
+    strip.classList.add("stale");
+    strip.setAttribute("aria-label","Rails waiting for valid times");
+    setPlayEnabled(false);
+    readout.textContent="Gap \u2014";
+  }
+
+  function check(){
+    Object.keys(inputs).forEach(function(k){inputs[k].removeAttribute("aria-invalid");});
+    errorEl.textContent="";
+    var v={};
+    for(var i=0;i<FIELDS.length;i++){
+      var k=FIELDS[i][0], ms=parseTime(inputs[k].value);
+      if(isNaN(ms)){showError(FIELDS[i][1]+": unreadable time.",[k]);return;}
+      v[k]=ms;
+    }
+    if(v.sub2<=v.sub1){showError("Late subtitle must be after early subtitle.",["sub2"]);return;}
+    if(v.heard2<=v.heard1){showError("Late heard must be after early heard.",["heard2"]);return;}
+
+    var fps=Number(fpsSel.value), tol=1000/fps;
+    var off1=v.heard1-v.sub1, off2=v.heard2-v.sub2, span=v.sub2-v.sub1;
+    var text, kind, notes=[];
+    if(Math.abs(off2-off1)<=tol){
+      var mean=Math.round((off1+off2)/2);
+      kind="shift";
+      text=mean===0?"In sync":(mean>0?"Shift forward ":"Shift backward ")+Math.abs(mean)+" ms";
+    }else{
+      var r=(v.heard2-v.heard1)/span, p=snapPair(r,fps);
+      if(p){
+        kind="rate";
+        text="Rate mismatch: "+p.a+" to "+p.b+" fps";
+        if(p.a===fps&&p.b!==fps) notes.push("Check: columns swapped?");
+      }else{
+        kind="drift";
+        text="Drift: check variable frame rate, "+signed(Math.round((off2-off1)/span*3600000),0)+" ms/h";
+      }
+    }
+    if(span<600000) notes.push("Check: lines under 10 min apart.");
+
+    resultEl.textContent=text;
+    resultEl.className=kind==="shift"?"shift":"";
+    noteEl.textContent=notes.join(" ");
+    copyBtn.disabled=false;
+
+    model={v:v,off1:off1,slope:(off2-off1)/span,max:Math.max(v.sub2,v.heard2),kind:kind};
+    strip.classList.remove("stale");
+    var shape=kind==="shift"?"parallel":((v.heard2-v.heard1)<span?"fanning inward":"fanning outward");
+    strip.setAttribute("aria-label","Connectors "+shape+". "+text);
+    drawFit();
+    setPlayEnabled(true);
+    pause();
+    t=0;
+    renderPlayhead();
+  }
+
+  /* ---------- strip ---------- */
+  function X(ms){
+    var x=16+328*ms/model.max;
+    return Math.max(16,Math.min(344,x));
+  }
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var a in attrs) n.setAttribute(a,attrs[a]);
+    parent.appendChild(n);
+    return n;
+  }
+  function clear(g){while(g.firstChild) g.removeChild(g.firstChild);}
+  function drawFit(){
+    clear(ticksG); clear(fitG);
+    var step=600000*Math.max(1,Math.ceil(model.max/600000/18));
+    for(var m=0;m<=model.max;m+=step){
+      el("line",{x1:X(m),y1:31,x2:X(m),y2:36,stroke:"#5a5650","stroke-width":1},ticksG);
+    }
+    var end=el("text",{x:344,y:20,"text-anchor":"end","class":"mono"},ticksG);
+    end.textContent=hms(model.max);
+    var v=model.v;
+    [[v.sub1,v.heard1],[v.sub2,v.heard2]].forEach(function(p){
+      el("line",{x1:X(p[0]),y1:36,x2:X(p[1]),y2:112,stroke:"#1a1a1a","stroke-width":2},fitG);
+      el("circle",{cx:X(p[0]),cy:36,r:3,fill:"#1a1a1a"},fitG);
+      el("circle",{cx:X(p[1]),cy:112,r:3,fill:"#1a1a1a"},fitG);
+    });
+  }
+  function gapAt(ms){return model.off1+(ms-model.v.sub1)*model.slope;}
+  function renderPlayhead(){
+    if(!model) return;
+    var g=gapAt(t), x1=X(t), x2=X(t+g);
+    phLine.setAttribute("x1",x1); phLine.setAttribute("x2",x2);
+    phA.setAttribute("cx",x1); phB.setAttribute("cx",x2);
+    readout.textContent="Gap "+signed(g/1000,1)+" s at "+hms(t);
+  }
+
+  /* ---------- playhead simulation ---------- */
+  function setPlayEnabled(on){playBtn.disabled=!on;stepBtn.disabled=!on;resetBtn.disabled=!on;}
+  function advance(d){
+    if(!model) return;
+    t=Math.min(model.max,t+d);
+    renderPlayhead();
+    if(t>=model.max&&playing) pause();
+  }
+  function tick(now){
+    var dt=now-last; last=now;
+    t=Math.min(model.max,t+dt*model.max/8000);
+    renderPlayhead();
+    if(t>=model.max) pause(); else raf=requestAnimationFrame(tick);
+  }
+  function play(){
+    if(!model) return;
+    if(t>=model.max) t=0;
+    playing=true;
+    playBtn.textContent="Pause";
+    readout.setAttribute("aria-live","off");
+    if(reduce.matches){
+      renderPlayhead();
+      timer=setInterval(function(){advance(600000);},1000);
+    }else{
+      last=performance.now();
+      raf=requestAnimationFrame(tick);
+    }
+  }
+  function pause(){
+    playing=false;
+    cancelAnimationFrame(raf); clearInterval(timer);
+    playBtn.textContent="Play";
+    readout.setAttribute("aria-live","polite");
+  }
+
+  /* ---------- copy ---------- */
+  function flashCopy(msg){
+    copyBtn.textContent=msg;
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(function(){copyBtn.textContent="Copy";},1500);
+  }
+  function fallbackCopy(txt){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(){
+    var txt=resultEl.textContent;
+    if(!txt) return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){flashCopy("Copied");},function(){flashCopy(fallbackCopy(txt)?"Copied":"Copy failed");});
+    }else{
+      flashCopy(fallbackCopy(txt)?"Copied":"Copy failed");
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  $("f").addEventListener("submit",function(e){e.preventDefault();check();});
+  Object.keys(inputs).forEach(function(k){
+    inputs[k].addEventListener("input",function(){save();demoTag.hidden=!isDemo();});
+  });
+  fpsSel.addEventListener("change",function(){save();demoTag.hidden=!isDemo();});
+  copyBtn.addEventListener("click",copy);
+  playBtn.addEventListener("click",function(){playing?pause():play();});
+  stepBtn.addEventListener("click",function(){pause();advance(600000);});
+  resetBtn.addEventListener("click",function(){pause();t=0;renderPlayhead();});
+  document.addEventListener("visibilitychange",function(){if(document.hidden) pause();});
+
+  /* ---------- start ---------- */
+  var saved=load(), start=SAMPLE;
+  if(saved&&typeof saved.sub1==="string"&&typeof saved.heard1==="string"&&typeof saved.sub2==="string"&&typeof saved.heard2==="string") start=saved;
+  inputs.sub1.value=start.sub1; inputs.heard1.value=start.heard1;
+  inputs.sub2.value=start.sub2; inputs.heard2.value=start.heard2;
+  fpsSel.value=RATES.map(String).indexOf(String(start.fps))>=0?String(start.fps):SAMPLE.fps;
+  demoTag.hidden=!isDemo();
+  check();
+})();
+</script>
+</body>
+</html>

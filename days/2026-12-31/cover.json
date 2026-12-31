@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "c43d92a8fe64c40694ddf80b41117531901427144fcb595334bb36b7a2ca8c2f",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n**Lens grinder:** The late gap is wider than the early gap, and the cover shows only that. Every connector leans a little more than the one before it, so the fan reads as a ratio.\n\n**Simulation modeller:** Two rails span the canvas. Subtitle sits above and Heard sits below. Each connector joins one subtitle moment to the moment it is heard, so the image works when described aloud: the lines start vertical and lean further left along the film.\n\n**Kinetic sculptor:** The design uses two rails, 21 connectors, two anchors and one playhead. It has no ticks, no numbers and no interface chrome. At 160px wide, the title and the fan survive and everything else drops away.\n\n**Pocket octopus:** Each mark has one job. The blue anchors are the two typed pairs. The red playhead is the step through time. The thin ink lines are the result, and the open bracket at the right end shows where the gap ends up.\n\n**Lead's choice:**\n- **Composition:** The title block sits top left and the date sits top right. The rail pair runs across the lower half, with a 100px side margin.\n- **Palette:**\n  - Paper #F2EEE5 for the background.\n  - Ink #17191D for the rails and connectors.\n  - Blue #2B5FA8 for the two anchors.\n  - Navy #0E2A47 for the title and labels.\n  - Red #BE4D4D for the playhead only.\n- **Type:**\n  - Cover Headline at 170px for \"Sync Fan\", with tight tracking.\n  - Cover Text at 30px for the descriptor.\n  - Cover Text at 20px, letterspaced, for the date and rail labels.",
+  "width": 1200,
+  "height": 630
+}
