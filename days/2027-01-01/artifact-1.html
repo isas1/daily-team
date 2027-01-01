@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole Hunk</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --paper: #fbfaf6;
+    --gray: #8a8d93;
+    --line: #d9d6cc;
+    --blue: #1f5fbf;
+    --red: #b3261e;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  body { padding: 16px; max-width: 1040px; margin: 0 auto; overflow-x: hidden; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0 0 16px; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  }
+  label, .lab { display: block; font-size: 0.85rem; font-weight: 600; margin: 0 0 6px; }
+  .tag {
+    display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--ink);
+    font-size: 0.72rem; font-weight: 600; line-height: 1.5;
+  }
+  .tag[hidden] { display: none; }
+  textarea {
+    display: block; width: 100%; min-height: 11em; resize: vertical;
+    font: 16px/1.4 var(--mono); color: var(--ink); background: #fff;
+    border: 1px solid var(--ink); border-radius: 0; padding: 8px; white-space: pre; overflow: auto;
+  }
+  textarea[aria-invalid="true"] { border-color: var(--red); }
+  button {
+    font: 600 0.95rem var(--sans); color: var(--paper); background: var(--ink);
+    border: 1px solid var(--ink); border-radius: 0; padding: 9px 18px; cursor: pointer; min-height: 44px;
+  }
+  button.quiet { background: var(--paper); color: var(--ink); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .row-ctl { margin-top: 10px; display: flex; gap: 10px; align-items: center; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  textarea:focus-visible { outline-offset: 0; }
+  .pin {
+    position: sticky; top: 0; z-index: 2; background: var(--paper);
+    padding: 8px 0; border-bottom: 1px solid var(--line);
+  }
+  .pin-body { display: flex; gap: 10px; align-items: stretch; }
+  output {
+    display: block; flex: 1 1 auto; min-width: 0; height: 4.6em; overflow-y: auto;
+    font: 0.92rem/1.45 var(--sans); overflow-wrap: anywhere;
+  }
+  .copy-col { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex: 0 0 auto; }
+  #copy-state { font-size: 0.75rem; min-height: 1em; }
+  #solution-error { color: var(--red); font-weight: 600; font-size: 0.92rem; margin: 8px 0 0; min-height: 1.3em; }
+  #solution-frames { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .frame { border: 1px solid var(--ink); padding: 6px 8px 8px; background: #fff; min-width: 0; }
+  .fh { font: 0.75rem var(--mono); display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .fh span:first-child { overflow-wrap: anywhere; min-width: 0; }
+  .fh span:last-child { color: #55585e; white-space: nowrap; }
+  .ln { position: relative; display: flex; align-items: center; height: 8px; padding-left: 8px; }
+  .ln.hit { height: 18px; }
+  .bar { display: block; height: 3px; min-width: 4%; }
+  .context .bar { background: var(--gray); }
+  .removed .bar { background: var(--ink); }
+  .added .bar { background: var(--blue); }
+  .tick { position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px; background: var(--red); }
+  .mask {
+    flex: 0 0 auto; margin-left: 8px; font: 0.75rem var(--mono); color: var(--red);
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; margin: 10px 0 0; }
+  .legend span::before {
+    content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 5px; vertical-align: middle;
+  }
+  .lg-c::before { background: var(--gray); }
+  .lg-r::before { background: var(--ink); }
+  .lg-a::before { background: var(--blue); }
+  details { margin-top: 28px; font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  details ul { padding-left: 18px; }
+  a { color: var(--blue); overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Whole Hunk</h1>
+  <p>Paste a git diff to list keys to rotate, deleted lines too.</p>
+</header>
+
+<main class="grid">
+  <section aria-label="Input">
+    <label for="solution-diff">Diff <span class="tag" id="demo-tag">Demo</span></label>
+    <textarea id="solution-diff" spellcheck="false" autocomplete="off" autocapitalize="off"
+      aria-describedby="solution-error" aria-keyshortcuts="Control+Enter"></textarea>
+    <div class="row-ctl">
+      <button type="button" id="solution-check" aria-keyshortcuts="Control+Enter">Check</button>
+    </div>
+  </section>
+
+  <section aria-label="Output">
+    <div class="pin">
+      <label for="solution-result">Result</label>
+      <div class="pin-body">
+        <output id="solution-result" aria-live="polite"></output>
+        <div class="copy-col">
+          <button type="button" id="solution-copy" class="quiet">Copy</button>
+          <span id="copy-state" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <p id="solution-error" role="alert"></p>
+    <div id="solution-frames" role="group" aria-label="Hunks"></div>
+    <p class="legend" aria-hidden="true"><span class="lg-c">Context</span><span class="lg-r">Removed</span><span class="lg-a">Added</span></p>
+  </section>
+</main>
+
+<details>
+  <summary>Credits</summary>
+  <ul>
+    <li>Cognitive psychologist (lead): framed-hunk surface; zero and context-only extreme checks.</li>
+    <li>Cloud city inspector: every hunk line counts as sent; masking in the copy.</li>
+    <li>Optical technician: removed-key trial; predict-then-compare sample.</li>
+    <li>Captioning editor: file-instead-of-diff mistake; error text that names the fix.</li>
+  </ul>
+  <p>Demo data is local. Nothing is sent or checked online.</p>
+  <p>Source: <a href="https://github.com/openai/codex/issues/71902" rel="noopener noreferrer">Codex Desktop sends raw Git diffs to analytics with analytics disabled</a></p>
+</details>
+
+<script>
+(function () {
+  "use strict";
+
+  var SAMPLE = [
+    "diff --git a/config.py b/config.py",
+    "--- a/config.py",
+    "+++ b/config.py",
+    "@@ -1,3 +1,3 @@",
+    " import os",
+    "-AWS_KEY = \"AKIAIOSFODNN7EXAMPLE\"",
+    "+AWS_KEY = os.environ[\"AWS_KEY\"]"
+  ].join("\n");
+
+  var ERR_NO_HUNKS = "No diff hunks. Paste git diff output.";
+
+  var PATTERNS = [
+    { kind: "AWS key", re: /AKIA[0-9A-Z]{16}/g },
+    { kind: "GitHub token", re: /ghp_[A-Za-z0-9]{36}/g },
+    { kind: "Private key", re: /-----BEGIN .*PRIVATE KEY-----/g, pk: true },
+    { kind: "Slack token", re: /xox[abprs]-\S+/g }
+  ];
+  var GENERIC = /(password|secret|token|api[_-]?key)\s*[:=]\s*["']?([^\s"']{8,})/gi;
+  var CODE_REF = /[(\[{$<%]/;
+
+  var diffEl = document.getElementById("solution-diff");
+  var checkEl = document.getElementById("solution-check");
+  var resultEl = document.getElementById("solution-result");
+  var copyEl = document.getElementById("solution-copy");
+  var copyState = document.getElementById("copy-state");
+  var errorEl = document.getElementById("solution-error");
+  var framesEl = document.getElementById("solution-frames");
+  var demoTag = document.getElementById("demo-tag");
+
+  var copyText = "";
+
+  function cleanPath(p) {
+    p = p.split("\t")[0].trim();
+    if (p.charAt(0) === "\"" && p.charAt(p.length - 1) === "\"") p = p.slice(1, -1);
+    if (p.indexOf("a/") === 0 || p.indexOf("b/") === 0) p = p.slice(2);
+    return p;
+  }
+
+  function parse(text) {
+    var lines = text.replace(/\r\n?/g, "\n").split("\n");
+    var hunks = [];
+    var file = "";
+    var oldFile = "";
+    var cur = null;
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (l.indexOf("diff --git ") === 0) {
+        cur = null;
+        var m = / b\/(.+)$/.exec(l);
+        file = m ? m[1] : l.slice(11);
+        continue;
+      }
+      if (l.indexOf("--- ") === 0 && (lines[i + 1] || "").indexOf("+++ ") === 0 &&
+          (!cur || (lines[i + 2] || "").indexOf("@@") === 0)) {
+        cur = null;
+        oldFile = cleanPath(l.slice(4));
+        continue;
+      }
+      if (!cur && l.indexOf("+++ ") === 0) {
+        var p = cleanPath(l.slice(4));
+        file = (p === "/dev/null") ? (oldFile || file) : p;
+        continue;
+      }
+      if (l.indexOf("@@") === 0) {
+        var hm = /^@@+ ([^@]*)@@/.exec(l);
+        cur = { file: file || "(no name)", head: hm ? hm[1].trim() : "", rows: [] };
+        hunks.push(cur);
+        continue;
+      }
+      if (!cur) continue;
+      var c = l.charAt(0);
+      if (l === "") cur.rows.push({ side: "context", text: "" });
+      else if (c === " ") cur.rows.push({ side: "context", text: l.slice(1) });
+      else if (c === "-") cur.rows.push({ side: "removed", text: l.slice(1) });
+      else if (c === "+") cur.rows.push({ side: "added", text: l.slice(1) });
+      else if (c === "\\") continue;
+      else cur = null;
+    }
+    return hunks;
+  }
+
+  function scan(hunks) {
+    var hits = [];
+    var specific = [];
+    hunks.forEach(function (h, hi) {
+      h.rows.forEach(function (r, ri) {
+        PATTERNS.forEach(function (p) {
+          var it = r.text.matchAll(p.re);
+          for (var m of it) {
+            var val = m[0];
+            if (p.pk) {
+              var next = h.rows[ri + 1];
+              val += "\n" + (next ? next.text : "");
+            }
+            specific.push(m[0]);
+            hits.push({ kind: p.kind, val: val, file: h.file, side: r.side, hi: hi, ri: ri, pos: m.index });
+          }
+        });
+      });
+    });
+    hunks.forEach(function (h, hi) {
+      h.rows.forEach(function (r, ri) {
+        for (var m of r.text.matchAll(GENERIC)) {
+          var v = m[2];
+          if (CODE_REF.test(v)) continue;
+          var dup = specific.some(function (s) { return s.indexOf(v) !== -1 || v.indexOf(s) !== -1; });
+          if (dup) continue;
+          var kind = /password/i.test(m[1]) ? "Password" : "Token";
+          hits.push({ kind: kind, val: v, file: h.file, side: r.side, hi: hi, ri: ri,
+            pos: m.index + m[0].lastIndexOf(v) });
+        }
+      });
+    });
+    hits.sort(function (a, b) { return (a.hi - b.hi) || (a.ri - b.ri) || (a.pos - b.pos); });
+    var seen = new Set();
+    var unique = [];
+    hits.forEach(function (h) {
+      if (seen.has(h.val)) return;
+      seen.add(h.val);
+      unique.push(h);
+    });
+    return { all: hits, unique: unique };
+  }
+
+  function mask(v) { return v.slice(0, 4) + "\u2026"; }
+
+  function clearFrames() {
+    while (framesEl.firstChild) framesEl.removeChild(framesEl.firstChild);
+  }
+
+  function renderFrames(hunks, allHits) {
+    clearFrames();
+    var byRow = new Map();
+    allHits.forEach(function (h) {
+      var k = h.hi + ":" + h.ri;
+      if (!byRow.has(k)) byRow.set(k, []);
+      byRow.get(k).push(h);
+    });
+    var frag = document.createDocumentFragment();
+    hunks.forEach(function (h, hi) {
+      var f = document.createElement("div");
+      f.className = "frame";
+      f.setAttribute("role", "group");
+      f.setAttribute("aria-label", h.file + " hunk " + (hi + 1));
+      var fh = document.createElement("div");
+      fh.className = "fh";
+      var fn = document.createElement("span");
+      fn.textContent = h.file;
+      var hd = document.createElement("span");
+      hd.textContent = h.head;
+      fh.appendChild(fn);
+      fh.appendChild(hd);
+      f.appendChild(fh);
+      h.rows.forEach(function (r, ri) {
+        var row = document.createElement("div");
+        row.className = "ln " + r.side;
+        var bar = document.createElement("span");
+        bar.className = "bar";
+        bar.setAttribute("aria-hidden", "true");
+        var w = Math.max(4, Math.min(100, (r.text.length / 80) * 100));
+        bar.style.width = w + "%";
+        var rowHits = byRow.get(hi + ":" + ri);
+        if (rowHits) {
+          row.classList.add("hit");
+          bar.style.maxWidth = "60%";
+          var tick = document.createElement("span");
+          tick.className = "tick";
+          tick.setAttribute("aria-hidden", "true");
+          row.appendChild(tick);
+          row.appendChild(bar);
+          var lab = document.createElement("span");
+          lab.className = "mask";
+          lab.textContent = rowHits.map(function (x) { return mask(x.val); }).join(" ");
+          lab.setAttribute("aria-label", r.side + " line, " + lab.textContent);
+          row.appendChild(lab);
+        } else {
+          row.appendChild(bar);
+        }
+        f.appendChild(row);
+      });
+      frag.appendChild(f);
+    });
+    framesEl.appendChild(frag);
+  }
+
+  function setError(msg) {
+    errorEl.textContent = msg;
+    diffEl.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function check() {
+    copyState.textContent = "";
+    var hunks = parse(diffEl.value);
+    if (!hunks.length) {
+      setError(ERR_NO_HUNKS);
+      resultEl.textContent = "";
+      clearFrames();
+      copyText = "";
+      copyEl.disabled = true;
+      return;
+    }
+    setError("");
+    var res = scan(hunks);
+    var n = res.unique.length;
+    if (!n) {
+      resultEl.textContent = "Rotate 0: no secret shapes found";
+      copyText = "";
+    } else {
+      resultEl.textContent = "Rotate " + n + ": " + res.unique.map(function (h) {
+        return h.kind + " in " + h.file + ", " + h.side + " line";
+      }).join("; ");
+      copyText = "Rotate " + n + ":\n" + res.unique.map(function (h) {
+        return "- " + h.kind + " " + mask(h.val) + " in " + h.file + ", " + h.side + " line";
+      }).join("\n");
+    }
+    copyEl.disabled = !copyText;
+    renderFrames(hunks, res.all);
+  }
+
+  function fallbackCopy(text) {
+    var t = document.createElement("textarea");
+    t.value = text;
+    t.setAttribute("readonly", "");
+    t.style.position = "fixed";
+    t.style.left = "-9999px";
+    document.body.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    t.value = "";
+    return ok;
+  }
+
+  function copy() {
+    if (!copyText) return;
+    var text = copyText;
+    var done = function (ok) { copyState.textContent = ok ? "Copied" : "Copy failed"; };
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); },
+          function () { done(fallbackCopy(text)); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    done(fallbackCopy(text));
+  }
+
+  checkEl.addEventListener("click", check);
+  copyEl.addEventListener("click", copy);
+  diffEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      check();
+    }
+  });
+  diffEl.addEventListener("input", function () {
+    demoTag.hidden = diffEl.value !== SAMPLE;
+  });
+
+  diffEl.value = SAMPLE;
+  demoTag.hidden = false;
+  check();
+})();
+</script>
+</body>
+</html>

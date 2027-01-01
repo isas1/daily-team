@@ -1,6 +1,281 @@
 {
   "items": [
     {
+      "id": "228c3fd03993758a9f65574f",
+      "title": "localhost has automatic subdomains",
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T12:46:10.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2736e4b1813edf60eb398ed6",
+      "title": "How not to release historic source code (2024)",
+      "url": "https://www.os2museum.com/wp/how-not-to-release-historic-source-code/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T12:23:28.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4d7a162c8dec8876c44a6b3a",
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "url": "https://news.ycombinator.com/item?id=51145835",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T12:02:37.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "f6274a23970aacb4e2c94b34",
+      "title": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+      "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T08:13:18.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "845a16820c0914c79e58a3fa",
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T07:21:10.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "eda988d4c5bbd759a09ad466",
+      "title": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+      "url": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T05:54:22.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2810b7fc116f8250eeb5bd72",
+      "title": "Keeping SSH keys off my laptop",
+      "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2027-01-01T01:13:03.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "359808d7ce0b692e2100a231",
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
+    },
+    {
+      "id": "eeed1c410282f5ab07353b6d",
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达"
+    },
+    {
+      "id": "a00764589e2321fb355587d1",
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
+    },
+    {
+      "id": "7c297d14c8b362d966500316",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+    },
+    {
+      "id": "3aa32745f514d339e8cbe0d1",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Autonomous Hacking Agent for Red Team"
+    },
+    {
+      "id": "b6bb9341088f095442de1a74",
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
+    },
+    {
+      "id": "eea6fa6e160f5eae94af990d",
+      "title": "anhao/ai-pose-gallery-zh",
+      "url": "https://github.com/anhao/ai-pose-gallery-zh",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)"
+    },
+    {
+      "id": "845dff761b2978ce3eaa250d",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+    },
+    {
+      "id": "63f784d06acc8e23bed930f7",
+      "title": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows."
+    },
+    {
+      "id": "66b92a445ef3d2f9b5f4714d",
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT."
+    },
+    {
+      "id": "8cf5140931d8ef20d81a9080",
+      "title": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+    },
+    {
+      "id": "16389f32495280ea98c7dc97",
+      "title": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours."
+    },
+    {
+      "id": "7bd5a2b570efc0f665ba185d",
+      "title": "Gamer92000/echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
+    },
+    {
+      "id": "bec68bd795809b5ef51f8b53",
+      "title": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "source": "GitHub Trending (weekly, observed)",
+      "sourceId": "github-trending",
+      "published": "2027-01-01T00:00:00.000Z",
+      "observed": true,
+      "summary": "A Python framework for GPU-accelerated simulation, robotics, and machine learning."
+    },
+    {
+      "id": "352237b72561a0d128a7e529",
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "url": "https://news.ycombinator.com/item?id=51139671",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T22:33:02.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4dea9335562c59e79ab137ea",
+      "title": "Open Problems in History",
+      "url": "https://historyproblems.com/about",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T22:28:34.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "4eb58dd73a92ff3fbb8c7800",
+      "title": "Squid reveal a different evolutionary route to complex nervous systems",
+      "url": "https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T21:37:17.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "a9bb8718d103af4c394370db",
+      "title": "Grok 5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T20:43:39.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "f278cc717215dd2f49e43b4f",
+      "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
+      "url": "https://thelastshelf.org/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T19:19:02.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "b06f7f9e3e4c46b9068b24a7",
+      "title": "Optimus Gen 3 plays soccer [video]",
+      "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T19:00:02.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "12cd288e42ea28c266b449b5",
+      "title": "Bliss lies on the other side of boredom",
+      "url": "https://www.henrikkarlsson.xyz/p/boredom",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T18:36:08.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "37ed4be5160f9311afcd25ff",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T18:35:42.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "b3c26f3e27925974b8fec741",
       "title": "4chan has now banned real pornography site-wide",
       "url": "https://news.ycombinator.com/item?id=51131916",
@@ -109,6 +384,15 @@
       "summary": "Comments"
     },
     {
+      "id": "1e97812e0e4876b80417f417",
+      "title": "Espix: A small Unix-like operating system for the ESP32",
+      "url": "https://github.com/RoanBrand/espix",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-31T05:17:39.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "fd0a73d0cd031947dcb38a08",
       "title": "Computer, Please",
       "url": "https://computerplease.dev/",
@@ -116,116 +400,6 @@
       "sourceId": "hacker-news",
       "published": "2026-12-31T01:19:32.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "eeed1c410282f5ab07353b6d",
-      "title": "Thysrael/Horizon",
-      "url": "https://github.com/Thysrael/Horizon",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达"
-    },
-    {
-      "id": "359808d7ce0b692e2100a231",
-      "title": "0x0funky/agent-sprite-forge",
-      "url": "https://github.com/0x0funky/agent-sprite-forge",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
-    },
-    {
-      "id": "7c297d14c8b362d966500316",
-      "title": "kalil0321/reverse-api-engineer",
-      "url": "https://github.com/kalil0321/reverse-api-engineer",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
-    },
-    {
-      "id": "a00764589e2321fb355587d1",
-      "title": "opendatalab/MinerU",
-      "url": "https://github.com/opendatalab/MinerU",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
-    },
-    {
-      "id": "b6bb9341088f095442de1a74",
-      "title": "Panniantong/Agent-Reach",
-      "url": "https://github.com/Panniantong/Agent-Reach",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
-    },
-    {
-      "id": "3aa32745f514d339e8cbe0d1",
-      "title": "BitterSecurity/Decepticon",
-      "url": "https://github.com/BitterSecurity/Decepticon",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Autonomous Hacking Agent for Red Team"
-    },
-    {
-      "id": "845dff761b2978ce3eaa250d",
-      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
-    },
-    {
-      "id": "eea6fa6e160f5eae94af990d",
-      "title": "anhao/ai-pose-gallery-zh",
-      "url": "https://github.com/anhao/ai-pose-gallery-zh",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)"
-    },
-    {
-      "id": "66b92a445ef3d2f9b5f4714d",
-      "title": "sergebulaev/linkedin-skills",
-      "url": "https://github.com/sergebulaev/linkedin-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT."
-    },
-    {
-      "id": "63f784d06acc8e23bed930f7",
-      "title": "shinyobjectz/raea",
-      "url": "https://github.com/shinyobjectz/raea",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows."
-    },
-    {
-      "id": "7bd5a2b570efc0f665ba185d",
-      "title": "Gamer92000/echo-dot-assist",
-      "url": "https://github.com/Gamer92000/echo-dot-assist",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-31T00:00:00.000Z",
-      "observed": true,
-      "summary": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
     },
     {
       "id": "a399f1ed2269feb5b5e47ed3",
@@ -339,6 +513,15 @@
       "summary": "Comments"
     },
     {
+      "id": "27309b4e658de7b64ad96947",
+      "title": "Lisp Interpreter in SQL (2025)",
+      "url": "https://explainextended.com/2025/12/31/happy-new-year-17/",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-30T05:17:55.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "5816863a9678d15ebdccdc7b",
       "title": "Beating Super Mario Bros. In Under 1 Minute",
       "url": "https://0fps.net/2026/12/30/finding-code-execution-in-world-1-2-of-super-mario-bros/",
@@ -354,6 +537,15 @@
       "source": "Hacker News",
       "sourceId": "hacker-news",
       "published": "2026-12-30T04:39:27.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "2175e5d50298f174375fe2eb",
+      "title": "Another jaguar spotted in Arizona, raising hope for species in US",
+      "url": "https://apnews.com/article/jaguar-cat-arizona-mexico-habitat-wildlife-e240d2941b9e2d561b449fbe5e732c91",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-30T04:35:53.000Z",
       "summary": "Comments"
     },
     {
@@ -530,6 +722,15 @@
       "summary": "Prioritizing accessibility benefits everyone, from people with and without disabilities to businesses and the wider community. Testing plays a key role in making that happen. Here’s what manual and automated accessibility testing can do, where each falls short, and why combining the two helps uncover more accessibility issues."
     },
     {
+      "id": "d1fda4aa7eccb61ea6b7bdf0",
+      "title": "Beating Posits at Their Own Game: Takum Arithmetic",
+      "url": "https://arxiv.org/abs/2404.18603",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-29T08:24:01.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "fa96d812fde386aaf7f1197f",
       "title": "Gratitude in the Time of Private Equity",
       "url": "https://zeldman.com/2026/12/28/gratitude-in-the-time-of-private-equity/",
@@ -625,6 +826,15 @@
       "summary": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container."
     },
     {
+      "id": "1e0ec3edea3e4ced151a4c8c",
+      "title": "40C3: The (Esperanto) ET-SoC-1 talk [video]",
+      "url": "https://media.ccc.de/v/40c3-2633-the-ultimate-et-soc-1-talk",
+      "source": "Hacker News",
+      "sourceId": "hacker-news",
+      "published": "2026-12-28T23:34:29.000Z",
+      "summary": "Comments"
+    },
+    {
       "id": "a534b5eba850301432bad96e",
       "title": "The recovery of the Morris Worm's original source code, after 38 years",
       "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
@@ -713,225 +923,12 @@
       "sourceId": "hacker-news",
       "published": "2026-12-28T13:41:43.000Z",
       "summary": "Comments"
-    },
-    {
-      "id": "2160483272b4e86981be3561",
-      "title": "Cacti flaw (CVSS 9.8): unauthenticated visitor creates an admin account",
-      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T13:38:58.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "845671c3f9d2d9f332368543",
-      "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
-      "url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T13:07:00.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "956fec7a26a52de622925cdd",
-      "title": "FastAPI now supports MCP (powered by FastMCP)",
-      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T12:43:26.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "d221217932351ee07be4dd86",
-      "title": "SomebodyGPT – Humans Replace AI",
-      "url": "https://somebodygpt.com/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T12:39:41.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "cd9c7ff0f350464f4e34ab09",
-      "title": "Anthropic is stealing researchers' work worldwide–and banning their accounts",
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T12:36:17.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "e6b09a79cac3462a6d4fbf8a",
-      "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T11:09:37.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "c21c18db1d4e8babff6979a9",
-      "title": "I Give Up on Games",
-      "url": "https://ivysly.com/blog/i-give-up-on-games",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T10:49:57.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "7b9463bef00ae5ffee6f3784",
-      "title": "Exploring CPU Caches",
-      "url": "https://david.alvarezrosa.com/posts/exploring-cpu-caches/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T10:30:31.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "5451cf414de6d4bdf8feb656",
-      "title": "Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work",
-      "url": "https://iamtechartist.com/medical-imaging/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T10:18:12.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "b580a9f98d168fc644524025",
-      "title": "NetHack 5.0.1",
-      "url": "https://www.nethack.org/common/index.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T09:21:31.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "cc95ff06eb05a098bfce6028",
-      "title": "Joining Thinking Machines",
-      "url": "https://www.andyrdt.com/posts/joining-thinking-machines",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T08:42:48.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "24ff3761a4f77da4c75096d2",
-      "title": "I'm Exhausted",
-      "url": "https://news.ycombinator.com/item?id=51083345",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T07:38:47.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "6e05433fadf2fa3f8a6a0dfb",
-      "title": "University of Arizona Systems Down After Cybersecurity Incident",
-      "url": "https://it.arizona.edu/incident",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T03:45:35.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "2280bb37a1fce89a90bdf002",
-      "title": "Writing Leads to Thinking",
-      "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T02:59:06.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "35cba165aeed50bd50fb361f",
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T02:32:15.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "05df993cd63c51d2de5f7191",
-      "title": "M4 Max on Linux: up to 2.8× the battery life",
-      "url": "https://axxzywastaken.github.io/aurora-feed/",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-28T00:56:44.000Z",
-      "summary": "Comments"
-    },
-    {
-      "id": "3ae556345626a1af135da52e",
-      "title": "deepseek-ai/3FS",
-      "url": "https://github.com/deepseek-ai/3FS",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads."
-    },
-    {
-      "id": "da41274a349292f1110f4628",
-      "title": "openhackai/OpenHack",
-      "url": "https://github.com/openhackai/OpenHack",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "The #1 Open Source Pentest Harness"
-    },
-    {
-      "id": "9131e176ab1cff908e000d7b",
-      "title": "Jakubantalik/transitions.dev",
-      "url": "https://github.com/Jakubantalik/transitions.dev",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow."
-    },
-    {
-      "id": "e8a7d399fdede5110e41d867",
-      "title": "sickn33/agentic-awesome-skills",
-      "url": "https://github.com/sickn33/agentic-awesome-skills",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
-    },
-    {
-      "id": "de044838cf947b19a02fdde0",
-      "title": "NVIDIA/garak",
-      "url": "https://github.com/NVIDIA/garak",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "the LLM vulnerability scanner"
-    },
-    {
-      "id": "0fdde79d20a8edd4508ef862",
-      "title": "Ray-lea/Argus",
-      "url": "https://github.com/Ray-lea/Argus",
-      "source": "GitHub Trending (weekly, observed)",
-      "sourceId": "github-trending",
-      "published": "2026-12-28T00:00:00.000Z",
-      "observed": true,
-      "summary": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit."
-    },
-    {
-      "id": "b345ae8afff4c4ef95bf0d71",
-      "title": "ARMing Java: digging into an obscure hardware JVM",
-      "url": "https://fractalfir.github.io/generated_html/jazelle.html",
-      "source": "Hacker News",
-      "sourceId": "hacker-news",
-      "published": "2026-12-27T17:39:29.000Z",
-      "summary": "Comments"
     }
   ],
   "fetched": {
-    "smashing": "2026-12-31",
-    "hacker-news": "2026-12-31",
-    "github-trending": "2026-12-31",
+    "smashing": "2027-01-01",
+    "hacker-news": "2027-01-01",
+    "github-trending": "2027-01-01",
     "reddit-sideproject": "2026-11-16",
     "reddit-beautiful": "2026-11-17"
   }
