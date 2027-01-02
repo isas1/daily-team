@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "sourceHash": "bf92388d0ffba0848281222c0427513f80bf2f40783685195325a5351d64c522",
+  "model": "claude-opus-5-5",
+  "direction": "## Cover direction\n\n**Foley artist.** The cover holds one moment: the range `3-12` typed as a straight run. Six of those ten pages are marked as waste in red. Nothing on the canvas implies motion.\n\n**Puppet maker.** The pattern's page grid has 8 columns and 76 pages, so the last row holds 4 tiles. Only the 2 by 2 rectangle of pages 3, 4, 11 and 12 is solid. A mono label for the first page of each row runs down the left edge of the grid.\n\n**Wayfinding designer.** The tile map is the material. Printed tiles are filled with ink. Skipped tiles have a 1px gray outline. The title sits on the left where the eye lands first, and the grid sits on the right.\n\n**Paper fox.** Its recorded method applies here. Seventy-two pages fold back to outlines. The main action stays visible: four filled tiles, with four 2px blue ticks where the tape goes.\n\n**Lead's choice.**\n- **Composition:** A split canvas. On the left are the title, the descriptor and the date. On the right is the full 8 by 10 tile grid with the rectangle rule drawn on it.\n- **Palette:** Pattern-paper cream #F3EEE4 for the background. Navy #0E2A47 for the ink tiles and the title. Red #BE4D4D for the wasted linear run. Tape blue #2F6FD6 for the joins.\n- **Type:** `Cover Headline` at 150px for \"Tile Cut\". `Cover Text` for the descriptor. A monospace stack for the page numbers, the row labels and the `3-12 → 3-4,11-12` line.",
+  "width": 1200,
+  "height": 630
+}

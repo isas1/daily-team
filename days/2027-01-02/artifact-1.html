@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Cut</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f4ef;--fg:#1b1f27;--muted:#555c69;--line:#c9c5bb;--field:#ffffff;
+  --ink:#1b1f27;--inkfg:#f6f4ef;--grid:#8e949e;--acc:#1f5fd1;--accfg:#ffffff;--err:#b3261e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15171c;--fg:#e7e9ee;--muted:#a9afba;--line:#3a3f49;--field:#1e2128;
+    --ink:#e7e9ee;--inkfg:#15171c;--grid:#5e6470;--acc:#7aa7ff;--accfg:#0d1a33;--err:#ff8a80;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:12px;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"head" "form" "res" "err" "map" "list" "cred"}
+@media (min-width:760px){
+  main{grid-template-columns:320px minmax(0,1fr);column-gap:28px;align-items:start;
+    grid-template-areas:"head head" "form map" "res map" "err map" "list map" "cred cred"}
+  .mapwrap{grid-row:2 / span 4}
+}
+header{grid-area:head}
+h1{margin:0;font-size:1.5rem;letter-spacing:.01em}
+header p{margin:2px 0 0;color:var(--muted)}
+form{grid-area:form;display:grid;gap:10px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.9rem;font-weight:600}
+.lbl{display:flex;align-items:center;gap:8px}
+.demo{font-size:.75rem;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:10px;padding:0 7px}
+.demo[hidden]{display:none}
+input[type=number],textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 var(--mono);color:var(--fg);
+  background:var(--field);border:1px solid var(--grid);border-radius:6px;padding:9px 10px;min-height:44px}
+textarea{resize:vertical}
+[aria-invalid=true]{border-color:var(--err);border-width:2px}
+button{font:600 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;border-radius:6px;padding:0 16px;cursor:pointer}
+#solution-plan{background:var(--acc);color:var(--accfg);border:0}
+#solution-copy{background:transparent;color:var(--acc);border:1px solid var(--acc);flex:none}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{grid-area:res;position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#solution-result{flex:1 1 180px;font:600 15px/1.35 var(--mono);min-width:0;overflow-wrap:anywhere}
+#copy-status{font-size:.85rem;color:var(--muted)}
+#solution-error{grid-area:err;margin:0;color:var(--err);font-weight:600;min-height:0}
+#solution-error:empty{display:none}
+.list{grid-area:list}
+.list h2{margin:0 0 4px;font-size:1rem}
+.list[hidden]{display:none}
+#solution-checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:2px 10px}
+#solution-checklist label{display:flex;align-items:center;gap:8px;min-height:36px;font:500 15px var(--mono);cursor:pointer}
+#solution-checklist input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.mapwrap{grid-area:map;overflow-x:auto;padding:4px 4px 10px}
+#solution-map{display:grid;gap:4px;width:max-content}
+.lab{font:11px/28px var(--mono);color:var(--muted);text-align:right;padding-right:4px}
+.cell{position:relative;width:28px;height:28px;border:1px solid var(--grid);border-radius:2px;
+  font:11px/26px var(--mono);text-align:center}
+.cell.on{background:var(--ink);color:var(--inkfg);border-color:var(--ink)}
+.cell.none{border-color:transparent}
+.cell.jr::after,.cell.jd::before{content:"";position:absolute}
+.cell.jr::after{right:-4px;top:5px;width:2px;height:16px;background:repeating-linear-gradient(var(--acc) 0 3px,transparent 3px 6px)}
+.cell.jd::before{bottom:-4px;left:5px;height:2px;width:16px;background:repeating-linear-gradient(90deg,var(--acc) 0 3px,transparent 3px 6px)}
+.cell.okr::after,.cell.okd::before{background:var(--acc)}
+.cell.hl{outline:2px solid var(--acc);outline-offset:1px}
+details{grid-area:cred;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:6px 0}
+details a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tile Cut</h1>
+    <p>Print only the tiles your pieces need.</p>
+  </header>
+
+  <form id="plan-form" novalidate>
+    <div class="nums">
+      <div><label for="solution-columns">Columns</label>
+        <input id="solution-columns" type="number" inputmode="numeric" min="1" max="200" step="1"></div>
+      <div><label for="solution-pages">Pages</label>
+        <input id="solution-pages" type="number" inputmode="numeric" min="1" max="5000" step="1"></div>
+    </div>
+    <div>
+      <div class="lbl"><label for="solution-pieces">Pieces</label><span class="demo" id="demo-tag">Demo</span></div>
+      <textarea id="solution-pieces" rows="3" spellcheck="false" placeholder="Name: 3-12"></textarea>
+    </div>
+    <button id="solution-plan" type="submit">Plan</button>
+  </form>
+
+  <div class="res">
+    <output id="solution-result" for="solution-columns solution-pages solution-pieces" aria-label="Result" aria-live="polite"></output>
+    <button id="solution-copy" type="button">Copy</button>
+    <span id="copy-status" role="status"></span>
+  </div>
+
+  <p id="solution-error" aria-live="assertive"></p>
+
+  <section class="list" id="tape-section" aria-labelledby="tape-h">
+    <h2 id="tape-h">Tape</h2>
+    <ul id="solution-checklist"></ul>
+  </section>
+
+  <div class="mapwrap">
+    <div id="solution-map" aria-hidden="true"></div>
+  </div>
+
+  <details>
+    <summary>Credits</summary>
+    <ul>
+      <li>Foley artist (lead): fixed the weak state of the print range box, where 3-12 prints 10 pages. Fixed result, no motion.</li>
+      <li>Puppet maker: rectangle rule between corner pages; row-start labels expose a wrong column count.</li>
+      <li>Wayfinding designer: tile map as work surface, result above it, light and dark with one sample, focus in reading order.</li>
+      <li>Paper fox (invented creature, guest): tape checklist as the second action; shared pages print once.</li>
+    </ul>
+    <p>Source: <a href="https://www.reddit.com/r/sewing/comments/1ctnio0/" rel="noopener noreferrer">Plan a print run for a tiled sewing pattern</a>. One reviewed report. Demo data is local.</p>
+  </details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var colsEl = $("solution-columns"), pagesEl = $("solution-pages"), piecesEl = $("solution-pieces");
+  var form = $("plan-form"), resultEl = $("solution-result"), copyBtn = $("solution-copy");
+  var errEl = $("solution-error"), listEl = $("solution-checklist"), mapEl = $("solution-map");
+  var tapeSec = $("tape-section"), demoTag = $("demo-tag"), copyStatus = $("copy-status");
+
+  var DEMO = { cols: "8", pages: "76", pieces: "Bodice: 3-12" };
+  var KEY = "tilecut:v1";
+  var current = null;
+  var cellByPage = new Map();
+
+  function load(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+  function toInt(s){ var t = String(s).trim(); if(!/^\d+$/.test(t)) return NaN; return Number(t); }
+
+  function compute(colsStr, pagesStr, text){
+    var out = { cols: toInt(colsStr), pages: toInt(pagesStr), error: "", field: null };
+    var cols = out.cols, pages = out.pages;
+    if(!(cols >= 1 && cols <= 200)){ out.error = "Columns: use 1 to 200."; out.field = colsEl; out.gridOk = false; return out; }
+    if(!(pages >= 1 && pages <= 5000)){ out.error = "Pages: use 1 to 5000."; out.field = pagesEl; out.gridOk = false; return out; }
+    out.gridOk = true;
+    var lines = String(text).split(/\r?\n/), pieces = [];
+    for(var i = 0; i < lines.length; i++){
+      var line = lines[i].trim();
+      if(!line) continue;
+      var m = /^(.+?)\s*:\s*(\d+)\s*(?:[-\u2013]\s*(\d+))?$/.exec(line);
+      if(!m){ out.error = "Line " + (i + 1) + ": use Name: 3-12."; out.field = piecesEl; return out; }
+      var a = Number(m[2]), b = m[3] === undefined ? a : Number(m[3]);
+      pieces.push({ name: m[1], a: a, b: b });
+    }
+    if(!pieces.length){ out.error = "Add a piece."; out.field = piecesEl; return out; }
+    var set = new Set();
+    for(var k = 0; k < pieces.length; k++){
+      var pc = pieces[k], corners = [pc.a, pc.b];
+      for(var j = 0; j < 2; j++){
+        var x = corners[j];
+        if(x < 1){ out.error = pc.name + ": page " + x + " is before page 1."; out.field = piecesEl; return out; }
+        if(x > pages){ out.error = pc.name + ": page " + x + " is past " + pages + " pages."; out.field = piecesEl; return out; }
+      }
+      var ra = Math.ceil(pc.a / cols), ca = ((pc.a - 1) % cols) + 1;
+      var rb = Math.ceil(pc.b / cols), cb = ((pc.b - 1) % cols) + 1;
+      var r1 = Math.min(ra, rb), r2 = Math.max(ra, rb), c1 = Math.min(ca, cb), c2 = Math.max(ca, cb);
+      for(var r = r1; r <= r2; r++){
+        for(var c = c1; c <= c2; c++){
+          var p = (r - 1) * cols + c;
+          if(p <= pages) set.add(p);
+        }
+      }
+    }
+    var list = Array.from(set).sort(function(x, y){ return x - y; });
+    var parts = [], s = list[0], prev = list[0];
+    for(var n = 1; n <= list.length; n++){
+      var v = list[n];
+      if(v === prev + 1){ prev = v; continue; }
+      parts.push(s === prev ? String(s) : s + "-" + prev);
+      s = v; prev = v;
+    }
+    var joins = [];
+    list.forEach(function(p){
+      if(p % cols !== 0 && set.has(p + 1)) joins.push([p, p + 1, "r"]);
+      if(set.has(p + cols)) joins.push([p, p + cols, "d"]);
+    });
+    out.printed = set; out.list = list; out.ranges = parts.join(","); out.joins = joins;
+    return out;
+  }
+
+  function clear(el){ while(el.firstChild) el.removeChild(el.firstChild); }
+
+  function drawMap(res){
+    clear(mapEl); cellByPage.clear();
+    if(!res.gridOk) return;
+    var cols = res.cols, pages = res.pages, rows = Math.ceil(pages / cols);
+    mapEl.style.gridTemplateColumns = "32px repeat(" + cols + ", 28px)";
+    var frag = document.createDocumentFragment();
+    for(var r = 1; r <= rows; r++){
+      var lab = document.createElement("div");
+      lab.className = "lab"; lab.textContent = String((r - 1) * cols + 1);
+      frag.appendChild(lab);
+      for(var c = 1; c <= cols; c++){
+        var p = (r - 1) * cols + c, cell = document.createElement("div");
+        cell.className = "cell";
+        if(p > pages){ cell.className += " none"; }
+        else {
+          if(res.printed && res.printed.has(p)){ cell.className += " on"; cell.textContent = String(p); }
+          cellByPage.set(p, cell);
+        }
+        frag.appendChild(cell);
+      }
+    }
+    mapEl.appendChild(frag);
+  }
+
+  function checkKey(res){ return "tilecut:checks:" + res.cols + ":" + res.ranges; }
+
+  function setTick(j, on){
+    var cell = cellByPage.get(j[0]);
+    if(cell) cell.classList.toggle(j[2] === "r" ? "okr" : "okd", on);
+  }
+  function highlight(j, on){
+    [j[0], j[1]].forEach(function(p){ var c = cellByPage.get(p); if(c) c.classList.toggle("hl", on); });
+  }
+
+  function drawList(res){
+    clear(listEl);
+    var joins = res.joins || [];
+    tapeSec.hidden = joins.length === 0;
+    if(!joins.length) return;
+    var saved = load(checkKey(res)) || [];
+    var done = new Set(saved);
+    joins.forEach(function(j){
+      var id = j[0] + "-" + j[1];
+      var cell = cellByPage.get(j[0]);
+      if(cell) cell.classList.add(j[2] === "r" ? "jr" : "jd");
+      var li = document.createElement("li"), label = document.createElement("label"), box = document.createElement("input");
+      box.type = "checkbox"; box.id = "join-" + id; box.checked = done.has(id);
+      setTick(j, box.checked);
+      box.addEventListener("change", function(){
+        setTick(j, box.checked);
+        if(box.checked) done.add(id); else done.delete(id);
+        save(checkKey(res), Array.from(done));
+      });
+      box.addEventListener("focus", function(){ highlight(j, true); });
+      box.addEventListener("blur", function(){ highlight(j, false); });
+      label.addEventListener("mouseenter", function(){ highlight(j, true); });
+      label.addEventListener("mouseleave", function(){ highlight(j, false); });
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(j[0] + " to " + j[1]));
+      li.appendChild(label);
+      listEl.appendChild(li);
+    });
+  }
+
+  function run(){
+    var res = compute(colsEl.value, pagesEl.value, piecesEl.value);
+    current = res;
+    [colsEl, pagesEl, piecesEl].forEach(function(el){ el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
+    copyStatus.textContent = "";
+    if(res.error){
+      errEl.textContent = res.error;
+      resultEl.textContent = "";
+      copyBtn.disabled = true;
+      res.joins = []; res.printed = null;
+      if(res.field){ res.field.setAttribute("aria-invalid", "true"); res.field.setAttribute("aria-describedby", "solution-error"); }
+      drawMap(res); drawList(res);
+      return;
+    }
+    errEl.textContent = "";
+    var jn = res.joins.length;
+    resultEl.textContent = "Print " + res.ranges + ". " + res.list.length + " of " + res.pages + " pages. " + jn + (jn === 1 ? " join." : " joins.");
+    copyBtn.disabled = false;
+    drawMap(res); drawList(res);
+  }
+
+  function storeInputs(){
+    save(KEY, { cols: colsEl.value, pages: pagesEl.value, pieces: piecesEl.value });
+    demoTag.hidden = !(colsEl.value === DEMO.cols && pagesEl.value === DEMO.pages && piecesEl.value.trim() === DEMO.pieces);
+  }
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); run(); storeInputs(); });
+  [colsEl, pagesEl, piecesEl].forEach(function(el){ el.addEventListener("input", storeInputs); });
+  piecesEl.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); run(); storeInputs(); }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    return ok;
+  }
+  copyBtn.addEventListener("click", function(){
+    if(!current || current.error || !current.ranges) return;
+    var text = current.ranges;
+    var done = function(ok){ copyStatus.textContent = ok ? "Copied" : "Copy failed"; };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  });
+
+  var saved = load(KEY);
+  var start = (saved && typeof saved.pieces === "string") ? saved : DEMO;
+  colsEl.value = start.cols; pagesEl.value = start.pages; piecesEl.value = start.pieces;
+  demoTag.hidden = !(colsEl.value === DEMO.cols && pagesEl.value === DEMO.pages && piecesEl.value.trim() === DEMO.pieces);
+  run();
+})();
+</script>
+</body>
+</html>

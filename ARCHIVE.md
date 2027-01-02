@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 88 days recorded.
+Every daily team and the asset it made, newest first. 89 days recorded.
 
 [Today](README.md)
 
 | Date | Project | Open |
 |---|---|---|
+| [2027-01-02](days/2027-01-02/) | Tile Cut | <a href="days/2027-01-02/"><img src="days/2027-01-02/cover.png" alt="Tile Cut" width="160"></a> [asset](days/2027-01-02/artifact-1.html) |
 | [2027-01-01](days/2027-01-01/) | Whole Hunk | <a href="days/2027-01-01/"><img src="days/2027-01-01/cover.png" alt="Whole Hunk" width="160"></a> [asset](days/2027-01-01/artifact-1.html) |
 | [2026-12-31](days/2026-12-31/) | Sync Fan | <a href="days/2026-12-31/"><img src="days/2026-12-31/cover.png" alt="Sync Fan" width="160"></a> [asset](days/2026-12-31/artifact-1.html) |
 | [2026-12-30](days/2026-12-30/) | Said and Done | <a href="days/2026-12-30/"><img src="days/2026-12-30/cover.png" alt="Said and Done" width="160"></a> [asset](days/2026-12-30/artifact-1.html) |

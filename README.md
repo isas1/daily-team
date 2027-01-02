@@ -13,17 +13,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2027-01-01: Whole Hunk
+### 2027-01-02: Tile Cut
 
-<a href="days/2027-01-01/"><img src="days/2027-01-01/team.png" alt="Team for 2027-01-01: Cognitive psychologist · Optical technician · Captioning editor · Cloud city inspector" width="100%"></a>
+<a href="days/2027-01-02/"><img src="days/2027-01-02/team.png" alt="Team for 2027-01-02: Foley artist · Puppet maker · Wayfinding designer · Paper fox" width="100%"></a>
 
 **Task:** Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem.
 
-**Decision:** Paste a git diff, and it lists every key inside it that you should replace, deleted lines included.
+**Decision:** Type your pattern's page grid and piece ranges, press Plan, and get the pages to print and the edges to tape.
 
-<a href="days/2027-01-01/"><img src="days/2027-01-01/cover.png" alt="Designed cover for Whole Hunk" width="100%"></a>
+<a href="days/2027-01-02/"><img src="days/2027-01-02/cover.png" alt="Designed cover for Tile Cut" width="100%"></a>
 
-[Open the day](days/2027-01-01/) · [Use it](https://isas1.github.io/daily-team/2027-01-01/) · [Archive](ARCHIVE.md)
+[Open the day](days/2027-01-02/) · [Use it](https://isas1.github.io/daily-team/2027-01-02/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -43,15 +43,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2027-01-02](days/2027-01-02/) | <a href="days/2027-01-02/"><img src="days/2027-01-02/cover.png" alt="Tile Cut" width="160"></a> | Tile Cut | Foley artist · Puppet maker · Wayfinding designer · Paper fox |
 | [2027-01-01](days/2027-01-01/) | <a href="days/2027-01-01/"><img src="days/2027-01-01/cover.png" alt="Whole Hunk" width="160"></a> | Whole Hunk | Cognitive psychologist · Optical technician · Captioning editor · Cloud city inspector |
 | [2026-12-31](days/2026-12-31/) | <a href="days/2026-12-31/"><img src="days/2026-12-31/cover.png" alt="Sync Fan" width="160"></a> | Sync Fan | Lens grinder · Simulation modeller · Kinetic sculptor · Pocket octopus |
 | [2026-12-30](days/2026-12-30/) | <a href="days/2026-12-30/"><img src="days/2026-12-30/cover.png" alt="Said and Done" width="160"></a> | Said and Done | Letter cutter · Puzzle setter · Furniture restorer · Remote habitat gardener |
 | [2026-12-29](days/2026-12-29/) | <a href="days/2026-12-29/"><img src="days/2026-12-29/cover.png" alt="Two Pass" width="160"></a> | Two Pass | Kite maker · Science demonstrator · Escape room designer · One-handed maker |
 | [2026-12-28](days/2026-12-28/) | <a href="days/2026-12-28/"><img src="days/2026-12-28/cover.png" alt="Ballot Spread" width="160"></a> | Ballot Spread | Planetarium presenter · Voice interface designer · Silversmith · Detail collector |
 | [2026-12-27](days/2026-12-27/) | No asset | Find a documented problem and build one offline tool that completes the real task. Use a reviewed brief if live leads lack a concrete problem. | Instrument tuner · Seismologist · Haptic interaction designer · Cautious beginner |
-| [2026-12-26](days/2026-12-26/) | <a href="days/2026-12-26/"><img src="days/2026-12-26/cover.png" alt="Advice Drift" width="160"></a> | Advice Drift | Game interface designer · Color grading specialist · Technical writer · Ocean station keeper |
 
-[All 88 days](ARCHIVE.md)
+[All 89 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
